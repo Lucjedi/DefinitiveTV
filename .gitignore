@@ -1,0 +1,8 @@
+build/
+*.wgt
+*.zip
+author.p12
+distributor.p12
+*.p12
+Thumbs.db
+.DS_Store
