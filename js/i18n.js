@@ -354,7 +354,17 @@ var I18N = (function () {
     "Manter tela cheia",
     "Quando o teclado do aparelho aparece: diminuir a tela para caber acima dele, ou manter a tela cheia com o teclado por cima.",
     "Cortar borda de baixo",
-    "Esconde a faixa verde que alguns filmes mostram embaixo do vídeo (defeito do próprio arquivo). A imagem não é ampliada: só uma tira fina embaixo fica escondida. 0,7% resolve a maioria dos casos."
+    "Esconde a faixa verde que alguns filmes mostram embaixo do vídeo (defeito do próprio arquivo). A imagem não é ampliada: só uma tira fina embaixo fica escondida. 0,7% resolve a maioria dos casos.",
+    "Tamanho do texto",
+    "Normal",
+    "Fonte",
+    "Padrão",
+    "Vale para todo o app, menos a legenda, que tem tamanho próprio em Legendas e áudio. Nos idiomas com outro alfabeto (chinês, japonês, árabe…), a fonte do aparelho continua sendo usada.",
+    "Aparência",
+    "Reprodução",
+    "Controle e teclado",
+    "Lista e conteúdo",
+    "Segurança e backup"
   ];
   var DATA = {}; 
   DATA.en = [
@@ -710,7 +720,17 @@ var I18N = (function () {
     "Keep full screen",
     "When the device keyboard appears: shrink the screen to fit above it, or keep full screen with the keyboard on top.",
     "Crop bottom edge",
-    "Hides the green line some movies show at the bottom of the video (a defect in the file itself). The picture is not enlarged: only a thin strip at the bottom is hidden. 0.7% fixes most cases."
+    "Hides the green line some movies show at the bottom of the video (a defect in the file itself). The picture is not enlarged: only a thin strip at the bottom is hidden. 0.7% fixes most cases.",
+    "Text size",
+    "Normal",
+    "Font",
+    "Default",
+    "Applies to the whole app except subtitles, which have their own size in Subtitles and audio. Languages with other scripts (Chinese, Japanese, Arabic…) keep using the device font.",
+    "Appearance",
+    "Playback",
+    "Remote and keyboard",
+    "List and content",
+    "Security and backup"
   ];
   DATA.es = [
     "TV en vivo",
@@ -1065,7 +1085,17 @@ var I18N = (function () {
     "Mantener pantalla completa",
     "Cuando aparece el teclado del dispositivo: reducir la pantalla para que quepa encima, o mantener la pantalla completa con el teclado encima.",
     "Recortar borde inferior",
-    "Oculta la franja verde que algunas películas muestran debajo del vídeo (defecto del propio archivo). La imagen no se amplía: solo se oculta una tira fina abajo. 0,7% resuelve la mayoría de los casos."
+    "Oculta la franja verde que algunas películas muestran debajo del vídeo (defecto del propio archivo). La imagen no se amplía: solo se oculta una tira fina abajo. 0,7% resuelve la mayoría de los casos.",
+    "Tamaño del texto",
+    "Normal",
+    "Fuente",
+    "Predeterminada",
+    "Se aplica a toda la app, menos a los subtítulos, que tienen su propio tamaño en Subtítulos y audio. En idiomas con otro alfabeto (chino, japonés, árabe…) se sigue usando la fuente del dispositivo.",
+    "Apariencia",
+    "Reproducción",
+    "Control y teclado",
+    "Lista y contenido",
+    "Seguridad y copia de seguridad"
   ];
   DATA.fr = [
     "TV en direct",
@@ -1420,7 +1450,17 @@ var I18N = (function () {
     "Garder le plein écran",
     "Quand le clavier de l'appareil apparaît : réduire l'écran pour tenir au-dessus, ou garder le plein écran avec le clavier par-dessus.",
     "Rogner le bord inférieur",
-    "Masque la ligne verte que certains films affichent en bas de la vidéo (défaut du fichier lui-même). L'image n'est pas agrandie : seule une fine bande en bas est masquée. 0,7 % règle la plupart des cas."
+    "Masque la ligne verte que certains films affichent en bas de la vidéo (défaut du fichier lui-même). L'image n'est pas agrandie : seule une fine bande en bas est masquée. 0,7 % règle la plupart des cas.",
+    "Taille du texte",
+    "Normale",
+    "Police",
+    "Par défaut",
+    "S'applique à toute l'appli, sauf aux sous-titres, qui ont leur propre taille dans Sous-titres et audio. Les langues avec un autre alphabet (chinois, japonais, arabe…) gardent la police de l'appareil.",
+    "Apparence",
+    "Lecture",
+    "Télécommande et clavier",
+    "Liste et contenu",
+    "Sécurité et sauvegarde"
   ];
   DATA.de = [
     "Live-TV",
@@ -1775,7 +1815,17 @@ var I18N = (function () {
     "Vollbild beibehalten",
     "Wenn die Gerätetastatur erscheint: Bild verkleinern, damit es darüber passt, oder Vollbild mit der Tastatur darüber beibehalten.",
     "Unteren Rand beschneiden",
-    "Blendet die grüne Linie aus, die manche Filme unten im Bild zeigen (Fehler in der Datei selbst). Das Bild wird nicht vergrößert: nur ein schmaler Streifen unten wird ausgeblendet. 0,7 % löst die meisten Fälle."
+    "Blendet die grüne Linie aus, die manche Filme unten im Bild zeigen (Fehler in der Datei selbst). Das Bild wird nicht vergrößert: nur ein schmaler Streifen unten wird ausgeblendet. 0,7 % löst die meisten Fälle.",
+    "Textgröße",
+    "Normal",
+    "Schriftart",
+    "Standard",
+    "Gilt für die ganze App außer den Untertiteln, die eine eigene Größe unter Untertitel und Audio haben. Sprachen mit anderer Schrift (Chinesisch, Japanisch, Arabisch…) nutzen weiter die Geräteschrift.",
+    "Darstellung",
+    "Wiedergabe",
+    "Fernbedienung und Tastatur",
+    "Liste und Inhalte",
+    "Sicherheit und Backup"
   ];
   DATA.it = [
     "TV in diretta",
@@ -2130,7 +2180,17 @@ var I18N = (function () {
     "Mantieni schermo intero",
     "Quando appare la tastiera del dispositivo: riduci lo schermo per starci sopra, o mantieni lo schermo intero con la tastiera sopra.",
     "Ritaglia bordo inferiore",
-    "Nasconde la riga verde che alcuni film mostrano in fondo al video (difetto del file stesso). L'immagine non viene ingrandita: viene nascosta solo una sottile striscia in basso. 0,7% risolve la maggior parte dei casi."
+    "Nasconde la riga verde che alcuni film mostrano in fondo al video (difetto del file stesso). L'immagine non viene ingrandita: viene nascosta solo una sottile striscia in basso. 0,7% risolve la maggior parte dei casi.",
+    "Dimensione del testo",
+    "Normale",
+    "Carattere",
+    "Predefinito",
+    "Vale per tutta l'app, tranne i sottotitoli, che hanno una dimensione propria in Sottotitoli e audio. Le lingue con un altro alfabeto (cinese, giapponese, arabo…) continuano a usare il carattere del dispositivo.",
+    "Aspetto",
+    "Riproduzione",
+    "Telecomando e tastiera",
+    "Lista e contenuti",
+    "Sicurezza e backup"
   ];
   DATA.ru = [
     "ТВ онлайн",
@@ -2485,7 +2545,17 @@ var I18N = (function () {
     "Оставить во весь экран",
     "Когда появляется клавиатура устройства: уменьшить экран, чтобы он поместился над ней, или оставить во весь экран с клавиатурой поверх.",
     "Обрезать нижний край",
-    "Скрывает зелёную полосу внизу видео в некоторых фильмах (дефект самого файла). Изображение не увеличивается: скрывается только тонкая полоска снизу. 0,7% подходит в большинстве случаев."
+    "Скрывает зелёную полосу внизу видео в некоторых фильмах (дефект самого файла). Изображение не увеличивается: скрывается только тонкая полоска снизу. 0,7% подходит в большинстве случаев.",
+    "Размер текста",
+    "Обычный",
+    "Шрифт",
+    "По умолчанию",
+    "Действует во всём приложении, кроме субтитров, у которых свой размер в разделе «Субтитры и звук». Для языков с другой письменностью (китайский, японский, арабский…) используется шрифт устройства.",
+    "Внешний вид",
+    "Воспроизведение",
+    "Пульт и клавиатура",
+    "Список и контент",
+    "Безопасность и резервная копия"
   ];
   DATA.zh = [
     "电视直播",
@@ -2840,7 +2910,17 @@ var I18N = (function () {
     "保持全屏",
     "设备键盘出现时：缩小画面以显示在键盘上方，或保持全屏、键盘覆盖在上面。",
     "裁剪底部边缘",
-    "隐藏部分影片在画面底部出现的绿线（文件本身的问题）。画面不会放大，只隐藏底部一条细边。0.7% 适用于大多数情况。"
+    "隐藏部分影片在画面底部出现的绿线（文件本身的问题）。画面不会放大，只隐藏底部一条细边。0.7% 适用于大多数情况。",
+    "文字大小",
+    "标准",
+    "字体",
+    "默认",
+    "适用于整个应用，字幕除外（字幕大小在“字幕和音频”中单独设置）。其他文字的语言（中文、日文、阿拉伯文…）仍使用设备字体。",
+    "外观",
+    "播放",
+    "遥控器和键盘",
+    "列表和内容",
+    "安全和备份"
   ];
   DATA.ja = [
     "ライブTV",
@@ -3195,7 +3275,17 @@ var I18N = (function () {
     "全画面のまま",
     "端末のキーボードが出たとき：画面を縮小してキーボードの上に収めるか、全画面のままキーボードを重ねます。",
     "下端をカット",
-    "一部の映画で映像の下に出る緑の線（ファイル自体の不具合）を隠します。映像は拡大されず、下の細い帯だけが隠れます。ほとんどの場合 0.7% で解決します。"
+    "一部の映画で映像の下に出る緑の線（ファイル自体の不具合）を隠します。映像は拡大されず、下の細い帯だけが隠れます。ほとんどの場合 0.7% で解決します。",
+    "文字サイズ",
+    "標準",
+    "フォント",
+    "デフォルト",
+    "字幕以外のアプリ全体に適用されます（字幕のサイズは「字幕と音声」で設定）。他の文字の言語（中国語、日本語、アラビア語など）は端末のフォントのままです。",
+    "表示",
+    "再生",
+    "リモコンとキーボード",
+    "リストとコンテンツ",
+    "セキュリティとバックアップ"
   ];
   DATA.ko = [
     "실시간 TV",
@@ -3550,7 +3640,17 @@ var I18N = (function () {
     "전체 화면 유지",
     "기기 키보드가 나타나면: 화면을 줄여 키보드 위에 맞추거나, 전체 화면을 유지하고 키보드를 위에 표시합니다.",
     "아래쪽 가장자리 자르기",
-    "일부 영화에서 영상 아래에 나타나는 초록색 줄(파일 자체의 결함)을 숨깁니다. 화면은 확대되지 않고 아래쪽의 얇은 띠만 가려집니다. 대부분 0.7%면 해결됩니다."
+    "일부 영화에서 영상 아래에 나타나는 초록색 줄(파일 자체의 결함)을 숨깁니다. 화면은 확대되지 않고 아래쪽의 얇은 띠만 가려집니다. 대부분 0.7%면 해결됩니다.",
+    "글자 크기",
+    "보통",
+    "글꼴",
+    "기본",
+    "자막을 제외한 앱 전체에 적용됩니다(자막 크기는 자막 및 오디오에서 따로 설정). 다른 문자를 쓰는 언어(중국어, 일본어, 아랍어 등)는 기기 글꼴을 그대로 사용합니다.",
+    "화면",
+    "재생",
+    "리모컨 및 키보드",
+    "목록 및 콘텐츠",
+    "보안 및 백업"
   ];
   DATA.ar = [
     "البث المباشر",
@@ -3905,7 +4005,17 @@ var I18N = (function () {
     "إبقاء ملء الشاشة",
     "عند ظهور لوحة مفاتيح الجهاز: تصغير الشاشة لتتسع فوقها، أو إبقاء ملء الشاشة مع لوحة المفاتيح فوقها.",
     "قص الحافة السفلية",
-    "يخفي الخط الأخضر الذي يظهر أسفل الفيديو في بعض الأفلام (عيب في الملف نفسه). لا يتم تكبير الصورة: يُخفى فقط شريط رفيع في الأسفل. ‏0.7% يحل معظم الحالات."
+    "يخفي الخط الأخضر الذي يظهر أسفل الفيديو في بعض الأفلام (عيب في الملف نفسه). لا يتم تكبير الصورة: يُخفى فقط شريط رفيع في الأسفل. ‏0.7% يحل معظم الحالات.",
+    "حجم النص",
+    "عادي",
+    "الخط",
+    "افتراضي",
+    "يُطبَّق على التطبيق كله ما عدا الترجمة التي لها حجم خاص في الترجمة والصوت. اللغات ذات الأبجديات الأخرى (الصينية، اليابانية، العربية…) تبقى بخط الجهاز.",
+    "المظهر",
+    "التشغيل",
+    "جهاز التحكم ولوحة المفاتيح",
+    "القائمة والمحتوى",
+    "الأمان والنسخ الاحتياطي"
   ];
   DATA.hi = [
     "लाइव टीवी",
@@ -4260,7 +4370,17 @@ var I18N = (function () {
     "पूरी स्क्रीन रखें",
     "जब डिवाइस का कीबोर्ड आए: स्क्रीन को छोटा करके उसके ऊपर फिट करें, या पूरी स्क्रीन रखें और कीबोर्ड ऊपर दिखे।",
     "नीचे का किनारा काटें",
-    "कुछ फ़िल्मों में वीडियो के नीचे दिखने वाली हरी पट्टी (फ़ाइल की अपनी खराबी) छिपाता है। तस्वीर बड़ी नहीं होती: सिर्फ़ नीचे की एक पतली पट्टी छिपती है। 0.7% ज़्यादातर मामलों में काफ़ी है।"
+    "कुछ फ़िल्मों में वीडियो के नीचे दिखने वाली हरी पट्टी (फ़ाइल की अपनी खराबी) छिपाता है। तस्वीर बड़ी नहीं होती: सिर्फ़ नीचे की एक पतली पट्टी छिपती है। 0.7% ज़्यादातर मामलों में काफ़ी है।",
+    "टेक्स्ट का आकार",
+    "सामान्य",
+    "फ़ॉन्ट",
+    "डिफ़ॉल्ट",
+    "सबटाइटल को छोड़कर पूरे ऐप पर लागू होता है (सबटाइटल का आकार सबटाइटल और ऑडियो में अलग है)। दूसरी लिपि वाली भाषाओं (चीनी, जापानी, अरबी…) में डिवाइस का फ़ॉन्ट ही रहता है।",
+    "रूप-रंग",
+    "प्लेबैक",
+    "रिमोट और कीबोर्ड",
+    "सूची और सामग्री",
+    "सुरक्षा और बैकअप"
   ];
   DATA.bn = [
     "লাইভ টিভি",
@@ -4615,7 +4735,17 @@ var I18N = (function () {
     "পুরো স্ক্রিন রাখুন",
     "ডিভাইসের কীবোর্ড এলে: স্ক্রিন ছোট করে তার উপরে আঁটান, অথবা পুরো স্ক্রিন রেখে কীবোর্ড উপরে দেখান।",
     "নিচের প্রান্ত কাটুন",
-    "কিছু সিনেমায় ভিডিওর নিচে দেখা সবুজ রেখা (ফাইলেরই ত্রুটি) লুকায়। ছবি বড় হয় না: শুধু নিচের একটি সরু ফালি লুকানো থাকে। বেশিরভাগ ক্ষেত্রে 0.7% যথেষ্ট।"
+    "কিছু সিনেমায় ভিডিওর নিচে দেখা সবুজ রেখা (ফাইলেরই ত্রুটি) লুকায়। ছবি বড় হয় না: শুধু নিচের একটি সরু ফালি লুকানো থাকে। বেশিরভাগ ক্ষেত্রে 0.7% যথেষ্ট।",
+    "লেখার আকার",
+    "স্বাভাবিক",
+    "ফন্ট",
+    "ডিফল্ট",
+    "সাবটাইটেল ছাড়া পুরো অ্যাপে প্রযোজ্য (সাবটাইটেলের আকার সাবটাইটেল ও অডিওতে আলাদা)। অন্য লিপির ভাষায় (চীনা, জাপানি, আরবি…) ডিভাইসের ফন্টই থাকে।",
+    "চেহারা",
+    "প্লেব্যাক",
+    "রিমোট ও কীবোর্ড",
+    "তালিকা ও কনটেন্ট",
+    "নিরাপত্তা ও ব্যাকআপ"
   ];
   DATA.id = [
     "TV Langsung",
@@ -4970,7 +5100,17 @@ var I18N = (function () {
     "Tetap layar penuh",
     "Saat keyboard perangkat muncul: kecilkan layar agar muat di atasnya, atau tetap layar penuh dengan keyboard di atasnya.",
     "Potong tepi bawah",
-    "Menyembunyikan garis hijau yang muncul di bawah video pada beberapa film (cacat pada file itu sendiri). Gambar tidak diperbesar: hanya strip tipis di bawah yang disembunyikan. 0,7% menyelesaikan sebagian besar kasus."
+    "Menyembunyikan garis hijau yang muncul di bawah video pada beberapa film (cacat pada file itu sendiri). Gambar tidak diperbesar: hanya strip tipis di bawah yang disembunyikan. 0,7% menyelesaikan sebagian besar kasus.",
+    "Ukuran teks",
+    "Normal",
+    "Font",
+    "Bawaan",
+    "Berlaku untuk seluruh aplikasi kecuali subtitel, yang punya ukuran sendiri di Subtitel dan audio. Bahasa dengan aksara lain (Mandarin, Jepang, Arab…) tetap memakai font perangkat.",
+    "Tampilan",
+    "Pemutaran",
+    "Remote dan keyboard",
+    "Daftar dan konten",
+    "Keamanan dan cadangan"
   ];
   DATA.tr = [
     "Canlı TV",
@@ -5325,7 +5465,17 @@ var I18N = (function () {
     "Tam ekran kalsın",
     "Cihaz klavyesi açıldığında: ekranı küçültüp klavyenin üstüne sığdır veya tam ekran kalsın, klavye üstte görünsün.",
     "Alt kenarı kırp",
-    "Bazı filmlerde videonun altında görünen yeşil çizgiyi gizler (dosyanın kendi kusuru). Görüntü büyütülmez: yalnızca alttaki ince bir şerit gizlenir. Çoğu durumda %0,7 yeterlidir."
+    "Bazı filmlerde videonun altında görünen yeşil çizgiyi gizler (dosyanın kendi kusuru). Görüntü büyütülmez: yalnızca alttaki ince bir şerit gizlenir. Çoğu durumda %0,7 yeterlidir.",
+    "Yazı boyutu",
+    "Normal",
+    "Yazı tipi",
+    "Varsayılan",
+    "Altyazılar hariç tüm uygulamaya uygulanır (altyazı boyutu Altyazılar ve ses bölümünde ayrıca ayarlanır). Başka alfabeli dillerde (Çince, Japonca, Arapça…) cihaz yazı tipi kullanılmaya devam eder.",
+    "Görünüm",
+    "Oynatma",
+    "Kumanda ve klavye",
+    "Liste ve içerik",
+    "Güvenlik ve yedekleme"
   ];
 
   function supported(c) { if (c === 'pt') return true; for (var i = 1; i < LANGS.length; i++) if (LANGS[i][0] === c) return true; return false; }

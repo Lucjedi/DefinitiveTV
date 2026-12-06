@@ -1,0 +1,306 @@
+/* gerado por tools/gen-textsize.py a partir do style.css: não edite à mão */
+html.txt-s body { font-size: 23px; }
+html.txt-s #loading .loading-text { font-size: 27px; }
+html.txt-s #toast { font-size: 23px; }
+html.txt-s .top .title { font-size: 36px; }
+html.txt-s .top .sub { font-size: 20px; }
+html.txt-s .top .clock { font-size: 34px; }
+html.txt-s .hints { font-size: 20px; }
+html.txt-s .key { font-size: 15px; }
+html.txt-s .col-title { font-size: 19px; }
+html.txt-s .citem { font-size: 24px; }
+html.txt-s .citem .ccount { font-size: 19px; }
+html.txt-s .ch-num { font-size: 21px; }
+html.txt-s .logo { font-size: 19px; }
+html.txt-s .ch-name { font-size: 25px; }
+html.txt-s .search-ico { font-size: 27px; }
+html.txt-s .search-input, html.txt-s .field { font-size: 24px; }
+html.txt-s .preview-msg { font-size: 23px; }
+html.txt-s .info-logo { font-size: 27px; }
+html.txt-s .info-name { font-size: 32px; }
+html.txt-s .info-cat { font-size: 20px; }
+html.txt-s .epg-tag { font-size: 15px; }
+html.txt-s .epg-time { font-size: 20px; }
+html.txt-s .epg-title { font-size: 25px; }
+html.txt-s .epg-desc { font-size: 19px; }
+html.txt-s .epg-none, html.txt-s .epg-loading { font-size: 21px; }
+html.txt-s .digit-box, html.txt-s .pui-digits { font-size: 81px; }
+html.txt-s .imgbox .ph { font-size: 20px; }
+html.txt-s .card-title { font-size: 19px; line-height: 24px; height: 49px; }
+html.txt-s .badge-rating { font-size: 15px; }
+html.txt-s .badge-fav { font-size: 23px; }
+html.txt-s .empty { font-size: 22px; }
+html.txt-s .tile-label { font-size: 47px; }
+html.txt-s .tile-count { font-size: 22px; }
+html.txt-s .sbtn { font-size: 25px; }
+html.txt-s .btn { font-size: 24px; }
+html.txt-s .pc-type { font-size: 17px; }
+html.txt-s .pc-name { font-size: 31px; }
+html.txt-s .pc-srv { font-size: 19px; }
+html.txt-s .pedit { font-size: 21px; }
+html.txt-s .frow label { font-size: 25px; }
+html.txt-s .fval { font-size: 25px; }
+html.txt-s .form-note { font-size: 20px; }
+html.txt-s .form-section { font-size: 20px; }
+html.txt-s .detail-poster .ph { font-size: 32px; }
+html.txt-s .detail-poster.small .ph { font-size: 25px; }
+html.txt-s .detail-title { font-size: 56px; }
+html.txt-s .detail-meta { font-size: 23px; }
+html.txt-s .detail-plot { font-size: 24px; }
+html.txt-s .detail-credits { font-size: 21px; }
+html.txt-s .stab { font-size: 22px; }
+html.txt-s .ep-thumb .ph { font-size: 17px; }
+html.txt-s .ep-title { font-size: 25px; }
+html.txt-s .ep-meta { font-size: 19px; }
+html.txt-s .ep-plot { font-size: 19px; line-height: 25px; }
+html.txt-s .pui-title { font-size: 36px; }
+html.txt-s .pui-clock { font-size: 34px; }
+html.txt-s .pui-times { font-size: 25px; }
+html.txt-s .pui-hints { font-size: 20px; }
+html.txt-s .pui-logo { font-size: 36px; }
+html.txt-s .pui-num { font-size: 20px; }
+html.txt-s .pui-name { font-size: 36px; }
+html.txt-s .pui-hint-top { font-size: 20px; }
+html.txt-s .pui-msg { font-size: 27px; }
+html.txt-s .dialog-title { font-size: 34px; }
+html.txt-s .dialog-text { font-size: 22px; }
+html.txt-s .pin-box .dialog-text { font-size: 21px; }
+html.txt-s .pin-err { font-size: 21px; }
+html.txt-s .pin-key { font-size: 34px; }
+html.txt-s .pin-key-sm { font-size: 21px; }
+html.txt-s .pin-status { font-size: 23px; }
+html.txt-s .chips-empty { font-size: 22px; }
+html.txt-s .chip { font-size: 22px; }
+html.txt-s .chip-x { font-size: 18px; }
+html.txt-s .wnote { font-size: 19px; }
+html.txt-s .ch-vars { font-size: 16px; }
+html.txt-s .res-chip { font-size: 19px; }
+html.txt-s .pui-res span { font-size: 16px; }
+html.txt-s .badge-lang { font-size: 14px; }
+html.txt-s .ver-label { font-size: 21px; }
+html.txt-s .ver-chip { font-size: 21px; }
+html.txt-s .pui-tb-item { font-size: 21px; }
+html.txt-s .pui-pop-title { font-size: 20px; }
+html.txt-s .pui-pop-item { font-size: 24px; }
+html.txt-s .pui-pop-hint { font-size: 17px; }
+html.txt-s .about-name { font-size: 58px; }
+html.txt-s .about-tag { font-size: 25px; }
+html.txt-s .about-text { font-size: 22px; }
+html.txt-s .about-ver { font-size: 19px; }
+html.txt-s .about-card-head { font-size: 25px; }
+html.txt-s .about-cap { font-size: 18px; }
+html.txt-s .about-line { font-size: 21px; }
+html.txt-s .about-thanks { font-size: 22px; }
+html.txt-s .about-qlabel { font-size: 23px; }
+html.txt-s .lang-item { font-size: 29px; }
+html.txt-s .pui-bubble { font-size: 29px; }
+html.txt-s .lang-grid-4 .lang-item { font-size: 25px; }
+html.txt-s .pui-tb-item.pui-tb-fmt { font-size: 22px; }
+html.txt-s .backup-lead { font-size: 27px; }
+html.txt-s .chk-item { font-size: 27px; }
+html.txt-s .chk-box { font-size: 25px; }
+html.txt-s .pui-touch b { font-size: 36px; }
+html.txt-l body { font-size: 30px; }
+html.txt-l #loading .loading-text { font-size: 34px; }
+html.txt-l #toast { font-size: 30px; }
+html.txt-l .top .title { font-size: 46px; }
+html.txt-l .top .sub { font-size: 25px; }
+html.txt-l .top .clock { font-size: 44px; }
+html.txt-l .hints { font-size: 23px; }
+html.txt-l .key { font-size: 18px; }
+html.txt-l .col-title { font-size: 24px; }
+html.txt-l .citem { font-size: 31px; }
+html.txt-l .citem .ccount { font-size: 24px; }
+html.txt-l .ch-num { font-size: 26px; }
+html.txt-l .logo { font-size: 24px; }
+html.txt-l .ch-name { font-size: 32px; }
+html.txt-l .search-ico { font-size: 34px; }
+html.txt-l .search-input, html.txt-l .field { font-size: 31px; }
+html.txt-l .preview-msg { font-size: 30px; }
+html.txt-l .info-logo { font-size: 34px; }
+html.txt-l .info-name { font-size: 41px; }
+html.txt-l .info-cat { font-size: 25px; }
+html.txt-l .epg-tag { font-size: 20px; }
+html.txt-l .epg-time { font-size: 25px; }
+html.txt-l .epg-title { font-size: 32px; }
+html.txt-l .epg-desc { font-size: 24px; }
+html.txt-l .epg-none, html.txt-l .epg-loading { font-size: 26px; }
+html.txt-l .digit-box, html.txt-l .pui-digits { font-size: 103px; }
+html.txt-l .imgbox .ph { font-size: 25px; }
+html.txt-l .card-title { font-size: 24px; line-height: 31px; height: 62px; }
+html.txt-l .badge-rating { font-size: 20px; }
+html.txt-l .badge-fav { font-size: 30px; }
+html.txt-l .empty { font-size: 29px; }
+html.txt-l .tile-label { font-size: 60px; }
+html.txt-l .tile-count { font-size: 29px; }
+html.txt-l .sbtn { font-size: 32px; }
+html.txt-l .btn { font-size: 31px; }
+html.txt-l .pc-type { font-size: 22px; }
+html.txt-l .pc-name { font-size: 39px; }
+html.txt-l .pc-srv { font-size: 24px; }
+html.txt-l .pedit { font-size: 26px; }
+html.txt-l .frow label { font-size: 32px; }
+html.txt-l .fval { font-size: 32px; }
+html.txt-l .form-note { font-size: 25px; }
+html.txt-l .form-section { font-size: 25px; }
+html.txt-l .detail-poster .ph { font-size: 41px; }
+html.txt-l .detail-poster.small .ph { font-size: 32px; }
+html.txt-l .detail-title { font-size: 71px; }
+html.txt-l .detail-meta { font-size: 30px; }
+html.txt-l .detail-plot { font-size: 31px; }
+html.txt-l .detail-credits { font-size: 26px; }
+html.txt-l .stab { font-size: 28px; }
+html.txt-l .ep-thumb .ph { font-size: 22px; }
+html.txt-l .ep-title { font-size: 32px; }
+html.txt-l .ep-meta { font-size: 24px; }
+html.txt-l .ep-plot { font-size: 24px; line-height: 32px; }
+html.txt-l .pui-title { font-size: 46px; }
+html.txt-l .pui-clock { font-size: 44px; }
+html.txt-l .pui-times { font-size: 32px; }
+html.txt-l .pui-hints { font-size: 25px; }
+html.txt-l .pui-logo { font-size: 46px; }
+html.txt-l .pui-num { font-size: 25px; }
+html.txt-l .pui-name { font-size: 46px; }
+html.txt-l .pui-hint-top { font-size: 25px; }
+html.txt-l .pui-msg { font-size: 34px; }
+html.txt-l .dialog-title { font-size: 44px; }
+html.txt-l .dialog-text { font-size: 29px; }
+html.txt-l .pin-box .dialog-text { font-size: 26px; }
+html.txt-l .pin-err { font-size: 26px; }
+html.txt-l .pin-key { font-size: 44px; }
+html.txt-l .pin-key-sm { font-size: 26px; }
+html.txt-l .pin-status { font-size: 30px; }
+html.txt-l .chips-empty { font-size: 28px; }
+html.txt-l .chip { font-size: 29px; }
+html.txt-l .chip-x { font-size: 23px; }
+html.txt-l .wnote { font-size: 24px; }
+html.txt-l .ch-vars { font-size: 21px; }
+html.txt-l .res-chip { font-size: 24px; }
+html.txt-l .pui-res span { font-size: 21px; }
+html.txt-l .badge-lang { font-size: 17px; }
+html.txt-l .ver-label { font-size: 26px; }
+html.txt-l .ver-chip { font-size: 26px; }
+html.txt-l .pui-tb-item { font-size: 26px; }
+html.txt-l .pui-pop-title { font-size: 25px; }
+html.txt-l .pui-pop-item { font-size: 31px; }
+html.txt-l .pui-pop-hint { font-size: 22px; }
+html.txt-l .about-name { font-size: 74px; }
+html.txt-l .about-tag { font-size: 32px; }
+html.txt-l .about-text { font-size: 29px; }
+html.txt-l .about-ver { font-size: 24px; }
+html.txt-l .about-card-head { font-size: 32px; }
+html.txt-l .about-cap { font-size: 23px; }
+html.txt-l .about-line { font-size: 26px; }
+html.txt-l .about-thanks { font-size: 28px; }
+html.txt-l .about-qlabel { font-size: 30px; }
+html.txt-l .lang-item { font-size: 37px; }
+html.txt-l .pui-bubble { font-size: 37px; }
+html.txt-l .lang-grid-4 .lang-item { font-size: 32px; }
+html.txt-l .pui-tb-item.pui-tb-fmt { font-size: 28px; }
+html.txt-l .backup-lead { font-size: 34px; }
+html.txt-l .chk-item { font-size: 34px; }
+html.txt-l .chk-box { font-size: 32px; }
+html.txt-l .pui-touch b { font-size: 46px; }
+html.txt-xl body { font-size: 34px; }
+html.txt-xl #loading .loading-text { font-size: 39px; }
+html.txt-xl #toast { font-size: 34px; }
+html.txt-xl .top .title { font-size: 52px; }
+html.txt-xl .top .sub { font-size: 29px; }
+html.txt-xl .top .clock { font-size: 49px; }
+html.txt-xl .hints { font-size: 23px; }
+html.txt-xl .key { font-size: 18px; }
+html.txt-xl .col-title { font-size: 27px; }
+html.txt-xl .citem { font-size: 35px; }
+html.txt-xl .citem .ccount { font-size: 27px; }
+html.txt-xl .ch-num { font-size: 30px; }
+html.txt-xl .logo { font-size: 27px; }
+html.txt-xl .ch-name { font-size: 36px; }
+html.txt-xl .search-ico { font-size: 39px; }
+html.txt-xl .search-input, html.txt-xl .field { font-size: 35px; }
+html.txt-xl .preview-msg { font-size: 34px; }
+html.txt-xl .info-logo { font-size: 39px; }
+html.txt-xl .info-name { font-size: 47px; }
+html.txt-xl .info-cat { font-size: 29px; }
+html.txt-xl .epg-tag { font-size: 22px; }
+html.txt-xl .epg-time { font-size: 29px; }
+html.txt-xl .epg-title { font-size: 36px; }
+html.txt-xl .epg-desc { font-size: 27px; }
+html.txt-xl .epg-none, html.txt-xl .epg-loading { font-size: 30px; }
+html.txt-xl .digit-box, html.txt-xl .pui-digits { font-size: 117px; }
+html.txt-xl .imgbox .ph { font-size: 29px; }
+html.txt-xl .card-title { font-size: 27px; line-height: 35px; height: 70px; }
+html.txt-xl .badge-rating { font-size: 22px; }
+html.txt-xl .badge-fav { font-size: 34px; }
+html.txt-xl .empty { font-size: 32px; }
+html.txt-xl .tile-label { font-size: 68px; }
+html.txt-xl .tile-count { font-size: 32px; }
+html.txt-xl .sbtn { font-size: 36px; }
+html.txt-xl .btn { font-size: 35px; }
+html.txt-xl .pc-type { font-size: 25px; }
+html.txt-xl .pc-name { font-size: 44px; }
+html.txt-xl .pc-srv { font-size: 27px; }
+html.txt-xl .pedit { font-size: 30px; }
+html.txt-xl .frow label { font-size: 36px; }
+html.txt-xl .fval { font-size: 36px; }
+html.txt-xl .form-note { font-size: 29px; }
+html.txt-xl .form-section { font-size: 29px; }
+html.txt-xl .detail-poster .ph { font-size: 47px; }
+html.txt-xl .detail-poster.small .ph { font-size: 36px; }
+html.txt-xl .detail-title { font-size: 81px; }
+html.txt-xl .detail-meta { font-size: 34px; }
+html.txt-xl .detail-plot { font-size: 35px; }
+html.txt-xl .detail-credits { font-size: 30px; }
+html.txt-xl .stab { font-size: 31px; }
+html.txt-xl .ep-thumb .ph { font-size: 25px; }
+html.txt-xl .ep-title { font-size: 36px; }
+html.txt-xl .ep-meta { font-size: 27px; }
+html.txt-xl .ep-plot { font-size: 27px; line-height: 36px; }
+html.txt-xl .pui-title { font-size: 52px; }
+html.txt-xl .pui-clock { font-size: 49px; }
+html.txt-xl .pui-times { font-size: 36px; }
+html.txt-xl .pui-hints { font-size: 29px; }
+html.txt-xl .pui-logo { font-size: 52px; }
+html.txt-xl .pui-num { font-size: 29px; }
+html.txt-xl .pui-name { font-size: 52px; }
+html.txt-xl .pui-hint-top { font-size: 29px; }
+html.txt-xl .pui-msg { font-size: 39px; }
+html.txt-xl .dialog-title { font-size: 49px; }
+html.txt-xl .dialog-text { font-size: 32px; }
+html.txt-xl .pin-box .dialog-text { font-size: 30px; }
+html.txt-xl .pin-err { font-size: 30px; }
+html.txt-xl .pin-key { font-size: 49px; }
+html.txt-xl .pin-key-sm { font-size: 30px; }
+html.txt-xl .pin-status { font-size: 34px; }
+html.txt-xl .chips-empty { font-size: 31px; }
+html.txt-xl .chip { font-size: 32px; }
+html.txt-xl .chip-x { font-size: 26px; }
+html.txt-xl .wnote { font-size: 27px; }
+html.txt-xl .ch-vars { font-size: 23px; }
+html.txt-xl .res-chip { font-size: 27px; }
+html.txt-xl .pui-res span { font-size: 23px; }
+html.txt-xl .badge-lang { font-size: 20px; }
+html.txt-xl .ver-label { font-size: 30px; }
+html.txt-xl .ver-chip { font-size: 30px; }
+html.txt-xl .pui-tb-item { font-size: 30px; }
+html.txt-xl .pui-pop-title { font-size: 29px; }
+html.txt-xl .pui-pop-item { font-size: 35px; }
+html.txt-xl .pui-pop-hint { font-size: 25px; }
+html.txt-xl .about-name { font-size: 83px; }
+html.txt-xl .about-tag { font-size: 36px; }
+html.txt-xl .about-text { font-size: 32px; }
+html.txt-xl .about-ver { font-size: 27px; }
+html.txt-xl .about-card-head { font-size: 36px; }
+html.txt-xl .about-cap { font-size: 26px; }
+html.txt-xl .about-line { font-size: 30px; }
+html.txt-xl .about-thanks { font-size: 31px; }
+html.txt-xl .about-qlabel { font-size: 34px; }
+html.txt-xl .lang-item { font-size: 42px; }
+html.txt-xl .pui-bubble { font-size: 42px; }
+html.txt-xl .lang-grid-4 .lang-item { font-size: 36px; }
+html.txt-xl .pui-tb-item.pui-tb-fmt { font-size: 31px; }
+html.txt-xl .backup-lead { font-size: 39px; }
+html.txt-xl .chk-item { font-size: 39px; }
+html.txt-xl .chk-box { font-size: 36px; }
+html.txt-xl .pui-touch b { font-size: 52px; }
+html.txt-l .info { height: 400px; }
+html.txt-xl .info { height: 430px; }

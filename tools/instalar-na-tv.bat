@@ -28,6 +28,7 @@ mkdir build
 xcopy /e /i /q css build\css >nul
 xcopy /e /i /q js build\js >nul
 xcopy /e /i /q img build\img >nul
+xcopy /e /i /q fonts build\fonts >nul
 copy config.xml build >nul
 copy index.html build >nul
 copy icon.png build >nul

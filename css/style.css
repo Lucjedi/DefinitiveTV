@@ -30,7 +30,7 @@ svg.fill { fill: currentColor; stroke: none; }
 
 /* ---------- dicas de teclas ---------- */
 .hints { position: absolute; left: 40px; bottom: 26px; display: flex; font-size: 22px; color: #8ea3bf; }
-.hints-live { left: 1080px; }
+.hints-live { left: auto; right: 40px; }
 .hint { margin-right: 30px; display: flex; align-items: center; white-space: nowrap; }
 .key { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 30px; padding: 0 8px; border-radius: 6px; background: rgba(255,255,255,.14); color: #fff; font-size: 17px; margin-right: 10px; font-weight: 700; }
 .key.yellow { background: #f5c518; min-width: 30px; padding: 0; }
@@ -156,6 +156,9 @@ svg.fill { fill: currentColor; stroke: none; }
 .toggle { display: flex; }
 .frow-btns { margin-top: 36px; padding-left: 260px; }
 .form-note { padding-left: 260px; color: #7f95b3; font-size: 22px; margin: -6px 0 24px; line-height: 1.4; }
+.form-section { font-size: 22px; font-weight: 700; color: #4fb3ff; text-transform: uppercase; letter-spacing: 2px; margin: 46px 0 22px; padding-bottom: 10px; border-bottom: 2px solid rgba(255,255,255,.08); }
+.form-section:first-child { margin-top: 0; }
+html.theme-light .form-section { color: #1a73c8; border-bottom-color: rgba(0,0,0,.1); }
 .form-note.app-version { margin-top: 10px; }
 
 /* ---------- detalhes ---------- */

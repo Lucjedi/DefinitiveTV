@@ -33,6 +33,7 @@
 - Reorder and hide categories with the red button
 - Parental control with PIN
 - 15 interface languages, light and dark themes
+- Text size (Small, Normal, Large, Extra large) and font choice (Default, Inter, Nunito, Atkinson Hyperlegible)
 
 ![Home screen](docs/DefinitiveTV-inicio.png)
 ![Subtitle settings](docs/DefinitiveTV-legendas.png)

@@ -16,6 +16,12 @@ var Nav = (function () {
     if (!el) return;
     var sc = scrollParent(el); if (!sc) return;
     var s = App.scale || 1, er = el.getBoundingClientRect(), sr = sc.getBoundingClientRect(), m = 30 * s;
+    /* primeira linha de uma seção das Configurações: mostra também o título da seção */
+    var fr = el.closest ? el.closest('.frow') : null, hd = fr && fr.previousElementSibling;
+    if (hd && hd.classList.contains('form-section')) {
+      var hr = hd.getBoundingClientRect();
+      er = { top: hr.top, bottom: er.bottom, left: er.left, right: er.right };
+    }
     if (sc.classList.contains('scroll-x')) {
       if (er.left < sr.left + m) sc.scrollLeft -= (sr.left + m - er.left) / s;
       else if (er.right > sr.right - m) sc.scrollLeft += (er.right - sr.right + m) / s;

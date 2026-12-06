@@ -37,7 +37,7 @@
     shield: '<svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg>'
   };
   var LABEL = { live: tr('TV ao Vivo'), vod: tr('Filmes'), series: tr('Séries') };
-  var APP_VERSION = '1.1.2';
+  var APP_VERSION = '1.1.3';
 
   /* ---------- estado ---------- */
   var S = { provider: null, profile: null, account: null, cache: {}, stack: [], current: null, keyHandler: null, playerEvent: null, timers: {}, token: 0, unlocked: false };
@@ -286,7 +286,14 @@
   }
 
   /* ---------- tema claro / escuro ---------- */
-  function applyTheme() { document.documentElement.classList.toggle('theme-light', Store.settings().theme === 'light'); }
+  function applyTheme() { document.documentElement.classList.toggle('theme-light', Store.settings().theme === 'light'); applyText(); }
+  /* tamanho do texto e fonte (Configurações) */
+  var TEXT_SIZES = ['s', 'm', 'l', 'xl'], FONTS = ['default', 'inter', 'nunito', 'atkinson'];
+  function applyText() {
+    var st = Store.settings(), cl = document.documentElement.classList;
+    TEXT_SIZES.forEach(function (k) { cl.toggle('txt-' + k, k !== 'm' && st.textSize === k); });
+    FONTS.forEach(function (f) { cl.toggle('font-' + f, f !== 'default' && st.font === f); });
+  }
 
   /* ---------- pedaços de tela ---------- */
   function header(title, sub) {
@@ -1321,6 +1328,29 @@
     bDark._onEnter = function () { setTh('dark'); }; bLight._onEnter = function () { setTh('light'); };
     setTh(st.theme === 'light' ? 'light' : 'dark');
     tgTh.appendChild(bDark); tgTh.appendChild(bLight); rTh.appendChild(tgTh); form.appendChild(rTh);
+    var rTx = h('div', 'frow'); rTx.innerHTML = '<label>' + tr('Tamanho do texto') + '</label>';
+    var tgTx = h('div', 'toggle'), txBtns = {};
+    [['s', tr('Pequeno')], ['m', tr('Normal')], ['l', tr('Grande')], ['xl', tr('Muito grande')]].forEach(function (x) {
+      var b = h('div', 'btn focusable', esc(x[1])); txBtns[x[0]] = b;
+      b._onEnter = function () { setTx(x[0]); };
+      tgTx.appendChild(b);
+    });
+    function setTx(v) { st.textSize = v; Store.saveSettings(st); applyText(); for (var k in txBtns) txBtns[k].classList.toggle('active', k === v); }
+    setTx(st.textSize || 'm');
+    rTx.appendChild(tgTx); form.appendChild(rTx);
+    var rFn = h('div', 'frow'); rFn.innerHTML = '<label>' + tr('Fonte') + '</label>';
+    var tgFn = h('div', 'toggle'), fnBtns = {};
+    /* cada botão aparece na própria fonte */
+    [['default', tr('Padrão'), ''], ['inter', 'Inter', '"DTV Inter"'], ['nunito', 'Nunito', '"DTV Nunito"'], ['atkinson', 'Atkinson', '"DTV Atkinson"']].forEach(function (x) {
+      var b = h('div', 'btn focusable', esc(x[1])); fnBtns[x[0]] = b;
+      if (x[2]) b.style.fontFamily = x[2] + ', sans-serif';
+      b._onEnter = function () { setFn(x[0]); };
+      tgFn.appendChild(b);
+    });
+    function setFn(v) { st.font = v; Store.saveSettings(st); applyText(); for (var k in fnBtns) fnBtns[k].classList.toggle('active', k === v); }
+    setFn(st.font || 'default');
+    rFn.appendChild(tgFn); form.appendChild(rFn);
+    form.appendChild(h('div', 'form-note', tr('Vale para todo o app, menos a legenda, que tem tamanho próprio em Legendas e áudio. Nos idiomas com outro alfabeto (chinês, japonês, árabe…), a fonte do aparelho continua sendo usada.')));
     var r1 = h('div', 'frow'); r1.innerHTML = '<label>' + tr('TV ao vivo') + '</label>';
     var tg = h('div', 'toggle'), bT = h('div', 'btn focusable', 'MPEG-TS (.ts)'), bH = h('div', 'btn focusable', 'HLS (.m3u8)');
     function setF(f) { st.liveFormat = f; Store.saveSettings(st); bT.classList.toggle('active', f === 'ts'); bH.classList.toggle('active', f === 'm3u8'); }
@@ -1441,6 +1471,33 @@
     var b2 = h('div', 'btn focusable', tr('Trocar de lista')); b2._onEnter = function () { resetTo('profiles'); };
     btns.appendChild(b1); btns.appendChild(b2);
     form.appendChild(btns);
+    /* agrupa as linhas em seções; cada linha leva junto as notas logo abaixo dela */
+    var SECTIONS = [
+      [tr('Aparência'), [tr('Idioma'), tr('Tema'), tr('Tamanho do texto'), tr('Fonte')]],
+      [tr('Reprodução'), [tr('TV ao vivo'), tr('Formatos por canal'), tr('Resoluções'), tr('Buffer'), tr('Reconexão automática'), tr('Legendas e áudio'), tr('Cortar borda de baixo')]],
+      [tr('Controle e teclado'), [tr('Segurar OK para favoritar'), tr('Ao digitar')]],
+      [tr('Segurança e backup'), [tr('Controle parental'), tr('Backup')]],
+      /* por último: a fileira de botões (Limpar histórico / Trocar de lista) fecha a tela */
+      [tr('Lista e conteúdo'), [tr('Lista'), tr('Conta'), tr('Dublado / Leg.'), tr('Ordem das categorias'), '__btns']]
+    ];
+    var units = {}, order = [], cur = null;
+    Array.prototype.slice.call(form.children).forEach(function (el) {
+      if (el.classList.contains('frow')) {
+        var lb = el.querySelector('label'), key = lb ? lb.textContent : '__btns';
+        cur = { key: key, nodes: [] }; units[key] = cur; order.push(cur);
+      }
+      if (cur) cur.nodes.push(el);
+    });
+    form.innerHTML = '';
+    var placed = {};
+    SECTIONS.forEach(function (sec) {
+      var list = sec[1].filter(function (k) { return units[k]; });
+      if (!list.length) return;
+      form.appendChild(h('div', 'form-section', esc(sec[0])));
+      list.forEach(function (k) { placed[k] = 1; units[k].nodes.forEach(function (n) { form.appendChild(n); }); });
+    });
+    /* alguma linha sem seção (não deve acontecer): vai no fim, para não sumir */
+    order.forEach(function (u) { if (!placed[u.key]) u.nodes.forEach(function (n) { form.appendChild(n); }); });
     var scroller = h('div', 'settings-scroll scroll');
     scroller.appendChild(form);
     screenEl.appendChild(scroller);

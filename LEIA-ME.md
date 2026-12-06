@@ -239,6 +239,12 @@ Um aviso aparece enquanto você segura, para saber o que vai acontecer. Soltando
 
 O tempo para favoritar (e para ocultar/mostrar na edição) pode ser trocado em **Configurações → Segurar OK para favoritar**: 1 s, 1,5 s (padrão), 2 s, 3 s ou Desligado.
 
+## Tamanho do texto e fonte
+
+Em **Configurações → Tamanho do texto**, escolha Pequeno, Normal, Grande ou Muito grande. Em **Fonte**, escolha Padrão, Inter, Nunito ou Atkinson (feita para máxima legibilidade, boa para ver de longe). Vale para o app inteiro, menos a legenda, que tem tamanho próprio em Legendas e áudio. Nos idiomas com outro alfabeto (chinês, japonês, árabe…), a fonte do aparelho continua sendo usada.
+
+As fontes ficam na pasta `fonts` (licença SIL Open Font License). Se mudar algum tamanho de letra no `css/style.css`, rode `python tools/gen-textsize.py` para refazer o `css/textsize.css`.
+
 ## Faixa verde embaixo do vídeo
 
 Alguns filmes de IPTV têm um defeito no próprio arquivo que aparece como uma linha verde embaixo da imagem no Android e no PC (na TV Samsung o player já esconde). Em **Configurações → Cortar borda de baixo**, escolha 0,5%, 0,7% (resolve a maioria), 1% ou 1,5%. A imagem não é ampliada: só uma tira fina embaixo fica escondida.
