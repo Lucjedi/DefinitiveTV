@@ -1,4 +1,4 @@
-/* Player: usa o AVPlay da Samsung na TV e o <video> (com hls.js) no PC. */
+/* Player: usa o AVPlay da Samsung na TV, o ExoPlayer nativo no app Android e o <video> (com hls.js) no PC. */
 var Player = (function () {
   var av = (typeof webapis !== 'undefined' && webapis.avplay) ? webapis.avplay : null;
   var video = document.getElementById('html-player');
@@ -14,7 +14,11 @@ var Player = (function () {
     if (h > r.h) { h = r.h; w = Math.round(r.h * ratio); }
     return { x: r.x + Math.round((r.w - w) / 2), y: r.y + Math.round((r.h - h) / 2), w: w, h: h };
   }
-  var api = { handler: null, native: !!av };
+  /* Android: ExoPlayer (plugin DtvPlayer). As chamadas são assíncronas; posição, duração e faixas chegam por eventos. */
+  var nat = (!av && typeof Native !== 'undefined' && Native && Native.player) ? Native.player : null;
+  var gen = 0, ns = { pos: 0, dur: 0, tracks: null };
+  function noop() {}
+  var api = { handler: null, native: !!(av || nat) };
 
   /* ---------- faixas de áudio e legendas (vêm de dentro do vídeo) ---------- */
   var LANG_NAMES = {
@@ -77,6 +81,12 @@ var Player = (function () {
         var cur = av.getCurrentStreamInfo() || [];
         for (var j = 0; j < cur.length; j++) if (cur[j].type === 'AUDIO') for (var k = 0; k < audio.length; k++) if (audio[k].id === cur[j].index) a = k;
       } catch (e) {}
+    } else if (nat) {
+      var d = ns.tracks || {};
+      (d.audio || []).forEach(function (x) { audio.push({ id: x.id, lang: x.lang, name: x.name, ch: x.ch }); });
+      (d.text || []).forEach(function (x) { text.push({ id: x.id, lang: x.lang, name: x.name, forced: !!x.forced }); });
+      if (d.a >= 0) a = d.a;
+      t = d.t >= 0 ? d.t : -1;
     } else if (hls) {
       (hls.audioTracks || []).forEach(function (x, i) { audio.push({ id: i, lang: x.lang, name: x.name }); });
       (hls.subtitleTracks || []).forEach(function (x, i) { text.push({ id: i, lang: x.lang, name: x.name, forced: !!x.forced }); });
@@ -99,6 +109,7 @@ var Player = (function () {
   function selectAudio(i, save) {
     var x = trk.audio[i]; if (!x) return;
     if (av) { try { av.setSelectTrack('AUDIO', x.id); } catch (e) {} }
+    else if (nat) nat.selectAudio({ id: x.id }).catch(noop);
     else if (hls) hls.audioTrack = x.id;
     else if (video.audioTracks) for (var k = 0; k < video.audioTracks.length; k++) video.audioTracks[k].enabled = (k === x.id);
     trk.a = i;
@@ -110,7 +121,8 @@ var Player = (function () {
     if (av) {
       if (x) { try { av.setSelectTrack('TEXT', x.id); } catch (e) {} try { av.setSilentSubtitle(false); } catch (e) {} }
       else { try { av.setSilentSubtitle(true); } catch (e) {} }
-    } else if (hls) { hls.subtitleDisplay = false; hls.subtitleTrack = x ? x.id : -1; }
+    } else if (nat) { nat.selectText({ id: x ? x.id : -1 }).catch(noop); }
+    else if (hls) { hls.subtitleDisplay = false; hls.subtitleTrack = x ? x.id : -1; }
     else if (video.textTracks) for (var k = 0; k < video.textTracks.length; k++) video.textTracks[k].mode = (x && k === x.id) ? 'hidden' : 'disabled';
     trk.t = x ? i : -1;
     if (!x) emit('subtitle', null);
@@ -206,6 +218,14 @@ var Player = (function () {
         var s = app.width / 1920, k = 1920 / window.innerWidth;
         av.setDisplayRect(Math.round((app.left + r.x * s) * k), Math.round((app.top + r.y * s) * k), Math.round(r.w * s * k), Math.round(r.h * s * k));
       } catch (e) {}
+    } else if (nat) {
+      /* a página é transparente onde o vídeo aparece; o ExoPlayer fica por baixo, em pixels da tela */
+      try {
+        var ar = document.getElementById('app').getBoundingClientRect();
+        var sc = ar.width / 1920, dp = window.devicePixelRatio || 1;
+        nat.setRect({ x: Math.round((ar.left + r.x * sc) * dp), y: Math.round((ar.top + r.y * sc) * dp),
+          w: Math.round(r.w * sc * dp), h: Math.round(r.h * sc * dp), fill: mode !== 'original' }).catch(noop);
+      } catch (e) {}
     } else {
       video.setAttribute('style', st + 'object-fit:' + (mode === 'original' ? 'contain' : 'fill') + ';');
     }
@@ -235,7 +255,7 @@ var Player = (function () {
     url = u; paused = false; curOpts = opts;
     started = false; lastMs = -1; lastProg = Date.now(); playingSince = 0;
     emit('buffering', true);
-    if (av) playNative(u, opts); else playHtml(u, opts);
+    if (av) playNative(u, opts); else if (nat) playNat(u, opts); else playHtml(u, opts);
   }
 
   function playNative(u, opts) {
@@ -271,6 +291,29 @@ var Player = (function () {
         setTimeout(function () { if (url === u) tracksChanged(); }, 2500);
       }, function (e) { if (url === u) emit('error', e); });
     } catch (e) { emit('error', e); }
+  }
+
+  function playNat(u, opts) {
+    gen++;
+    ns = { pos: opts.startAt || 0, dur: 0, tracks: null };
+    applyRect();
+    var bp = bufferPreset();
+    nat.open({ url: u, gen: gen, startAt: Math.floor(opts.startAt || 0), live: !!opts.live,
+      bufPlay: bp ? bp.play : 0, bufResume: bp ? bp.resume : 0 }).catch(function (e) { if (url === u) emit('error', (e && e.message) || 'erro'); });
+  }
+  if (nat) {
+    nat.addListener('event', function (d) {
+      if (!d || !url || d.gen !== gen) return;
+      switch (d.type) {
+        case 'buffering': emit('buffering', !!d.v); break;
+        case 'playing': emit('buffering', false); emit('playing'); break;
+        case 'time': ns.pos = d.ms || 0; ns.dur = d.dur || 0; emit('time', ns.pos); break;
+        case 'ended': emit('ended'); break;
+        case 'error': emit('error', d.msg || 'erro'); break;
+        case 'tracks': ns.tracks = d; tracksChanged(); break;
+        case 'cue': if (trk.t >= 0) emit('subtitle', d.text ? { text: d.text, dur: 0 } : null); break;
+      }
+    });
   }
 
   function playHtml(u, opts) {
@@ -336,6 +379,9 @@ var Player = (function () {
       try { av.stop(); } catch (e) {}
       try { av.close(); } catch (e) {}
       obj.style.display = 'none';
+    } else if (nat) {
+      gen++;
+      nat.stop().catch(noop);
     } else {
       if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
       try { video.pause(); } catch (e) {}
@@ -345,11 +391,11 @@ var Player = (function () {
     }
   }
   function pause() {
-    if (av) { try { av.pause(); } catch (e) {} } else video.pause();
+    if (av) { try { av.pause(); } catch (e) {} } else if (nat) nat.pause().catch(noop); else video.pause();
     paused = true;
   }
   function resume() {
-    if (av) { try { av.play(); } catch (e) {} } else { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+    if (av) { try { av.play(); } catch (e) {} } else if (nat) nat.resume().catch(noop); else { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
     paused = false;
   }
   function togglePause() { if (!url) return false; if (paused) resume(); else pause(); return paused; }
@@ -357,19 +403,22 @@ var Player = (function () {
     if (!url) return;
     ms = Math.max(0, Math.floor(ms));
     if (av) { try { av.seekTo(ms, function () {}, function () {}); } catch (e) {} }
+    else if (nat) { ns.pos = ms; nat.seek({ ms: ms }).catch(noop); }
     else { try { video.currentTime = ms / 1000; } catch (e) {} }
   }
   function time() {
     if (av) { try { return av.getCurrentTime(); } catch (e) { return 0; } }
+    if (nat) return ns.pos;
     return (video.currentTime || 0) * 1000;
   }
   function duration() {
     if (av) { try { return av.getDuration(); } catch (e) { return 0; } }
+    if (nat) return ns.dur;
     var d = video.duration; return isFinite(d) ? d * 1000 : 0;
   }
 
   document.addEventListener('visibilitychange', function () {
-    if (!url) return;
+    if (!url || nat) return; /* no Android o próprio player pausa e volta quando o app sai e volta */
     if (document.hidden) { if (av) { try { av.suspend(); } catch (e) {} } else video.pause(); }
     else { if (av) { try { av.restore(); } catch (e) {} } else if (!paused) { var p = video.play(); if (p && p.catch) p.catch(function () {}); } }
   });

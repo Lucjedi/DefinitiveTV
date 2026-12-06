@@ -328,7 +328,13 @@ var I18N = (function () {
     "Configurações (tema, idioma, buffer, legendas…)",
     "Ordem e categorias ocultas",
     "Formatos por canal (TS/M3U8)",
-    "Controle parental (PIN e palavras)"
+    "Controle parental (PIN e palavras)",
+    "O arquivo {0} é gravado na pasta Documentos do aparelho. Ele inclui as senhas das listas, se marcadas.",
+    "Gravar em Documentos",
+    "Coloque o arquivo {0} na pasta Documentos do aparelho.",
+    "Procurar em Documentos",
+    "O arquivo {0} não está na pasta Documentos.",
+    "Não foi possível acessar a pasta Documentos."
   ];
   var DATA = {}; 
   DATA.en = [
@@ -658,7 +664,13 @@ var I18N = (function () {
     "Settings (theme, language, buffer, subtitles…)",
     "Order and hidden categories",
     "Per-channel formats (TS/M3U8)",
-    "Parental control (PIN and words)"
+    "Parental control (PIN and words)",
+    "The file {0} is saved in the device's Documents folder. It includes the list passwords, if selected.",
+    "Save to Documents",
+    "Put the file {0} in the device's Documents folder.",
+    "Search in Documents",
+    "The file {0} is not in the Documents folder.",
+    "Could not access the Documents folder."
   ];
   DATA.es = [
     "TV en vivo",
@@ -987,7 +999,13 @@ var I18N = (function () {
     "Ajustes (tema, idioma, búfer, subtítulos…)",
     "Orden y categorías ocultas",
     "Formatos por canal (TS/M3U8)",
-    "Control parental (PIN y palabras)"
+    "Control parental (PIN y palabras)",
+    "El archivo {0} se guarda en la carpeta Documentos del dispositivo. Incluye las contraseñas de las listas, si se marcan.",
+    "Guardar en Documentos",
+    "Coloca el archivo {0} en la carpeta Documentos del dispositivo.",
+    "Buscar en Documentos",
+    "El archivo {0} no está en la carpeta Documentos.",
+    "No se pudo acceder a la carpeta Documentos."
   ];
   DATA.fr = [
     "TV en direct",
@@ -1316,7 +1334,13 @@ var I18N = (function () {
     "Paramètres (thème, langue, mémoire tampon, sous-titres…)",
     "Ordre et catégories masquées",
     "Formats par chaîne (TS/M3U8)",
-    "Contrôle parental (PIN et mots)"
+    "Contrôle parental (PIN et mots)",
+    "Le fichier {0} est enregistré dans le dossier Documents de l'appareil. Il contient les mots de passe des listes, s'ils sont cochés.",
+    "Enregistrer dans Documents",
+    "Placez le fichier {0} dans le dossier Documents de l'appareil.",
+    "Chercher dans Documents",
+    "Le fichier {0} n'est pas dans le dossier Documents.",
+    "Impossible d'accéder au dossier Documents."
   ];
   DATA.de = [
     "Live-TV",
@@ -1645,7 +1669,13 @@ var I18N = (function () {
     "Einstellungen (Design, Sprache, Puffer, Untertitel…)",
     "Reihenfolge und ausgeblendete Kategorien",
     "Formate pro Sender (TS/M3U8)",
-    "Kindersicherung (PIN und Wörter)"
+    "Kindersicherung (PIN und Wörter)",
+    "Die Datei {0} wird im Ordner „Dokumente“ des Geräts gespeichert. Sie enthält die Passwörter der Listen, falls ausgewählt.",
+    "In „Dokumente“ speichern",
+    "Lege die Datei {0} in den Ordner „Dokumente“ des Geräts.",
+    "In „Dokumente“ suchen",
+    "Die Datei {0} ist nicht im Ordner „Dokumente“.",
+    "Kein Zugriff auf den Ordner „Dokumente“."
   ];
   DATA.it = [
     "TV in diretta",
@@ -1974,7 +2004,13 @@ var I18N = (function () {
     "Impostazioni (tema, lingua, buffer, sottotitoli…)",
     "Ordine e categorie nascoste",
     "Formati per canale (TS/M3U8)",
-    "Parental control (PIN e parole)"
+    "Parental control (PIN e parole)",
+    "Il file {0} viene salvato nella cartella Documenti del dispositivo. Include le password delle liste, se selezionate.",
+    "Salva in Documenti",
+    "Metti il file {0} nella cartella Documenti del dispositivo.",
+    "Cerca in Documenti",
+    "Il file {0} non è nella cartella Documenti.",
+    "Impossibile accedere alla cartella Documenti."
   ];
   DATA.ru = [
     "ТВ онлайн",
@@ -2303,7 +2339,13 @@ var I18N = (function () {
     "Настройки (тема, язык, буфер, субтитры…)",
     "Порядок и скрытые категории",
     "Форматы по каналам (TS/M3U8)",
-    "Родительский контроль (PIN и слова)"
+    "Родительский контроль (PIN и слова)",
+    "Файл {0} сохраняется в папке «Документы» устройства. Он содержит пароли списков, если они отмечены.",
+    "Сохранить в «Документы»",
+    "Поместите файл {0} в папку «Документы» устройства.",
+    "Искать в «Документах»",
+    "Файла {0} нет в папке «Документы».",
+    "Не удалось открыть папку «Документы»."
   ];
   DATA.zh = [
     "电视直播",
@@ -2632,7 +2674,13 @@ var I18N = (function () {
     "设置（主题、语言、缓冲、字幕…）",
     "分类顺序和隐藏分类",
     "按频道格式（TS/M3U8）",
-    "家长控制（PIN 和关键词）"
+    "家长控制（PIN 和关键词）",
+    "文件 {0} 保存在设备的“文档”文件夹中。如已勾选，其中包含列表密码。",
+    "保存到“文档”",
+    "请将文件 {0} 放入设备的“文档”文件夹。",
+    "在“文档”中查找",
+    "“文档”文件夹中没有文件 {0}。",
+    "无法访问“文档”文件夹。"
   ];
   DATA.ja = [
     "ライブTV",
@@ -2961,7 +3009,13 @@ var I18N = (function () {
     "設定（テーマ、言語、バッファ、字幕…）",
     "並び順と非表示のカテゴリ",
     "チャンネルごとの形式（TS/M3U8）",
-    "ペアレンタルコントロール（PINとキーワード）"
+    "ペアレンタルコントロール（PINとキーワード）",
+    "ファイル {0} は端末の「ドキュメント」フォルダに保存されます。選択した場合、リストのパスワードも含まれます。",
+    "「ドキュメント」に保存",
+    "ファイル {0} を端末の「ドキュメント」フォルダに入れてください。",
+    "「ドキュメント」から探す",
+    "ファイル {0} が「ドキュメント」フォルダにありません。",
+    "「ドキュメント」フォルダにアクセスできません。"
   ];
   DATA.ko = [
     "실시간 TV",
@@ -3290,7 +3344,13 @@ var I18N = (function () {
     "설정 (테마, 언어, 버퍼, 자막…)",
     "순서 및 숨긴 카테고리",
     "채널별 형식 (TS/M3U8)",
-    "자녀 보호 (PIN 및 단어)"
+    "자녀 보호 (PIN 및 단어)",
+    "파일 {0}은(는) 기기의 문서 폴더에 저장됩니다. 선택한 경우 목록 비밀번호가 포함됩니다.",
+    "문서 폴더에 저장",
+    "파일 {0}을(를) 기기의 문서 폴더에 넣으세요.",
+    "문서 폴더에서 찾기",
+    "문서 폴더에 파일 {0}이(가) 없습니다.",
+    "문서 폴더에 접근할 수 없습니다."
   ];
   DATA.ar = [
     "البث المباشر",
@@ -3619,7 +3679,13 @@ var I18N = (function () {
     "الإعدادات (المظهر واللغة والتخزين المؤقت والترجمة…)",
     "ترتيب الفئات والفئات المخفية",
     "الصيغ حسب القناة (TS/M3U8)",
-    "الرقابة الأبوية (PIN والكلمات)"
+    "الرقابة الأبوية (PIN والكلمات)",
+    "يُحفظ الملف {0} في مجلد المستندات على الجهاز. ويتضمن كلمات مرور القوائم إذا تم تحديدها.",
+    "الحفظ في المستندات",
+    "ضع الملف {0} في مجلد المستندات على الجهاز.",
+    "البحث في المستندات",
+    "الملف {0} غير موجود في مجلد المستندات.",
+    "تعذّر الوصول إلى مجلد المستندات."
   ];
   DATA.hi = [
     "लाइव टीवी",
@@ -3948,7 +4014,13 @@ var I18N = (function () {
     "सेटिंग्स (थीम, भाषा, बफ़र, सबटाइटल…)",
     "क्रम और छिपी श्रेणियाँ",
     "चैनल के हिसाब से फ़ॉर्मेट (TS/M3U8)",
-    "पैरेंटल कंट्रोल (PIN और शब्द)"
+    "पैरेंटल कंट्रोल (PIN और शब्द)",
+    "फ़ाइल {0} डिवाइस के Documents फ़ोल्डर में सहेजी जाती है। चुने जाने पर इसमें सूचियों के पासवर्ड शामिल होते हैं।",
+    "Documents में सहेजें",
+    "फ़ाइल {0} को डिवाइस के Documents फ़ोल्डर में रखें।",
+    "Documents में खोजें",
+    "फ़ाइल {0} Documents फ़ोल्डर में नहीं है।",
+    "Documents फ़ोल्डर तक पहुँच नहीं हो सकी।"
   ];
   DATA.bn = [
     "লাইভ টিভি",
@@ -4277,7 +4349,13 @@ var I18N = (function () {
     "সেটিংস (থিম, ভাষা, বাফার, সাবটাইটেল…)",
     "ক্রম ও লুকানো ক্যাটাগরি",
     "চ্যানেল অনুযায়ী ফরম্যাট (TS/M3U8)",
-    "প্যারেন্টাল কন্ট্রোল (PIN ও শব্দ)"
+    "প্যারেন্টাল কন্ট্রোল (PIN ও শব্দ)",
+    "ফাইল {0} ডিভাইসের Documents ফোল্ডারে সংরক্ষিত হয়। নির্বাচিত হলে এতে তালিকার পাসওয়ার্ড থাকে।",
+    "Documents-এ সংরক্ষণ করুন",
+    "ফাইল {0} ডিভাইসের Documents ফোল্ডারে রাখুন।",
+    "Documents-এ খুঁজুন",
+    "ফাইল {0} Documents ফোল্ডারে নেই।",
+    "Documents ফোল্ডারে প্রবেশ করা যায়নি।"
   ];
   DATA.id = [
     "TV Langsung",
@@ -4606,7 +4684,13 @@ var I18N = (function () {
     "Pengaturan (tema, bahasa, buffer, subtitel…)",
     "Urutan dan kategori tersembunyi",
     "Format per saluran (TS/M3U8)",
-    "Kontrol orang tua (PIN dan kata)"
+    "Kontrol orang tua (PIN dan kata)",
+    "File {0} disimpan di folder Dokumen perangkat. File ini berisi kata sandi daftar, jika dipilih.",
+    "Simpan ke Dokumen",
+    "Taruh file {0} di folder Dokumen perangkat.",
+    "Cari di Dokumen",
+    "File {0} tidak ada di folder Dokumen.",
+    "Tidak dapat mengakses folder Dokumen."
   ];
   DATA.tr = [
     "Canlı TV",
@@ -4935,7 +5019,13 @@ var I18N = (function () {
     "Ayarlar (tema, dil, arabellek, altyazı…)",
     "Sıra ve gizli kategoriler",
     "Kanal bazında biçimler (TS/M3U8)",
-    "Ebeveyn denetimi (PIN ve kelimeler)"
+    "Ebeveyn denetimi (PIN ve kelimeler)",
+    "{0} dosyası cihazın Belgeler klasörüne kaydedilir. Seçilirse liste şifrelerini içerir.",
+    "Belgeler'e kaydet",
+    "{0} dosyasını cihazın Belgeler klasörüne koyun.",
+    "Belgeler'de ara",
+    "{0} dosyası Belgeler klasöründe yok.",
+    "Belgeler klasörüne erişilemedi."
   ];
 
   function supported(c) { if (c === 'pt') return true; for (var i = 1; i < LANGS.length; i++) if (LANGS[i][0] === c) return true; return false; }

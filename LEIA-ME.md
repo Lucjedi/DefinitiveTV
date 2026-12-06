@@ -226,3 +226,13 @@ Só para listas Xtream, e só na TV (no PC é sempre M3U8).
 - O arquivo tem as senhas das listas em texto, se marcadas: guarde o pendrive com cuidado.
 - No PC (para testar): exportar baixa o arquivo; importar abre o seletor de arquivo.
 - Precisa das permissões de arquivos (filesystem) no config.xml, já incluídas.
+
+## App para Android (TV Box, Android TV, celular)
+
+O mesmo app também roda no Android 8 ou mais novo. O arquivo `DefinitiveTV.apk` fica nas Releases do GitHub.
+
+- O player é o ExoPlayer, nativo do Android: toca TS, M3U8, MKV, várias faixas de áudio e legendas.
+- O controle do Android TV funciona igual ao da Samsung: setas, OK, Voltar, botões coloridos, play/pause e CH+/CH−.
+- No celular dá para usar com toque. A tela fica deitada e em tela cheia.
+- O backup é gravado na pasta **Documentos** do aparelho (`DefinitiveTV-backup.json`). Para importar, coloque o arquivo nessa pasta, ou use "Escolher arquivo…".
+- Formato TS/M3U8 por canal e reconexão automática funcionam como na TV.

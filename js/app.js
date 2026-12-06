@@ -5,6 +5,7 @@
   var appEl = document.getElementById('app');
   var screenEl = document.getElementById('screen');
   if (IS_TIZEN) document.documentElement.classList.add('tizen');
+  if (IS_ANDROID) document.documentElement.classList.add('android');
 
   /* ---------- ícones ---------- */
   var ICON = {
@@ -35,7 +36,7 @@
     shield: '<svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg>'
   };
   var LABEL = { live: tr('TV ao Vivo'), vod: tr('Filmes'), series: tr('Séries') };
-  var APP_VERSION = '1.0';
+  var APP_VERSION = '1.1';
 
   /* ---------- estado ---------- */
   var S = { provider: null, profile: null, account: null, cache: {}, stack: [], current: null, keyHandler: null, playerEvent: null, timers: {}, token: 0, unlocked: false };
@@ -266,7 +267,7 @@
   function resetTo(name) { S.stack = []; S.current = null; go(name); }
   function exitApp() {
     Dialog.open(tr('Sair do aplicativo?'), '', [
-      { label: tr('Sair'), action: function () { Player.stop(); if (IS_TIZEN) { try { tizen.application.getCurrentApplication().exit(); } catch (e) {} } else toast(tr('No PC é só fechar a aba')); } },
+      { label: tr('Sair'), action: function () { Player.stop(); if (IS_TIZEN) { try { tizen.application.getCurrentApplication().exit(); } catch (e) {} } else if (Native && Native.app) { Native.app.exitApp().catch(function () {}); } else toast(tr('No PC é só fechar a aba')); } },
       { label: tr('Cancelar') }
     ]);
   }
@@ -458,7 +459,7 @@
       if (tok !== S.token) return;
       Loading.hide();
       var msg = err && err.message ? err.message : String(err);
-      if (!IS_TIZEN && /rede|CORS/i.test(msg)) msg += '\n\n' + tr('No PC o Chrome bloqueia servidores IPTV (CORS). Para testar com sua lista, abra o Chrome do jeito explicado no LEIA-ME, ou use o Modo demonstração. Na TV isso não acontece.');
+      if (!IS_TIZEN && !IS_ANDROID && /rede|CORS/i.test(msg)) msg += '\n\n' + tr('No PC o Chrome bloqueia servidores IPTV (CORS). Para testar com sua lista, abra o Chrome do jeito explicado no LEIA-ME, ou use o Modo demonstração. Na TV isso não acontece.');
       Dialog.open(tr('Não foi possível conectar'), msg);
     });
   }
@@ -1516,9 +1517,23 @@
       } catch (e) { cb(e); }
     }
     function usbErr(e) { return e === 'nousb' ? tr('Nenhum pendrive encontrado. Conecte um pendrive na TV e tente de novo.') : e === 'nofile' ? tr('O arquivo {0} não está no pendrive.', FILE) : e === 'nofs' ? tr('Esta TV não deixa o app acessar o pendrive.') : tr('Não foi possível acessar o pendrive.'); }
-    /* exporta: TV grava no pendrive; PC baixa o arquivo */
+    /* ---- pasta Documentos (app Android) ---- */
+    var hasDocs = IS_ANDROID && Native && Native.fs;
+    function docsErr(e) {
+      var m = String((e && e.message) || e || '');
+      return /exist|not found|no such|ENOENT/i.test(m) ? tr('O arquivo {0} não está na pasta Documentos.', FILE) : tr('Não foi possível acessar a pasta Documentos.');
+    }
+    function withDocs(fn) { Native.fs.requestPermissions().then(fn, fn); }
+    /* exporta: TV grava no pendrive; Android grava em Documentos; PC baixa o arquivo */
     function save(sel, cb) {
       var text = JSON.stringify(collect(sel), null, 1);
+      if (hasDocs) {
+        withDocs(function () {
+          Native.fs.writeFile({ path: FILE, directory: 'DOCUMENTS', data: text, encoding: 'utf8', recursive: true })
+            .then(function () { cb(null, 'Documents/' + FILE); }, function (e) { cb(docsErr(e)); });
+        });
+        return;
+      }
       if (!IS_TIZEN) {
         try {
           var a = document.createElement('a');
@@ -1533,9 +1548,8 @@
         writeUsb(l[0], text, function (e2, path) { cb(e2 ? usbErr(e2) : null, path); });
       });
     }
-    /* importa: TV procura o arquivo nos pendrives; PC abre o seletor de arquivo */
-    function load(cb) {
-      if (!IS_TIZEN) {
+    /* seletor de arquivo do sistema (PC e celular Android) */
+    function pick(cb) {
         var inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
         inp.onchange = function () {
           var f = inp.files && inp.files[0]; if (!f) return;
@@ -1544,8 +1558,18 @@
           r.readAsText(f);
         };
         inp.click();
+    }
+    /* importa: TV procura o arquivo nos pendrives; Android lê de Documentos; PC abre o seletor de arquivo */
+    function load(cb) {
+      if (hasDocs) {
+        withDocs(function () {
+          Native.fs.readFile({ path: FILE, directory: 'DOCUMENTS', encoding: 'utf8' }).then(function (r) {
+            var d = parse(r && r.data); if (d) cb(null, d); else cb(tr('Arquivo de backup inválido.'));
+          }, function (e) { cb(docsErr(e)); });
+        });
         return;
       }
+      if (!IS_TIZEN) { pick(cb); return; }
       usbList(function (e, l) {
         if (e) { cb(usbErr(e)); return; }
         var i = 0;
@@ -1558,7 +1582,7 @@
         })();
       });
     }
-    return { PARTS: PARTS, FILE: FILE, save: save, load: load, apply: apply };
+    return { PARTS: PARTS, FILE: FILE, save: save, load: load, pick: pick, apply: apply };
   })();
 
   function checkList(form, items, sel, onChange) {
@@ -1575,9 +1599,9 @@
     var form = h('div', 'form form-backup'); form.setAttribute('data-zone', 'form');
     form.appendChild(h('div', 'form-note backup-lead', tr('Escolha o que vai para o backup:')));
     checkList(form, Backup.PARTS, sel);
-    form.appendChild(h('div', 'form-note', IS_TIZEN ? tr('O arquivo {0} é gravado na raiz do pendrive. Ele inclui as senhas das listas, se marcadas: guarde o pendrive com cuidado.', Backup.FILE) : tr('No PC, o arquivo {0} é baixado para a pasta de downloads.', Backup.FILE)));
+    form.appendChild(h('div', 'form-note', IS_TIZEN ? tr('O arquivo {0} é gravado na raiz do pendrive. Ele inclui as senhas das listas, se marcadas: guarde o pendrive com cuidado.', Backup.FILE) : IS_ANDROID ? tr('O arquivo {0} é gravado na pasta Documentos do aparelho. Ele inclui as senhas das listas, se marcadas.', Backup.FILE) : tr('No PC, o arquivo {0} é baixado para a pasta de downloads.', Backup.FILE)));
     var row = h('div', 'frow frow-btns'); row.setAttribute('data-zone', 'row');
-    var go1 = h('div', 'btn btn-primary focusable', ICON.usb + (IS_TIZEN ? tr('Gravar no pendrive') : tr('Baixar arquivo')));
+    var go1 = h('div', 'btn btn-primary focusable', ICON.usb + (IS_TIZEN ? tr('Gravar no pendrive') : IS_ANDROID ? tr('Gravar em Documentos') : tr('Baixar arquivo')));
     go1._onEnter = function () {
       var any = false; for (var k in sel) if (sel[k]) any = true;
       if (!any) { toast(tr('Marque pelo menos um item')); return; }
@@ -1620,9 +1644,9 @@
     }
     function ask() {
       form.innerHTML = '';
-      form.appendChild(h('div', 'form-note backup-lead', IS_TIZEN ? tr('Conecte o pendrive com o arquivo {0} na TV.', Backup.FILE) : tr('Escolha o arquivo {0} no computador.', Backup.FILE)));
+      form.appendChild(h('div', 'form-note backup-lead', IS_TIZEN ? tr('Conecte o pendrive com o arquivo {0} na TV.', Backup.FILE) : IS_ANDROID ? tr('Coloque o arquivo {0} na pasta Documentos do aparelho.', Backup.FILE) : tr('Escolha o arquivo {0} no computador.', Backup.FILE)));
       var row = h('div', 'frow frow-btns'); row.setAttribute('data-zone', 'row');
-      var b = h('div', 'btn btn-primary focusable', ICON.usb + (IS_TIZEN ? tr('Procurar no pendrive') : tr('Escolher arquivo…')));
+      var b = h('div', 'btn btn-primary focusable', ICON.usb + (IS_TIZEN ? tr('Procurar no pendrive') : IS_ANDROID ? tr('Procurar em Documentos') : tr('Escolher arquivo…')));
       b._onEnter = function () {
         if (IS_TIZEN) Loading.show(tr('Procurando backup...'));
         Backup.load(function (err, d) {
@@ -1631,7 +1655,19 @@
           showData(d);
         });
       };
-      row.appendChild(b); form.appendChild(row);
+      row.appendChild(b);
+      /* Android: também dá para escolher o arquivo em outra pasta (celulares e aparelhos com gerenciador de arquivos) */
+      if (IS_ANDROID) {
+        var b2 = h('div', 'btn focusable', tr('Escolher arquivo…'));
+        b2._onEnter = function () {
+          Backup.pick(function (err, d) {
+            if (err) { Dialog.open(tr('Erro'), err, [{ label: 'OK' }]); return; }
+            showData(d);
+          });
+        };
+        row.appendChild(b2);
+      }
+      form.appendChild(row);
       Nav.focus(b);
     }
     ask();
@@ -1968,7 +2004,7 @@
       return items;
     }
     /* formato por canal: só listas Xtream e só na TV (no PC é sempre M3U8) */
-    function fmtAvail() { return !!(S.provider && S.provider.setChFormat && (IS_TIZEN || window.DTV_FMT_TEST)); }
+    function fmtAvail() { return !!(S.provider && S.provider.setChFormat && (IS_TIZEN || IS_ANDROID || window.DTV_FMT_TEST)); }
     function fmtDefault() { return Store.settings().liveFormat || 'ts'; }
     function tbType() { var it = tbItems()[tb.idx]; return it ? it.type : null; }
     function renderToolbar() {
@@ -2284,12 +2320,16 @@
     10009: 'back', 8: 'back', 27: 'back',
     427: 'chup', 428: 'chdown', 33: 'chup', 34: 'chdown',
     415: 'play', 19: 'pause', 10252: 'playpause', 32: 'playpause', 413: 'stop', 417: 'ff', 412: 'rw',
-    403: 'red', 404: 'green', 405: 'yellow', 406: 'blue', 70: 'yellow', 82: 'red'
+    403: 'red', 404: 'green', 405: 'yellow', 406: 'blue', 70: 'yellow', 82: 'red',
+    179: 'playpause', 178: 'stop', 250: 'play'
   };
-  function keyName(c) {
+  /* controles do Android TV: alguns botões só chegam com o nome da tecla */
+  var KEYNAMES = { MediaPlayPause: 'playpause', MediaPlay: 'play', MediaPause: 'pause', MediaStop: 'stop', MediaFastForward: 'ff', MediaRewind: 'rw',
+    ChannelUp: 'chup', ChannelDown: 'chdown', ColorF0Red: 'red', ColorF1Green: 'green', ColorF2Yellow: 'yellow', ColorF3Blue: 'blue', GoBack: 'back', BrowserBack: 'back' };
+  function keyName(c, e) {
     if (c >= 48 && c <= 57) return String(c - 48);
     if (c >= 96 && c <= 105) return String(c - 96);
-    return KEYMAP[c] || null;
+    return KEYMAP[c] || (e && e.key && KEYNAMES[e.key]) || null;
   }
   function registerKeys() {
     if (!IS_TIZEN) return;
@@ -2297,7 +2337,7 @@
       'ColorF0Red', 'ColorF1Green', 'ColorF2Yellow', 'ColorF3Blue', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
     names.forEach(function (n) { try { tizen.tvinputdevice.registerKey(n); } catch (e) {} });
   }
-  document.addEventListener('keydown', function (e) {
+  function onKey(e) {
     var ae = document.activeElement, c = e.keyCode;
     if (ae && ae.tagName === 'INPUT') {
       /* editando um campo: deixa digitar; OK/cima/baixo/voltar saem do campo */
@@ -2309,7 +2349,7 @@
       }
       return;
     }
-    var k = keyName(c);
+    var k = keyName(c, e);
     if (!k) return;
     e.preventDefault();
     if (k === 'back') {
@@ -2330,7 +2370,18 @@
     if (k === 'left' || k === 'right' || k === 'up' || k === 'down') Nav.move(k);
     else if (k === 'enter') Nav.enter();
     else if (k === 'back') back();
-  });
+  }
+  document.addEventListener('keydown', onKey);
+  /* Android: o botão Voltar do controle/celular não chega como tecla; vem pelo plugin App */
+  if (Native && Native.app) {
+    try {
+      Native.app.addListener('backButton', function () {
+        var ae = document.activeElement;
+        if (ae && ae.tagName === 'INPUT') { ae.blur(); if (ae._onDone) ae._onDone(27); return; }
+        onKey({ keyCode: 10009, repeat: false, preventDefault: function () {} });
+      });
+    } catch (e) {}
+  }
   /* clique do mouse (útil no PC) */
   screenEl.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('.focusable') : null;

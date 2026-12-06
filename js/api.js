@@ -156,7 +156,7 @@ var Api = (function () {
     return this.server + '/' + type + '/' + encodeURIComponent(this.user) + '/' + encodeURIComponent(this.pass) + '/';
   };
   Xtream.prototype.liveUrl = function (ch) {
-    var f = IS_TIZEN ? (this.chFormat(ch.id) || Store.settings().liveFormat || 'ts') : 'm3u8';
+    var f = (IS_TIZEN || IS_ANDROID) ? (this.chFormat(ch.id) || Store.settings().liveFormat || 'ts') : 'm3u8';
     return this.path('live') + ch.id + '.' + f;
   };
   /* formato próprio por canal (TS ou M3U8); sem escolha = segue o padrão das Configurações */

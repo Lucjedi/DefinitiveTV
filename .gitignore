@@ -6,3 +6,9 @@ distributor.p12
 *.p12
 Thumbs.db
 .DS_Store
+node_modules/
+www/
+android/app/src/main/assets/public/
+*.apk
+*.jks
+*.keystore

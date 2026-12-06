@@ -2,7 +2,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
 body { font-family: "SamsungOne", "Samsung Sans", Roboto, "Segoe UI", Helvetica, Arial, sans-serif; color: #e9eef6; font-size: 26px; -webkit-font-smoothing: antialiased; cursor: default; }
-html.tizen.video-mode, html.tizen.video-mode body { background: transparent; }
+html.tizen.video-mode, html.tizen.video-mode body, html.android.video-mode, html.android.video-mode body { background: transparent; }
 
 #app { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0;
   background: #0a101b radial-gradient(1300px 760px at 12% -5%, #1b2d4d 0%, rgba(10,16,27,0) 70%); }
@@ -372,7 +372,7 @@ html.video-mode #toast { bottom: auto; top: 40px; }
  * TEMA CLARO (html.theme-light). O player em tela cheia fica escuro de propósito.
  * ========================================================= */
 html.theme-light, html.theme-light body { background: #e9eef5; }
-html.theme-light.tizen.video-mode, html.theme-light.tizen.video-mode body { background: transparent; }
+html.theme-light.tizen.video-mode, html.theme-light.tizen.video-mode body, html.theme-light.android.video-mode, html.theme-light.android.video-mode body { background: transparent; }
 html.theme-light body { color: #172234; }
 html.theme-light #app { background: #eef2f8 radial-gradient(1300px 760px at 12% -5%, #d6e4f7 0%, rgba(238,242,248,0) 70%); }
 html.theme-light.video-mode #app { background: transparent; }

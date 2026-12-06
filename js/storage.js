@@ -1,5 +1,17 @@
 /* Ambiente e armazenamento local (localStorage) */
 var IS_TIZEN = (typeof tizen !== 'undefined');
+/* app Android (Capacitor): o player é o ExoPlayer nativo, por baixo da página */
+var IS_ANDROID = !IS_TIZEN && !!(window.androidBridge || (window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'android'));
+var Native = null;
+if (IS_ANDROID && window.Capacitor && window.Capacitor.registerPlugin) {
+  try {
+    Native = {
+      player: window.Capacitor.registerPlugin('DtvPlayer'),
+      app: window.Capacitor.registerPlugin('App'),
+      fs: window.Capacitor.registerPlugin('Filesystem')
+    };
+  } catch (e) { Native = null; }
+}
 var App = { scale: 1 };
 
 var Store = (function () {

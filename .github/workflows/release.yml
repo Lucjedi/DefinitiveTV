@@ -1,8 +1,8 @@
-name: Build release package
+name: Build release packages
 
 # Runs when a release is published on GitHub.
-# Packs the app into DefinitiveTV.wgt and attaches it to the release,
-# so Apps2Samsung and TizenBrewInstaller can download it.
+# - DefinitiveTV.wgt: Samsung Tizen TVs (Apps2Samsung, TizenBrewInstaller)
+# - DefinitiveTV.apk: Android TV, TV boxes, phones and tablets
 
 on:
   release:
@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  tizen:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,5 +30,62 @@ jobs:
       - name: Keep as build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: DefinitiveTV
+          name: DefinitiveTV-tizen
           path: DefinitiveTV.wgt
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Prepare web files
+        run: |
+          npm ci
+          npm run build:www
+          npx cap sync android
+
+      - name: Signing key
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/dtv.jks"
+            echo "DTV_KEYSTORE=$RUNNER_TEMP/dtv.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::ANDROID_KEYSTORE_B64 secret not set - building a test (debug) APK"
+          fi
+
+      - name: Build DefinitiveTV.apk
+        working-directory: android
+        env:
+          DTV_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          if [ -n "$DTV_KEYSTORE" ]; then
+            ./gradlew assembleRelease --no-daemon --stacktrace
+            cp app/build/outputs/apk/release/app-release.apk ../DefinitiveTV.apk
+          else
+            ./gradlew assembleDebug --no-daemon --stacktrace
+            cp app/build/outputs/apk/debug/app-debug.apk ../DefinitiveTV.apk
+          fi
+
+      - name: Attach to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" DefinitiveTV.apk --clobber
+
+      - name: Keep as build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DefinitiveTV-android
+          path: DefinitiveTV.apk
