@@ -148,7 +148,7 @@ var I18N = (function () {
     "Trocar de lista",
     "Selecionar",
     "Sobre",
-    "Seu player de IPTV para TV Samsung",
+    "Seu player de IPTV para Samsung Tizen e Android",
     "Feito com carinho por {0}, sem anúncios e sem coleta de dados.",
     "O app só reproduz as listas que você adiciona — o conteúdo é de responsabilidade do seu provedor.",
     "Site",
@@ -364,7 +364,8 @@ var I18N = (function () {
     "Reprodução",
     "Controle e teclado",
     "Lista e conteúdo",
-    "Segurança e backup"
+    "Segurança e backup",
+    "Para mudar a ordem, segure a categoria e arraste."
   ];
   var DATA = {}; 
   DATA.en = [
@@ -514,7 +515,7 @@ var I18N = (function () {
     "Switch list",
     "Select",
     "About",
-    "Your IPTV player for Samsung TV",
+    "Your IPTV player for Samsung Tizen and Android",
     "Made with care by {0}, no ads and no data collection.",
     "The app only plays the lists you add — the content is the responsibility of your provider.",
     "Website",
@@ -730,7 +731,8 @@ var I18N = (function () {
     "Playback",
     "Remote and keyboard",
     "List and content",
-    "Security and backup"
+    "Security and backup",
+    "To change the order, press and hold the category and drag it."
   ];
   DATA.es = [
     "TV en vivo",
@@ -879,7 +881,7 @@ var I18N = (function () {
     "Cambiar de lista",
     "Seleccionar",
     "Acerca de",
-    "Tu reproductor IPTV para TV Samsung",
+    "Tu reproductor IPTV para Samsung Tizen y Android",
     "Hecho con cariño por {0}, sin anuncios y sin recopilar datos.",
     "La app solo reproduce las listas que tú añades — el contenido es responsabilidad de tu proveedor.",
     "Sitio web",
@@ -1095,7 +1097,8 @@ var I18N = (function () {
     "Reproducción",
     "Control y teclado",
     "Lista y contenido",
-    "Seguridad y copia de seguridad"
+    "Seguridad y copia de seguridad",
+    "Para cambiar el orden, mantén pulsada la categoría y arrástrala."
   ];
   DATA.fr = [
     "TV en direct",
@@ -1244,7 +1247,7 @@ var I18N = (function () {
     "Changer de liste",
     "Sélectionner",
     "À propos",
-    "Votre lecteur IPTV pour TV Samsung",
+    "Votre lecteur IPTV pour Samsung Tizen et Android",
     "Fait avec soin par {0}, sans publicité ni collecte de données.",
     "L'app lit uniquement les listes que vous ajoutez — le contenu relève de la responsabilité de votre fournisseur.",
     "Site web",
@@ -1460,7 +1463,8 @@ var I18N = (function () {
     "Lecture",
     "Télécommande et clavier",
     "Liste et contenu",
-    "Sécurité et sauvegarde"
+    "Sécurité et sauvegarde",
+    "Pour changer l'ordre, maintenez la catégorie appuyée et faites-la glisser."
   ];
   DATA.de = [
     "Live-TV",
@@ -1609,7 +1613,7 @@ var I18N = (function () {
     "Liste wechseln",
     "Auswählen",
     "Info",
-    "Dein IPTV-Player für Samsung-TVs",
+    "Dein IPTV-Player für Samsung Tizen und Android",
     "Mit Liebe gemacht von {0}, ohne Werbung und ohne Datensammlung.",
     "Die App spielt nur die Listen ab, die du hinzufügst — für die Inhalte ist dein Anbieter verantwortlich.",
     "Website",
@@ -1825,7 +1829,8 @@ var I18N = (function () {
     "Wiedergabe",
     "Fernbedienung und Tastatur",
     "Liste und Inhalte",
-    "Sicherheit und Backup"
+    "Sicherheit und Backup",
+    "Zum Ändern der Reihenfolge die Kategorie gedrückt halten und ziehen."
   ];
   DATA.it = [
     "TV in diretta",
@@ -1974,7 +1979,7 @@ var I18N = (function () {
     "Cambia lista",
     "Seleziona",
     "Info",
-    "Il tuo player IPTV per TV Samsung",
+    "Il tuo player IPTV per Samsung Tizen e Android",
     "Fatto con cura da {0}, senza pubblicità e senza raccolta di dati.",
     "L'app riproduce solo le liste che aggiungi tu — il contenuto è responsabilità del tuo fornitore.",
     "Sito web",
@@ -2190,7 +2195,8 @@ var I18N = (function () {
     "Riproduzione",
     "Telecomando e tastiera",
     "Lista e contenuti",
-    "Sicurezza e backup"
+    "Sicurezza e backup",
+    "Per cambiare l'ordine, tieni premuta la categoria e trascinala."
   ];
   DATA.ru = [
     "ТВ онлайн",
@@ -2339,7 +2345,7 @@ var I18N = (function () {
     "Сменить список",
     "Выбрать",
     "О программе",
-    "Ваш IPTV-плеер для телевизоров Samsung",
+    "Ваш IPTV-плеер для Samsung Tizen и Android",
     "Сделано с заботой: {0}. Без рекламы и без сбора данных.",
     "Приложение воспроизводит только добавленные вами списки — за контент отвечает ваш провайдер.",
     "Сайт",
@@ -2555,7 +2561,8 @@ var I18N = (function () {
     "Воспроизведение",
     "Пульт и клавиатура",
     "Список и контент",
-    "Безопасность и резервная копия"
+    "Безопасность и резервная копия",
+    "Чтобы изменить порядок, удерживайте категорию и перетащите её."
   ];
   DATA.zh = [
     "电视直播",
@@ -2704,7 +2711,7 @@ var I18N = (function () {
     "切换列表",
     "选择",
     "关于",
-    "适用于三星电视的 IPTV 播放器",
+    "适用于三星 Tizen 和 Android 的 IPTV 播放器",
     "由 {0} 用心制作，无广告，不收集数据。",
     "本应用只播放你添加的列表——内容由你的服务商负责。",
     "网站",
@@ -2920,7 +2927,8 @@ var I18N = (function () {
     "播放",
     "遥控器和键盘",
     "列表和内容",
-    "安全和备份"
+    "安全和备份",
+    "要更改顺序，请长按分类并拖动。"
   ];
   DATA.ja = [
     "ライブTV",
@@ -3069,7 +3077,7 @@ var I18N = (function () {
     "リストを切り替え",
     "選択",
     "情報",
-    "Samsungテレビ用のIPTVプレーヤー",
+    "Samsung Tizen・Android用のIPTVプレーヤー",
     "{0} が心を込めて制作。広告なし、データ収集なし。",
     "このアプリは追加したリストを再生するだけです — コンテンツの責任はプロバイダーにあります。",
     "ウェブサイト",
@@ -3285,7 +3293,8 @@ var I18N = (function () {
     "再生",
     "リモコンとキーボード",
     "リストとコンテンツ",
-    "セキュリティとバックアップ"
+    "セキュリティとバックアップ",
+    "並べ替えるには、カテゴリを長押ししてドラッグします。"
   ];
   DATA.ko = [
     "실시간 TV",
@@ -3434,7 +3443,7 @@ var I18N = (function () {
     "목록 변경",
     "선택",
     "정보",
-    "삼성 TV용 IPTV 플레이어",
+    "Samsung Tizen 및 Android용 IPTV 플레이어",
     "{0}이(가) 정성껏 만들었습니다. 광고 없음, 데이터 수집 없음.",
     "이 앱은 사용자가 추가한 목록만 재생합니다 — 콘텐츠에 대한 책임은 제공업체에 있습니다.",
     "웹사이트",
@@ -3650,7 +3659,8 @@ var I18N = (function () {
     "재생",
     "리모컨 및 키보드",
     "목록 및 콘텐츠",
-    "보안 및 백업"
+    "보안 및 백업",
+    "순서를 바꾸려면 카테고리를 길게 누른 채 드래그하세요."
   ];
   DATA.ar = [
     "البث المباشر",
@@ -3799,7 +3809,7 @@ var I18N = (function () {
     "تغيير القائمة",
     "اختيار",
     "حول",
-    "مشغّل IPTV لتلفاز سامسونج",
+    "مشغّل IPTV لأجهزة Samsung Tizen وAndroid",
     "صُنع بعناية بواسطة {0}، بلا إعلانات وبلا جمع بيانات.",
     "التطبيق يشغّل فقط القوائم التي تضيفها — المحتوى مسؤولية مزوّد الخدمة.",
     "الموقع",
@@ -4015,7 +4025,8 @@ var I18N = (function () {
     "التشغيل",
     "جهاز التحكم ولوحة المفاتيح",
     "القائمة والمحتوى",
-    "الأمان والنسخ الاحتياطي"
+    "الأمان والنسخ الاحتياطي",
+    "لتغيير الترتيب، اضغط مطولاً على الفئة واسحبها."
   ];
   DATA.hi = [
     "लाइव टीवी",
@@ -4164,7 +4175,7 @@ var I18N = (function () {
     "सूची बदलें",
     "चुनें",
     "जानकारी",
-    "Samsung टीवी के लिए आपका IPTV प्लेयर",
+    "Samsung Tizen और Android के लिए आपका IPTV प्लेयर",
     "{0} ने प्यार से बनाया, बिना विज्ञापन और बिना डेटा इकट्ठा किए।",
     "ऐप सिर्फ़ वही सूचियाँ चलाता है जो आप जोड़ते हैं — सामग्री की ज़िम्मेदारी आपके प्रदाता की है।",
     "वेबसाइट",
@@ -4380,7 +4391,8 @@ var I18N = (function () {
     "प्लेबैक",
     "रिमोट और कीबोर्ड",
     "सूची और सामग्री",
-    "सुरक्षा और बैकअप"
+    "सुरक्षा और बैकअप",
+    "क्रम बदलने के लिए, श्रेणी को दबाकर रखें और खींचें।"
   ];
   DATA.bn = [
     "লাইভ টিভি",
@@ -4529,7 +4541,7 @@ var I18N = (function () {
     "তালিকা বদলান",
     "বেছে নিন",
     "পরিচিতি",
-    "Samsung টিভির জন্য আপনার IPTV প্লেয়ার",
+    "Samsung Tizen ও Android-এর জন্য আপনার IPTV প্লেয়ার",
     "{0} যত্ন নিয়ে তৈরি করেছেন, বিজ্ঞাপন নেই, কোনো ডেটা সংগ্রহ নেই।",
     "অ্যাপটি শুধু আপনার যোগ করা তালিকাই চালায় — কনটেন্টের দায় আপনার সেবাদাতার।",
     "ওয়েবসাইট",
@@ -4745,7 +4757,8 @@ var I18N = (function () {
     "প্লেব্যাক",
     "রিমোট ও কীবোর্ড",
     "তালিকা ও কনটেন্ট",
-    "নিরাপত্তা ও ব্যাকআপ"
+    "নিরাপত্তা ও ব্যাকআপ",
+    "ক্রম বদলাতে, ক্যাটাগরিটি চেপে ধরে টেনে আনুন।"
   ];
   DATA.id = [
     "TV Langsung",
@@ -4894,7 +4907,7 @@ var I18N = (function () {
     "Ganti daftar",
     "Pilih",
     "Tentang",
-    "Pemutar IPTV Anda untuk TV Samsung",
+    "Pemutar IPTV Anda untuk Samsung Tizen dan Android",
     "Dibuat dengan sepenuh hati oleh {0}, tanpa iklan dan tanpa pengumpulan data.",
     "Aplikasi hanya memutar daftar yang Anda tambahkan — konten menjadi tanggung jawab penyedia Anda.",
     "Situs web",
@@ -5110,7 +5123,8 @@ var I18N = (function () {
     "Pemutaran",
     "Remote dan keyboard",
     "Daftar dan konten",
-    "Keamanan dan cadangan"
+    "Keamanan dan cadangan",
+    "Untuk mengubah urutan, tahan kategori lalu seret."
   ];
   DATA.tr = [
     "Canlı TV",
@@ -5259,7 +5273,7 @@ var I18N = (function () {
     "Liste değiştir",
     "Seç",
     "Hakkında",
-    "Samsung TV için IPTV oynatıcınız",
+    "Samsung Tizen ve Android için IPTV oynatıcınız",
     "{0} tarafından özenle yapıldı; reklamsız ve veri toplamadan.",
     "Uygulama yalnızca sizin eklediğiniz listeleri oynatır — içerikten sağlayıcınız sorumludur.",
     "Web sitesi",
@@ -5475,7 +5489,8 @@ var I18N = (function () {
     "Oynatma",
     "Kumanda ve klavye",
     "Liste ve içerik",
-    "Güvenlik ve yedekleme"
+    "Güvenlik ve yedekleme",
+    "Sırayı değiştirmek için kategoriye basılı tutup sürükleyin."
   ];
 
   function supported(c) { if (c === 'pt') return true; for (var i = 1; i < LANGS.length; i++) if (LANGS[i][0] === c) return true; return false; }

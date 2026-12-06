@@ -34,10 +34,11 @@
     info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
     globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>',
     github: '<svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.6 16 2.5a13.4 13.4 0 0 0-7 0C6.3.6 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/></svg>',
+    back: '<svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>',
     shield: '<svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg>'
   };
   var LABEL = { live: tr('TV ao Vivo'), vod: tr('Filmes'), series: tr('Séries') };
-  var APP_VERSION = '1.1.3';
+  var APP_VERSION = '1.1.4';
 
   /* ---------- estado ---------- */
   var S = { provider: null, profile: null, account: null, cache: {}, stack: [], current: null, keyHandler: null, playerEvent: null, timers: {}, token: 0, unlocked: false };
@@ -165,13 +166,15 @@
       var box = h('div', 'dialog-box');
       box.appendChild(h('div', 'dialog-title', esc(title)));
       if (text) box.appendChild(h('div', 'dialog-text', esc(text).replace(/\n/g, '<br>')));
-      var row = h('div', 'dialog-buttons'); row.setAttribute('data-zone', 'row');
-      (buttons || [{ label: 'OK' }]).forEach(function (b, i) {
+      var bl = buttons || [{ label: 'OK' }];
+      /* muitas opções (menu da categoria etc.): uma embaixo da outra, para caber na caixa */
+      var row = h('div', 'dialog-buttons' + (bl.length > 3 ? ' dialog-buttons-list' : '')); row.setAttribute('data-zone', bl.length > 3 ? 'list' : 'row');
+      bl.forEach(function (b, i) {
         var bt = h('div', 'btn focusable' + (i === 0 ? ' btn-primary' : ''), esc(b.label));
         bt._onEnter = function () { self.close(); if (b.action) b.action(); };
         row.appendChild(bt);
       });
-      box.appendChild(row); el.appendChild(box); el.classList.remove('hidden');
+      box.appendChild(row); el.appendChild(box); el.classList.remove('hidden'); document.documentElement.classList.add('modal-open');
       if (!this.active) this.prev = Nav.current();
       this.active = true;
       Nav.setRoot(el); Nav.focus(row.firstChild);
@@ -179,7 +182,7 @@
     close: function () {
       if (!this.active) return;
       this.active = false;
-      var el = document.getElementById('dialog'); el.classList.add('hidden'); el.innerHTML = '';
+      var el = document.getElementById('dialog'); el.classList.add('hidden'); el.innerHTML = ''; document.documentElement.classList.remove('modal-open');
       Nav.setRoot(screenEl);
       if (this.prev && screenEl.contains(this.prev)) Nav.focus(this.prev, true);
     }
@@ -209,7 +212,7 @@
       });
       box.appendChild(pad);
       el.appendChild(box);
-      el.classList.remove('hidden');
+      el.classList.remove('hidden'); document.documentElement.classList.add('modal-open');
       this.el = box;
       if (!this.active && !Dialog.active) this.prev = Nav.current();
       this.active = true;
@@ -239,7 +242,7 @@
     close: function (ok) {
       if (!this.active) return;
       this.active = false;
-      var el = document.getElementById('dialog'); el.classList.add('hidden'); el.innerHTML = '';
+      var el = document.getElementById('dialog'); el.classList.add('hidden'); el.innerHTML = ''; document.documentElement.classList.remove('modal-open');
       Nav.setRoot(screenEl);
       if (this.prev && screenEl.contains(this.prev)) Nav.focus(this.prev, true);
       if (!ok && this.opts && this.opts.onCancel) this.opts.onCancel();
@@ -318,7 +321,7 @@
       if (k === 'red') {
         /* vermelho no toque: abre o menu da categoria aberta (o mesmo de segurar o dedo) */
         var ac = screenEl.querySelector('.col-cats .citem.active') || screenEl.querySelector('.col-cats .citem');
-        if (ac) { var ev = document.createEvent('Event'); ev.initEvent('contextmenu', true, true); ac.dispatchEvent(ev); }
+        if (ac) { var ev = document.createEvent('Event'); ev.initEvent('contextmenu', true, true); ev._dtv = true; ac.dispatchEvent(ev); }
         return;
       }
       doKey(k, false);
@@ -434,16 +437,16 @@
       else if (k === 'red' || k === 'back') setEditing(false);
       return true;
     }
-    /* segurar o dedo numa categoria (ou botão direito do mouse): mover / ocultar */
-    function catMenu(el) {
+    /* botão direito do mouse: mover / ocultar. No toque (hideOnly) a ordem muda arrastando, então o menu só oculta */
+    function catMenu(el, hideOnly) {
       if (!kind || editing || mv) return;
       var name = el.querySelector('.cname') ? el.querySelector('.cname').textContent : '';
       var b = [];
-      if (el.previousElementSibling) {
+      if (!hideOnly && el.previousElementSibling) {
         b.push({ label: tr('Mover para o topo'), action: function () { list.insertBefore(el, list.firstChild); saveOrder(); Nav.focus(el); } });
         b.push({ label: tr('Mover para cima'), action: function () { list.insertBefore(el, el.previousElementSibling); saveOrder(); Nav.focus(el); } });
       }
-      if (el.nextElementSibling) b.push({ label: tr('Mover para baixo'), action: function () { list.insertBefore(el.nextElementSibling, el); saveOrder(); Nav.focus(el); } });
+      if (!hideOnly && el.nextElementSibling) b.push({ label: tr('Mover para baixo'), action: function () { list.insertBefore(el.nextElementSibling, el); saveOrder(); Nav.focus(el); } });
       b.push({ label: tr('Ocultar'), action: function () {
         toggleHidden(el);
         if (hidden.indexOf(params.cat) >= 0) for (var i = 0; i < list.children.length; i++) if (!list.children[i].classList.contains('cat-hidden')) { onSelect(list.children[i]._cat); break; }
@@ -458,14 +461,76 @@
         setTimeout(function () { Dialog.open(tr('Mostrar ocultas ({0})', hidden.length), '', hb); }, 0);
       } });
       b.push({ label: tr('Cancelar') });
-      Dialog.open(name, '', b);
+      Dialog.open(name, hideOnly ? tr('Para mudar a ordem, segure a categoria e arraste.') : '', b);
     }
     if (kind) list.addEventListener('contextmenu', function (e) {
       var t = e.target.closest ? e.target.closest('.citem') : null;
       if (!t || t.parentNode !== list) return;
       e.preventDefault(); cancel('cat');
-      catMenu(t);
+      /* no toque, segurar o dedo é tratado abaixo (arrastar); só a dica vermelha abre o menu por aqui */
+      if (IS_TOUCH && !e._dtv) return;
+      catMenu(t, IS_TOUCH);
     });
+    /* toque: segurar e arrastar muda a ordem; segurar e soltar parado abre o menu (ocultar) */
+    if (kind && IS_TOUCH) (function () {
+      var t0 = null, timer = null, drag = null, auto = null, EDGE = 70;
+      function mid(e) { var r = e.getBoundingClientRect(); return r.top + r.height / 2; }
+      function place() {
+        var el = drag.el, y = drag.y, sib;
+        while ((sib = el.previousElementSibling) && y < mid(sib)) list.insertBefore(el, sib);
+        while ((sib = el.nextElementSibling) && y > mid(sib)) list.insertBefore(sib, el);
+      }
+      function dir() {
+        if (!drag) return 0;
+        var r = list.getBoundingClientRect(), ed = Math.min(EDGE * (App.scale || 1), r.height / 5);
+        return drag.y < r.top + ed ? -1 : drag.y > r.bottom - ed ? 1 : 0;
+      }
+      function stopAuto() { clearInterval(auto); auto = null; }
+      function end(e, cancelled) {
+        clearTimeout(timer); stopAuto(); t0 = null;
+        var d = drag; drag = null;
+        if (!d) return;
+        if (e.cancelable) e.preventDefault(); /* não vira toque na categoria */
+        d.el.classList.remove('moving');
+        if (cancelled) { list.removeChild(d.el); list.insertBefore(d.el, list.children[d.from] || null); return; }
+        if (idxOf(d.el) !== d.from) { saveOrder(); toast(tr('Ordem das categorias salva'), 1500); }
+        else if (!d.moved) catMenu(d.el, true);
+      }
+      list.addEventListener('touchstart', function (e) {
+        var it = e.target.closest ? e.target.closest('.citem') : null;
+        clearTimeout(timer); t0 = null;
+        if (!it || it.parentNode !== list || editing || mv || e.touches.length > 1) return;
+        var p = e.touches[0]; t0 = { x: p.clientX, y: p.clientY };
+        timer = setTimeout(function () {
+          if (!t0) return;
+          cancel('cat');
+          drag = { el: it, from: idxOf(it), y: t0.y, y0: t0.y, moved: false };
+          it.classList.add('moving');
+          try { if (navigator.vibrate) navigator.vibrate(25); } catch (er) {}
+        }, 450);
+      }, { passive: true });
+      list.addEventListener('touchmove', function (e) {
+        var p = e.touches[0];
+        if (!drag) {
+          /* mexeu o dedo antes do tempo: é rolagem normal da lista */
+          if (t0 && (Math.abs(p.clientY - t0.y) > 12 || Math.abs(p.clientX - t0.x) > 12)) { clearTimeout(timer); t0 = null; }
+          return;
+        }
+        if (e.cancelable) e.preventDefault();
+        drag.y = p.clientY;
+        if (Math.abs(drag.y - drag.y0) > 12) drag.moved = true;
+        place();
+        /* perto da borda: a lista rola sozinha */
+        if (dir() && !auto) auto = setInterval(function () {
+          var d = dir(); if (!d) { stopAuto(); return; }
+          var before = list.scrollTop; list.scrollTop += d * 14;
+          if (list.scrollTop === before) { stopAuto(); return; }
+          place();
+        }, 30);
+      }, { passive: false });
+      list.addEventListener('touchend', function (e) { end(e); });
+      list.addEventListener('touchcancel', function (e) { end(e, true); });
+    })();
     return {
       col: col, list: list, activeEl: function () { return activeEl; }, key: moveKey,
       mark: function () {
@@ -822,7 +887,7 @@
     var info = h('div', 'info panel');
     var digitEl = h('div', 'digit-box hidden');
     screenEl.appendChild(catUI.col); screenEl.appendChild(chCol); screenEl.appendChild(prev); screenEl.appendChild(info); screenEl.appendChild(digitEl);
-    hints([['ok', 'OK', tr('Assistir · 2x tela cheia')], ['yellow', '', tr('Favorito')], ['red', '', tr('Editar categorias')], ['num', '►', tr('Resolução')]], 'hints-live');
+    hints([['ok', 'OK', tr('Assistir · 2x tela cheia')], ['yellow', '', tr('Favorito')], ['red', '', tr('Editar categorias')], ['num', '►', tr('Resolução')], ['back', '↩', tr('Voltar')]]);
 
     var curList = [], lister = null, playingId = null, playingVi = 0, epgReq = 0;
 
@@ -1172,6 +1237,7 @@
     var ver = params.group ? params.group.variants[params.vi || 0] : null;
     backdrop(info.backdrop || info.poster || it.poster);
     header(LABEL.vod);
+    hints([['ok', 'OK', tr('Selecionar')], ['back', '↩', tr('Voltar')]]);
     screenEl.appendChild(imgBox('detail-poster', info.poster || it.poster, title));
     var col = h('div', 'detail');
     col.appendChild(h('div', 'detail-title', esc(title)));
@@ -1215,6 +1281,7 @@
     if (params.group) title = langInfo({ name: title }).base;
     backdrop(info.backdrop || info.poster || it.poster);
     header(LABEL.series);
+    hints([['ok', 'OK', tr('Selecionar')], ['back', '↩', tr('Voltar')]]);
     screenEl.appendChild(imgBox('detail-poster small', info.poster || it.poster, title));
     var col = h('div', 'detail series');
     col.appendChild(h('div', 'detail-title', esc(title)));
@@ -1862,7 +1929,7 @@
     var hero = h('div', 'about-hero');
     hero.innerHTML = '<div class="about-logo">' + ICON.logo + '</div>' +
       '<div class="about-name">DefinitiveTV</div>' +
-      '<div class="about-tag">' + tr('Seu player de IPTV para TV Samsung') + '</div>' +
+      '<div class="about-tag">' + tr('Seu player de IPTV para Samsung Tizen e Android') + '</div>' +
       '<div class="about-text">' + tr('Feito com carinho por {0}, sem anúncios e sem coleta de dados.', '<b>Lucjedi</b>') + ' ' +
       tr('O app só reproduz as listas que você adiciona — o conteúdo é de responsabilidade do seu provedor.') + '</div>' +
       '<div class="about-ver">' + tr('Versão') + ' ' + APP_VERSION + '</div>';
@@ -2130,6 +2197,7 @@
       el.appendChild(h('div', 'pui-subs pui-subs-live'));
       el.appendChild(h('div', 'pui-toolbar'));
       renderToolbar();
+      if (IS_TOUCH) el.appendChild(h('b', 'pui-back', ICON.back)).setAttribute('data-touch', 'back');
       el.appendChild(h('div', 'pui-hint-top', IS_TOUCH ? tr('Toque na tela para mostrar ou esconder os controles · deslize para cima ou para baixo para trocar de canal') : tr('▲▼ / CH trocar canal · ◀ ▶ escolher · OK confirmar · 0-9 número · ↩ voltar')));
       el.appendChild(h('div', 'pui-spinner spinner hidden'));
       el.appendChild(h('div', 'pui-digits hidden'));
@@ -2307,6 +2375,7 @@
         '<div class="pui-hints pui-hints-opts">' + tr('◀ ▶ escolher · OK abrir · ▲ / ↩ fechar') + '</div>' +
         '<div class="pui-hints pui-hints-scrub">' + tr('◀ ▶ mover (segure para acelerar) · OK ir para esse ponto · ▼ / ↩ cancelar') + '</div>' +
         (IS_TOUCH ? '<div class="pui-hints pui-hints-touch">' + tr('Toque ou arraste na barra para escolher o ponto · toque na tela para mostrar ou esconder') + '</div>' : '')));
+      if (IS_TOUCH) el.appendChild(h('b', 'pui-back', ICON.back)).setAttribute('data-touch', 'back');
       if (IS_TOUCH) el.appendChild(h('div', 'pui-touch', '<b data-touch="rw">−10</b><b class="pp" data-touch="pp">' + ICON.pause + '</b><b data-touch="ff">+10</b>'));
       el.insertBefore(h('div', 'pui-subs'), el.firstChild);
       tb.idx = 0; renderToolbar();
@@ -2509,6 +2578,8 @@
         var tc = t.closest('[data-touch]');
         if (tc) {
           var a = tc.getAttribute('data-touch');
+          /* o botão só aparece com a barra na tela: sai direto da tela cheia (no controle, o 1º Voltar esconde a barra) */
+          if (a === 'back') { close(); return; }
           if (a === 'pp') togglePause(); else if (a === 'rw') seekBy(-10000); else if (a === 'ff') seekBy(10000);
           showUi(); return;
         }

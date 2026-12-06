@@ -30,7 +30,8 @@ svg.fill { fill: currentColor; stroke: none; }
 
 /* ---------- dicas de teclas ---------- */
 .hints { position: absolute; left: 40px; bottom: 26px; display: flex; font-size: 22px; color: #8ea3bf; }
-.hints-live { left: auto; right: 40px; }
+/* com um diálogo ou o teclado do PIN aberto, as dicas da tela de trás não valem */
+html.modal-open #screen .hints { visibility: hidden; }
 .hint { margin-right: 30px; display: flex; align-items: center; white-space: nowrap; }
 .key { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 30px; padding: 0 8px; border-radius: 6px; background: rgba(255,255,255,.14); color: #fff; font-size: 17px; margin-right: 10px; font-weight: 700; }
 .key.yellow { background: #f5c518; min-width: 30px; padding: 0; }
@@ -184,7 +185,7 @@ html.theme-light .form-section { color: #1a73c8; border-bottom-color: rgba(0,0,0
 .stab { display: inline-flex; align-items: center; height: 56px; padding: 0 28px; margin: 8px 12px 0 4px; border-radius: 28px; background: rgba(255,255,255,.08); font-size: 24px; }
 .stab.active { color: #5bbcff; box-shadow: inset 0 0 0 2px #2ea8ff; }
 .stab.focused { background: #2ea8ff; color: #fff; box-shadow: none; }
-.episodes { position: absolute; left: 80px; top: 685px; width: 1760px; height: 375px; overflow: hidden; }
+.episodes { position: absolute; left: 80px; top: 685px; width: 1760px; height: 320px; overflow: hidden; }
 .ep { display: flex; align-items: center; height: 148px; padding: 11px 16px; border-radius: 14px; margin-bottom: 4px; }
 .ep.focused { background: rgba(46,168,255,.16); box-shadow: inset 0 0 0 3px #2ea8ff; }
 .ep-thumb { width: 224px; height: 126px; border-radius: 10px; flex-shrink: 0; margin-right: 26px; }
@@ -231,7 +232,10 @@ html.theme-light .form-section { color: #1a73c8; border-bottom-color: rgba(0,0,0
 .dialog-box { width: 920px; padding: 46px 50px; background: #141f33; border-radius: 22px; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
 .dialog-title { font-size: 38px; font-weight: 700; }
 .dialog-text { font-size: 25px; color: #b8c7da; margin-top: 18px; line-height: 1.45; }
-.dialog-buttons { display: flex; margin-top: 36px; }
+.dialog-buttons { display: flex; flex-wrap: wrap; margin-top: 36px; }
+.dialog-buttons .btn { margin-bottom: 14px; }
+.dialog-buttons-list { flex-direction: column; flex-wrap: nowrap; }
+.dialog-buttons-list .btn { margin-right: 0; width: 100%; box-sizing: border-box; }
 
 /* ---------- controle parental ---------- */
 .citem.locked { color: #8fa1ba; }
@@ -432,6 +436,14 @@ html.theme-light .detail-poster { box-shadow: 0 20px 50px rgba(20,40,80,.25); }
 html.theme-light .detail-plot { color: #26364d; }
 html.theme-light .detail-credits b { color: #172234; }
 html.theme-light .detail-rating, html.theme-light .badge-rating { color: #c78a00; }
+/* player em tela cheia: continua escuro no tema claro (textos claros) */
+html.theme-light #player-ui { color: #e9eef6; }
+html.theme-light #player-ui .logo { background: rgba(255,255,255,.07); color: #9fb3cc; }
+html.theme-light #player-ui .epg-time { color: #8ea3bf; }
+html.theme-light #player-ui .epg-desc { color: #a9b9cf; }
+html.theme-light #player-ui .epg-bar { background: rgba(255,255,255,.12); }
+html.theme-light #player-ui .epg-tag.tag-next { background: #3a4d6b; }
+html.theme-light #player-ui .key { background: rgba(255,255,255,.14); color: #fff; }
 html.theme-light .badge-rating { color: #ffc93c; }
 html.theme-light .dot { color: #9aa8bb; }
 html.theme-light .ep.focused { background: rgba(46,168,255,.1); }
@@ -581,4 +593,11 @@ html.touch .ui-hidden .pui-touch { opacity: 0; pointer-events: none; }
 .pui-touch b { width: 150px; height: 150px; margin: 0 60px; border-radius: 50%; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; font-size: 40px; color: #fff; }
 .pui-touch b.pp { width: 190px; height: 190px; }
 .pui-touch b svg { width: 70px; height: 70px; }
+/* toque: botão de voltar no canto do player (no celular não há controle remoto) */
+.pui-back { display: none; }
+html.touch .pui-back { position: absolute; left: 44px; top: 36px; width: 104px; height: 104px; border-radius: 50%; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; color: #fff; z-index: 6; transition: opacity .3s; }
+html.touch .pui-back svg { width: 52px; height: 52px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+html.touch .ui-hidden .pui-back { opacity: 0; pointer-events: none; }
+html.touch .pui-top { padding-left: 180px; }
+html.touch .pui-hint-top { left: 180px; }
 html.touch .pui-track::before { content: ""; position: absolute; left: 0; right: 0; top: -36px; bottom: -36px; }
