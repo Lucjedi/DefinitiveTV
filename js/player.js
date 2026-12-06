@@ -203,6 +203,24 @@ var Player = (function () {
     if (api.handler) { try { api.handler(ev, data); } catch (e) { if (window.console) console.error(e); } }
   }
 
+  /* corte da borda de baixo (% da altura do vídeo): esconde a faixa verde de alguns arquivos, sem ampliar */
+  function cropPct() { return (typeof Store !== 'undefined' && +Store.settings().cropBottom) || 0; }
+  function applyCropHtml() {
+    var pct = cropPct();
+    if (!pct || !url || av || nat) { video.style.clipPath = ''; video.style.webkitClipPath = ''; return; }
+    var eh = video.clientHeight, ew = video.clientWidth, vw = video.videoWidth, vh = video.videoHeight;
+    if (!eh || !ew) return;
+    /* com "contain" a imagem pode não ocupar a caixa toda: corta a partir do fim da imagem */
+    var ch = eh, fit = (video.style.objectFit || '').indexOf('fill') < 0;
+    if (fit && vw && vh) ch = Math.min(eh, ew * vh / vw);
+    var bottom = (eh - ch) / 2 + ch * pct / 100;
+    var cp = 'inset(0 0 ' + bottom.toFixed(1) + 'px 0)';
+    video.style.clipPath = cp; video.style.webkitClipPath = cp;
+  }
+  function applyCrop() {
+    if (nat) nat.setCrop({ pct: cropPct() }).catch(noop);
+    else applyCropHtml();
+  }
   /* rect em coordenadas do app (base 1920x1080) */
   function applyRect() {
     var mode = useAspect ? aspectMode() : 'original';
@@ -228,6 +246,7 @@ var Player = (function () {
       } catch (e) {}
     } else {
       video.setAttribute('style', st + 'object-fit:' + (mode === 'original' ? 'contain' : 'fill') + ';');
+      applyCropHtml();
     }
   }
   /* full = true na tela cheia (aplica o formato escolhido) */
@@ -295,6 +314,7 @@ var Player = (function () {
 
   function playNat(u, opts) {
     gen++;
+    applyCrop();
     ns = { pos: opts.startAt || 0, dur: 0, tracks: null };
     applyRect();
     var bp = bufferPreset();
@@ -355,7 +375,7 @@ var Player = (function () {
   video.addEventListener('playing', function () { if (url) { emit('buffering', false); emit('playing'); } });
   video.addEventListener('timeupdate', function () { if (url) emit('time', video.currentTime * 1000); });
   video.addEventListener('ended', function () { if (url) emit('ended'); });
-  video.addEventListener('loadedmetadata', function () { if (url && !hls) tracksChanged(); });
+  video.addEventListener('loadedmetadata', function () { applyCropHtml(); if (url && !hls) tracksChanged(); });
   /* legendas no PC: o navegador só lê as falas (modo "hidden") e o app desenha, com o estilo escolhido */
   function bindCue(t) {
     if (!t || t._dtv) return; t._dtv = 1;
@@ -426,6 +446,8 @@ var Player = (function () {
   api.play = play;
   api.stop = stop;
   api.setRect = setRect;
+  /* corte da borda de baixo mudou nas Configurações */
+  api.applyCrop = applyCrop;
   /* a tela mudou de tamanho (celular girou etc.): reposiciona o vídeo */
   api.refresh = function () { if (url) applyRect(); };
   api.setAspect = setAspect;

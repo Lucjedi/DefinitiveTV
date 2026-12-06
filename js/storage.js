@@ -18,6 +18,14 @@ var IS_TOUCH = !IS_TIZEN && (('ontouchstart' in window) || (navigator.maxTouchPo
 if (IS_ANDROID) {
   try { var vpm = document.querySelector('meta[name=viewport]'); if (vpm) vpm.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no'); } catch (e) {}
 }
+/* algumas TVs Android dizem ter tela de toque: pergunta ao Android se é TV e, se for, desliga o modo toque */
+if (Native && Native.player && Native.player.info) {
+  try {
+    Native.player.info().then(function (r) {
+      if (r && r.tv) { IS_TOUCH = false; document.documentElement.classList.remove('touch'); }
+    }, function () {});
+  } catch (e) {}
+}
 var App = { scale: 1 };
 
 var Store = (function () {

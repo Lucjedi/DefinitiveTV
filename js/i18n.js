@@ -341,7 +341,20 @@ var I18N = (function () {
     "Ocultar",
     "Mostrar ocultas ({0})",
     "Toque na tela para mostrar ou esconder os controles · deslize para cima ou para baixo para trocar de canal",
-    "Toque ou arraste na barra para escolher o ponto · toque na tela para mostrar ou esconder"
+    "Toque ou arraste na barra para escolher o ponto · toque na tela para mostrar ou esconder",
+    "Continue segurando OK para favoritar",
+    "Continue segurando OK para editar as categorias",
+    "Continue segurando OK para ocultar ou mostrar",
+    "▲▼ escolher · OK mover · amarelo ou segurar OK: ocultar/mostrar · ↩ concluir",
+    "Segurar OK para favoritar",
+    "Desligado",
+    "Para controles sem botões coloridos: segurar OK em um canal ou filme favorita, e dentro da edição das categorias oculta ou mostra. Segurar OK por 5 s numa categoria abre a edição.",
+    "Ao digitar",
+    "Diminuir a tela",
+    "Manter tela cheia",
+    "Quando o teclado do aparelho aparece: diminuir a tela para caber acima dele, ou manter a tela cheia com o teclado por cima.",
+    "Cortar borda de baixo",
+    "Esconde a faixa verde que alguns filmes mostram embaixo do vídeo (defeito do próprio arquivo). A imagem não é ampliada: só uma tira fina embaixo fica escondida. 0,7% resolve a maioria dos casos."
   ];
   var DATA = {}; 
   DATA.en = [
@@ -684,7 +697,20 @@ var I18N = (function () {
     "Hide",
     "Show hidden ({0})",
     "Tap the screen to show or hide the controls · swipe up or down to change channel",
-    "Tap or drag the bar to pick a point · tap the screen to show or hide"
+    "Tap or drag the bar to pick a point · tap the screen to show or hide",
+    "Keep holding OK to add to favorites",
+    "Keep holding OK to edit the categories",
+    "Keep holding OK to hide or show",
+    "▲▼ choose · OK move · yellow or hold OK: hide/show · ↩ done",
+    "Hold OK to favorite",
+    "Off",
+    "For remotes without colored buttons: holding OK on a channel or movie adds it to favorites, and inside category editing it hides or shows. Holding OK for 5 s on a category opens editing.",
+    "When typing",
+    "Shrink the screen",
+    "Keep full screen",
+    "When the device keyboard appears: shrink the screen to fit above it, or keep full screen with the keyboard on top.",
+    "Crop bottom edge",
+    "Hides the green line some movies show at the bottom of the video (a defect in the file itself). The picture is not enlarged: only a thin strip at the bottom is hidden. 0.7% fixes most cases."
   ];
   DATA.es = [
     "TV en vivo",
@@ -1026,7 +1052,20 @@ var I18N = (function () {
     "Ocultar",
     "Mostrar ocultas ({0})",
     "Toca la pantalla para mostrar u ocultar los controles · desliza arriba o abajo para cambiar de canal",
-    "Toca o arrastra la barra para elegir el punto · toca la pantalla para mostrar u ocultar"
+    "Toca o arrastra la barra para elegir el punto · toca la pantalla para mostrar u ocultar",
+    "Mantén OK pulsado para añadir a favoritos",
+    "Mantén OK pulsado para editar las categorías",
+    "Mantén OK pulsado para ocultar o mostrar",
+    "▲▼ elegir · OK mover · amarillo o mantener OK: ocultar/mostrar · ↩ terminar",
+    "Mantener OK para favorito",
+    "Desactivado",
+    "Para mandos sin botones de colores: mantener OK en un canal o película lo añade a favoritos, y dentro de la edición de categorías oculta o muestra. Mantener OK 5 s en una categoría abre la edición.",
+    "Al escribir",
+    "Reducir la pantalla",
+    "Mantener pantalla completa",
+    "Cuando aparece el teclado del dispositivo: reducir la pantalla para que quepa encima, o mantener la pantalla completa con el teclado encima.",
+    "Recortar borde inferior",
+    "Oculta la franja verde que algunas películas muestran debajo del vídeo (defecto del propio archivo). La imagen no se amplía: solo se oculta una tira fina abajo. 0,7% resuelve la mayoría de los casos."
   ];
   DATA.fr = [
     "TV en direct",
@@ -1368,7 +1407,20 @@ var I18N = (function () {
     "Masquer",
     "Afficher les masquées ({0})",
     "Touchez l'écran pour afficher ou masquer les commandes · glissez vers le haut ou le bas pour changer de chaîne",
-    "Touchez ou faites glisser la barre pour choisir le moment · touchez l'écran pour afficher ou masquer"
+    "Touchez ou faites glisser la barre pour choisir le moment · touchez l'écran pour afficher ou masquer",
+    "Maintenez OK pour ajouter aux favoris",
+    "Maintenez OK pour modifier les catégories",
+    "Maintenez OK pour masquer ou afficher",
+    "▲▼ choisir · OK déplacer · jaune ou maintenir OK : masquer/afficher · ↩ terminer",
+    "Maintenir OK pour favori",
+    "Désactivé",
+    "Pour les télécommandes sans boutons de couleur : maintenir OK sur une chaîne ou un film l'ajoute aux favoris, et dans l'édition des catégories masque ou affiche. Maintenir OK 5 s sur une catégorie ouvre l'édition.",
+    "Pendant la saisie",
+    "Réduire l'écran",
+    "Garder le plein écran",
+    "Quand le clavier de l'appareil apparaît : réduire l'écran pour tenir au-dessus, ou garder le plein écran avec le clavier par-dessus.",
+    "Rogner le bord inférieur",
+    "Masque la ligne verte que certains films affichent en bas de la vidéo (défaut du fichier lui-même). L'image n'est pas agrandie : seule une fine bande en bas est masquée. 0,7 % règle la plupart des cas."
   ];
   DATA.de = [
     "Live-TV",
@@ -1710,7 +1762,20 @@ var I18N = (function () {
     "Ausblenden",
     "Ausgeblendete anzeigen ({0})",
     "Tippe auf den Bildschirm, um die Steuerung ein- oder auszublenden · wische nach oben oder unten, um den Sender zu wechseln",
-    "Tippe oder ziehe auf der Leiste, um die Stelle zu wählen · tippe auf den Bildschirm zum Ein- oder Ausblenden"
+    "Tippe oder ziehe auf der Leiste, um die Stelle zu wählen · tippe auf den Bildschirm zum Ein- oder Ausblenden",
+    "OK gedrückt halten, um zu Favoriten hinzuzufügen",
+    "OK gedrückt halten, um die Kategorien zu bearbeiten",
+    "OK gedrückt halten zum Aus- oder Einblenden",
+    "▲▼ wählen · OK verschieben · Gelb oder OK halten: aus-/einblenden · ↩ fertig",
+    "OK halten für Favorit",
+    "Aus",
+    "Für Fernbedienungen ohne Farbtasten: OK auf einem Sender oder Film halten fügt ihn zu Favoriten hinzu, in der Kategoriebearbeitung blendet es aus oder ein. OK 5 s auf einer Kategorie halten öffnet die Bearbeitung.",
+    "Beim Tippen",
+    "Bild verkleinern",
+    "Vollbild beibehalten",
+    "Wenn die Gerätetastatur erscheint: Bild verkleinern, damit es darüber passt, oder Vollbild mit der Tastatur darüber beibehalten.",
+    "Unteren Rand beschneiden",
+    "Blendet die grüne Linie aus, die manche Filme unten im Bild zeigen (Fehler in der Datei selbst). Das Bild wird nicht vergrößert: nur ein schmaler Streifen unten wird ausgeblendet. 0,7 % löst die meisten Fälle."
   ];
   DATA.it = [
     "TV in diretta",
@@ -2052,7 +2117,20 @@ var I18N = (function () {
     "Nascondi",
     "Mostra nascoste ({0})",
     "Tocca lo schermo per mostrare o nascondere i controlli · scorri su o giù per cambiare canale",
-    "Tocca o trascina la barra per scegliere il punto · tocca lo schermo per mostrare o nascondere"
+    "Tocca o trascina la barra per scegliere il punto · tocca lo schermo per mostrare o nascondere",
+    "Tieni premuto OK per aggiungere ai preferiti",
+    "Tieni premuto OK per modificare le categorie",
+    "Tieni premuto OK per nascondere o mostrare",
+    "▲▼ scegli · OK sposta · giallo o tieni OK: nascondi/mostra · ↩ fine",
+    "Tieni premuto OK per preferito",
+    "Disattivato",
+    "Per telecomandi senza tasti colorati: tenere premuto OK su un canale o film lo aggiunge ai preferiti, e nella modifica delle categorie nasconde o mostra. Tenere OK 5 s su una categoria apre la modifica.",
+    "Durante la digitazione",
+    "Riduci lo schermo",
+    "Mantieni schermo intero",
+    "Quando appare la tastiera del dispositivo: riduci lo schermo per starci sopra, o mantieni lo schermo intero con la tastiera sopra.",
+    "Ritaglia bordo inferiore",
+    "Nasconde la riga verde che alcuni film mostrano in fondo al video (difetto del file stesso). L'immagine non viene ingrandita: viene nascosta solo una sottile striscia in basso. 0,7% risolve la maggior parte dei casi."
   ];
   DATA.ru = [
     "ТВ онлайн",
@@ -2394,7 +2472,20 @@ var I18N = (function () {
     "Скрыть",
     "Показать скрытые ({0})",
     "Коснитесь экрана, чтобы показать или скрыть управление · проведите вверх или вниз, чтобы сменить канал",
-    "Коснитесь или потяните полосу, чтобы выбрать момент · коснитесь экрана, чтобы показать или скрыть"
+    "Коснитесь или потяните полосу, чтобы выбрать момент · коснитесь экрана, чтобы показать или скрыть",
+    "Удерживайте OK, чтобы добавить в избранное",
+    "Удерживайте OK, чтобы изменить категории",
+    "Удерживайте OK, чтобы скрыть или показать",
+    "▲▼ выбор · OK переместить · жёлтая или удерживать OK: скрыть/показать · ↩ готово",
+    "Удерживать OK для избранного",
+    "Выкл.",
+    "Для пультов без цветных кнопок: удержание OK на канале или фильме добавляет в избранное, а в редактировании категорий скрывает или показывает. Удержание OK 5 с на категории открывает редактирование.",
+    "При вводе",
+    "Уменьшать экран",
+    "Оставить во весь экран",
+    "Когда появляется клавиатура устройства: уменьшить экран, чтобы он поместился над ней, или оставить во весь экран с клавиатурой поверх.",
+    "Обрезать нижний край",
+    "Скрывает зелёную полосу внизу видео в некоторых фильмах (дефект самого файла). Изображение не увеличивается: скрывается только тонкая полоска снизу. 0,7% подходит в большинстве случаев."
   ];
   DATA.zh = [
     "电视直播",
@@ -2736,7 +2827,20 @@ var I18N = (function () {
     "隐藏",
     "显示已隐藏（{0}）",
     "轻点屏幕显示或隐藏控件 · 上下滑动切换频道",
-    "轻点或拖动进度条选择位置 · 轻点屏幕显示或隐藏"
+    "轻点或拖动进度条选择位置 · 轻点屏幕显示或隐藏",
+    "继续按住 OK 加入收藏",
+    "继续按住 OK 编辑分类",
+    "继续按住 OK 隐藏或显示",
+    "▲▼ 选择 · OK 移动 · 黄色键或按住 OK：隐藏/显示 · ↩ 完成",
+    "按住 OK 收藏",
+    "关闭",
+    "适用于没有彩色按键的遥控器：在频道或电影上按住 OK 可收藏，在分类编辑中可隐藏或显示。在分类上按住 OK 5 秒可进入编辑。",
+    "输入时",
+    "缩小画面",
+    "保持全屏",
+    "设备键盘出现时：缩小画面以显示在键盘上方，或保持全屏、键盘覆盖在上面。",
+    "裁剪底部边缘",
+    "隐藏部分影片在画面底部出现的绿线（文件本身的问题）。画面不会放大，只隐藏底部一条细边。0.7% 适用于大多数情况。"
   ];
   DATA.ja = [
     "ライブTV",
@@ -3078,7 +3182,20 @@ var I18N = (function () {
     "非表示",
     "非表示を表示（{0}）",
     "画面をタップして操作ボタンを表示/非表示 · 上下にスワイプしてチャンネル切替",
-    "バーをタップまたはドラッグして位置を選択 · 画面をタップして表示/非表示"
+    "バーをタップまたはドラッグして位置を選択 · 画面をタップして表示/非表示",
+    "OK を押し続けるとお気に入りに追加",
+    "OK を押し続けるとカテゴリを編集",
+    "OK を押し続けると非表示/表示",
+    "▲▼ 選択 · OK 移動 · 黄ボタンまたは OK 長押し：非表示/表示 · ↩ 完了",
+    "OK 長押しでお気に入り",
+    "オフ",
+    "カラーボタンのないリモコン向け：チャンネルや映画で OK を長押しするとお気に入りに追加、カテゴリ編集中は非表示/表示。カテゴリで OK を 5 秒長押しすると編集を開きます。",
+    "入力時",
+    "画面を縮小",
+    "全画面のまま",
+    "端末のキーボードが出たとき：画面を縮小してキーボードの上に収めるか、全画面のままキーボードを重ねます。",
+    "下端をカット",
+    "一部の映画で映像の下に出る緑の線（ファイル自体の不具合）を隠します。映像は拡大されず、下の細い帯だけが隠れます。ほとんどの場合 0.7% で解決します。"
   ];
   DATA.ko = [
     "실시간 TV",
@@ -3420,7 +3537,20 @@ var I18N = (function () {
     "숨기기",
     "숨긴 항목 보기 ({0})",
     "화면을 탭하여 컨트롤 표시/숨기기 · 위아래로 밀어 채널 변경",
-    "바를 탭하거나 끌어 위치 선택 · 화면을 탭하여 표시/숨기기"
+    "바를 탭하거나 끌어 위치 선택 · 화면을 탭하여 표시/숨기기",
+    "OK를 계속 누르면 즐겨찾기에 추가",
+    "OK를 계속 누르면 카테고리 편집",
+    "OK를 계속 누르면 숨기기/보이기",
+    "▲▼ 선택 · OK 이동 · 노란 버튼 또는 OK 길게: 숨기기/보이기 · ↩ 완료",
+    "OK 길게 눌러 즐겨찾기",
+    "끄기",
+    "컬러 버튼이 없는 리모컨용: 채널이나 영화에서 OK를 길게 누르면 즐겨찾기에 추가되고, 카테고리 편집 중에는 숨기기/보이기가 됩니다. 카테고리에서 OK를 5초 누르면 편집이 열립니다.",
+    "입력할 때",
+    "화면 줄이기",
+    "전체 화면 유지",
+    "기기 키보드가 나타나면: 화면을 줄여 키보드 위에 맞추거나, 전체 화면을 유지하고 키보드를 위에 표시합니다.",
+    "아래쪽 가장자리 자르기",
+    "일부 영화에서 영상 아래에 나타나는 초록색 줄(파일 자체의 결함)을 숨깁니다. 화면은 확대되지 않고 아래쪽의 얇은 띠만 가려집니다. 대부분 0.7%면 해결됩니다."
   ];
   DATA.ar = [
     "البث المباشر",
@@ -3762,7 +3892,20 @@ var I18N = (function () {
     "إخفاء",
     "إظهار المخفية ({0})",
     "المس الشاشة لإظهار عناصر التحكم أو إخفائها · اسحب لأعلى أو لأسفل لتغيير القناة",
-    "المس الشريط أو اسحبه لاختيار النقطة · المس الشاشة للإظهار أو الإخفاء"
+    "المس الشريط أو اسحبه لاختيار النقطة · المس الشاشة للإظهار أو الإخفاء",
+    "استمر في الضغط على OK للإضافة إلى المفضلة",
+    "استمر في الضغط على OK لتعديل الفئات",
+    "استمر في الضغط على OK للإخفاء أو الإظهار",
+    "▲▼ اختيار · OK نقل · الأصفر أو الضغط المطوّل على OK: إخفاء/إظهار · ↩ إنهاء",
+    "الضغط المطوّل على OK للمفضلة",
+    "إيقاف",
+    "لأجهزة التحكم بدون أزرار ملونة: الضغط المطوّل على OK فوق قناة أو فيلم يضيفه إلى المفضلة، وداخل تعديل الفئات يخفيها أو يظهرها. الضغط على OK لمدة 5 ثوانٍ فوق فئة يفتح التعديل.",
+    "عند الكتابة",
+    "تصغير الشاشة",
+    "إبقاء ملء الشاشة",
+    "عند ظهور لوحة مفاتيح الجهاز: تصغير الشاشة لتتسع فوقها، أو إبقاء ملء الشاشة مع لوحة المفاتيح فوقها.",
+    "قص الحافة السفلية",
+    "يخفي الخط الأخضر الذي يظهر أسفل الفيديو في بعض الأفلام (عيب في الملف نفسه). لا يتم تكبير الصورة: يُخفى فقط شريط رفيع في الأسفل. ‏0.7% يحل معظم الحالات."
   ];
   DATA.hi = [
     "लाइव टीवी",
@@ -4104,7 +4247,20 @@ var I18N = (function () {
     "छिपाएँ",
     "छिपी हुई दिखाएँ ({0})",
     "कंट्रोल दिखाने या छिपाने के लिए स्क्रीन टैप करें · चैनल बदलने के लिए ऊपर या नीचे स्वाइप करें",
-    "समय चुनने के लिए बार पर टैप करें या खींचें · दिखाने या छिपाने के लिए स्क्रीन टैप करें"
+    "समय चुनने के लिए बार पर टैप करें या खींचें · दिखाने या छिपाने के लिए स्क्रीन टैप करें",
+    "पसंदीदा में जोड़ने के लिए OK दबाए रखें",
+    "श्रेणियाँ संपादित करने के लिए OK दबाए रखें",
+    "छिपाने या दिखाने के लिए OK दबाए रखें",
+    "▲▼ चुनें · OK हिलाएँ · पीला या OK दबाए रखें: छिपाएँ/दिखाएँ · ↩ पूरा",
+    "पसंदीदा के लिए OK दबाए रखें",
+    "बंद",
+    "बिना रंगीन बटन वाले रिमोट के लिए: चैनल या फ़िल्म पर OK दबाए रखने से वह पसंदीदा में जुड़ता है, और श्रेणी संपादन में छिपता या दिखता है। किसी श्रेणी पर 5 सेकंड OK दबाए रखने से संपादन खुलता है।",
+    "टाइप करते समय",
+    "स्क्रीन छोटी करें",
+    "पूरी स्क्रीन रखें",
+    "जब डिवाइस का कीबोर्ड आए: स्क्रीन को छोटा करके उसके ऊपर फिट करें, या पूरी स्क्रीन रखें और कीबोर्ड ऊपर दिखे।",
+    "नीचे का किनारा काटें",
+    "कुछ फ़िल्मों में वीडियो के नीचे दिखने वाली हरी पट्टी (फ़ाइल की अपनी खराबी) छिपाता है। तस्वीर बड़ी नहीं होती: सिर्फ़ नीचे की एक पतली पट्टी छिपती है। 0.7% ज़्यादातर मामलों में काफ़ी है।"
   ];
   DATA.bn = [
     "লাইভ টিভি",
@@ -4446,7 +4602,20 @@ var I18N = (function () {
     "লুকান",
     "লুকানোগুলো দেখান ({0})",
     "কন্ট্রোল দেখাতে বা লুকাতে স্ক্রিনে ট্যাপ করুন · চ্যানেল বদলাতে উপরে বা নিচে সোয়াইপ করুন",
-    "সময় বাছতে বারে ট্যাপ করুন বা টানুন · দেখাতে বা লুকাতে স্ক্রিনে ট্যাপ করুন"
+    "সময় বাছতে বারে ট্যাপ করুন বা টানুন · দেখাতে বা লুকাতে স্ক্রিনে ট্যাপ করুন",
+    "পছন্দে যোগ করতে OK চেপে ধরে রাখুন",
+    "বিভাগ সম্পাদনা করতে OK চেপে ধরে রাখুন",
+    "লুকাতে বা দেখাতে OK চেপে ধরে রাখুন",
+    "▲▼ বাছুন · OK সরান · হলুদ বা OK চেপে ধরুন: লুকান/দেখান · ↩ শেষ",
+    "পছন্দের জন্য OK চেপে ধরুন",
+    "বন্ধ",
+    "রঙিন বোতাম ছাড়া রিমোটের জন্য: চ্যানেল বা সিনেমায় OK চেপে ধরলে পছন্দে যোগ হয়, আর বিভাগ সম্পাদনায় লুকায় বা দেখায়। কোনো বিভাগে 5 সেকেন্ড OK চেপে ধরলে সম্পাদনা খোলে।",
+    "টাইপ করার সময়",
+    "স্ক্রিন ছোট করুন",
+    "পুরো স্ক্রিন রাখুন",
+    "ডিভাইসের কীবোর্ড এলে: স্ক্রিন ছোট করে তার উপরে আঁটান, অথবা পুরো স্ক্রিন রেখে কীবোর্ড উপরে দেখান।",
+    "নিচের প্রান্ত কাটুন",
+    "কিছু সিনেমায় ভিডিওর নিচে দেখা সবুজ রেখা (ফাইলেরই ত্রুটি) লুকায়। ছবি বড় হয় না: শুধু নিচের একটি সরু ফালি লুকানো থাকে। বেশিরভাগ ক্ষেত্রে 0.7% যথেষ্ট।"
   ];
   DATA.id = [
     "TV Langsung",
@@ -4788,7 +4957,20 @@ var I18N = (function () {
     "Sembunyikan",
     "Tampilkan yang tersembunyi ({0})",
     "Ketuk layar untuk menampilkan atau menyembunyikan kontrol · geser ke atas atau bawah untuk ganti saluran",
-    "Ketuk atau seret bilah untuk memilih titik · ketuk layar untuk menampilkan atau menyembunyikan"
+    "Ketuk atau seret bilah untuk memilih titik · ketuk layar untuk menampilkan atau menyembunyikan",
+    "Tahan OK untuk menambah ke favorit",
+    "Tahan OK untuk mengedit kategori",
+    "Tahan OK untuk menyembunyikan atau menampilkan",
+    "▲▼ pilih · OK pindah · kuning atau tahan OK: sembunyikan/tampilkan · ↩ selesai",
+    "Tahan OK untuk favorit",
+    "Mati",
+    "Untuk remote tanpa tombol warna: menahan OK pada saluran atau film menambahkannya ke favorit, dan di dalam edit kategori menyembunyikan atau menampilkan. Menahan OK 5 detik pada kategori membuka edit.",
+    "Saat mengetik",
+    "Kecilkan layar",
+    "Tetap layar penuh",
+    "Saat keyboard perangkat muncul: kecilkan layar agar muat di atasnya, atau tetap layar penuh dengan keyboard di atasnya.",
+    "Potong tepi bawah",
+    "Menyembunyikan garis hijau yang muncul di bawah video pada beberapa film (cacat pada file itu sendiri). Gambar tidak diperbesar: hanya strip tipis di bawah yang disembunyikan. 0,7% menyelesaikan sebagian besar kasus."
   ];
   DATA.tr = [
     "Canlı TV",
@@ -5130,7 +5312,20 @@ var I18N = (function () {
     "Gizle",
     "Gizlenenleri göster ({0})",
     "Kontrolleri göstermek veya gizlemek için ekrana dokunun · kanal değiştirmek için yukarı veya aşağı kaydırın",
-    "Noktayı seçmek için çubuğa dokunun veya sürükleyin · göstermek veya gizlemek için ekrana dokunun"
+    "Noktayı seçmek için çubuğa dokunun veya sürükleyin · göstermek veya gizlemek için ekrana dokunun",
+    "Favorilere eklemek için OK'a basılı tutun",
+    "Kategorileri düzenlemek için OK'a basılı tutun",
+    "Gizlemek veya göstermek için OK'a basılı tutun",
+    "▲▼ seç · OK taşı · sarı veya OK'a basılı tut: gizle/göster · ↩ bitir",
+    "Favori için OK'a basılı tut",
+    "Kapalı",
+    "Renkli tuşu olmayan kumandalar için: bir kanal veya filmde OK'a basılı tutmak favorilere ekler, kategori düzenlemede gizler veya gösterir. Bir kategoride OK'a 5 sn basılı tutmak düzenlemeyi açar.",
+    "Yazarken",
+    "Ekranı küçült",
+    "Tam ekran kalsın",
+    "Cihaz klavyesi açıldığında: ekranı küçültüp klavyenin üstüne sığdır veya tam ekran kalsın, klavye üstte görünsün.",
+    "Alt kenarı kırp",
+    "Bazı filmlerde videonun altında görünen yeşil çizgiyi gizler (dosyanın kendi kusuru). Görüntü büyütülmez: yalnızca alttaki ince bir şerit gizlenir. Çoğu durumda %0,7 yeterlidir."
   ];
 
   function supported(c) { if (c === 'pt') return true; for (var i = 1; i < LANGS.length; i++) if (LANGS[i][0] === c) return true; return false; }

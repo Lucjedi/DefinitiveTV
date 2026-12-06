@@ -227,6 +227,22 @@ Só para listas Xtream, e só na TV (no PC é sempre M3U8).
 - No PC (para testar): exportar baixa o arquivo; importar abre o seletor de arquivo.
 - Precisa das permissões de arquivos (filesystem) no config.xml, já incluídas.
 
+## Controle sem botões coloridos
+
+Nem todo controle tem os botões coloridos. Por isso, segurar o OK também funciona:
+
+- **Segurar OK por 1,5 segundo** em um canal, filme ou série: favorita ou desfavorita (igual ao botão amarelo).
+- **Segurar OK por 5 segundos** em uma categoria: entra na edição das categorias (igual ao botão vermelho).
+- **Dentro da edição:** segurar OK por 1,5 segundo oculta ou mostra a categoria, e Voltar conclui.
+
+Um aviso aparece enquanto você segura, para saber o que vai acontecer. Soltando antes, o OK funciona normalmente.
+
+O tempo para favoritar (e para ocultar/mostrar na edição) pode ser trocado em **Configurações → Segurar OK para favoritar**: 1 s, 1,5 s (padrão), 2 s, 3 s ou Desligado.
+
+## Faixa verde embaixo do vídeo
+
+Alguns filmes de IPTV têm um defeito no próprio arquivo que aparece como uma linha verde embaixo da imagem no Android e no PC (na TV Samsung o player já esconde). Em **Configurações → Cortar borda de baixo**, escolha 0,5%, 0,7% (resolve a maioria), 1% ou 1,5%. A imagem não é ampliada: só uma tira fina embaixo fica escondida.
+
 ## App para Android (TV Box, Android TV, celular)
 
 O mesmo app também roda no Android 8 ou mais novo. O arquivo `DefinitiveTV.apk` fica nas Releases do GitHub.
@@ -241,3 +257,4 @@ O mesmo app também roda no Android 8 ou mais novo. O arquivo `DefinitiveTV.apk`
   - segure o dedo numa categoria (ou toque em "Editar categorias") para mover ou ocultar.
 - O backup é gravado na pasta **Documentos** do aparelho (`DefinitiveTV-backup.json`). Para importar, coloque o arquivo nessa pasta, ou use "Escolher arquivo…".
 - Formato TS/M3U8 por canal e reconexão automática funcionam como na TV.
+- **Configurações → Ao digitar:** escolha se, quando o teclado do aparelho aparece, a tela diminui para caber acima dele (padrão) ou continua cheia, com o teclado por cima.

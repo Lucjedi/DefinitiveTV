@@ -1,15 +1,25 @@
 package com.lucjedi.definitivetv;
 
+import android.app.UiModeManager;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.webkit.WebView;
 import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.OptIn;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.MediaItem;
@@ -62,6 +72,8 @@ public class DtvPlayerPlugin extends Plugin {
     private boolean wasPlaying = false;
     private int rx = 0, ry = 0, rw = -1, rh = -1;
     private boolean fill = false;
+    private boolean kbResize = true;
+    private float cropPct = 0f;
     private final List<Tracks.Group> audioGroups = new ArrayList<>();
     private final List<Tracks.Group> textGroups = new ArrayList<>();
 
@@ -92,7 +104,7 @@ public class DtvPlayerPlugin extends Plugin {
             container.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
             parent.addView(container, 0, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-            view = new PlayerView(getContext());
+            view = (PlayerView) LayoutInflater.from(getContext()).inflate(R.layout.dtv_player_view, container, false);
             view.setUseController(false);
             view.setFocusable(false);
             view.setFocusableInTouchMode(false);
@@ -101,8 +113,21 @@ public class DtvPlayerPlugin extends Plugin {
             view.setKeepContentOnPlayerReset(false);
             if (view.getSubtitleView() != null) view.getSubtitleView().setVisibility(View.GONE);
             view.setVisibility(View.GONE);
+            /* corte da borda de baixo: refaz sempre que o vídeo muda de tamanho */
+            View sv0 = view.getVideoSurfaceView();
+            if (sv0 != null) sv0.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> applyCrop());
             container.addView(view, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             main.postDelayed(ticker, 500);
+
+            /* tela cheia de verdade: sem margens da câmera/barras. Só o teclado, se escolhido, diminui a área do app */
+            View root = getActivity().getWindow().getDecorView();
+            ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+                Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+                boolean kb = insets.isVisible(WindowInsetsCompat.Type.ime());
+                v.setPadding(0, 0, 0, kbResize && kb ? ime.bottom : 0);
+                return insets;
+            });
+            root.requestApplyInsets();
         });
     }
 
@@ -191,7 +216,11 @@ public class DtvPlayerPlugin extends Plugin {
         final int x = (int) num(call, "x", 0), y = (int) num(call, "y", 0);
         final int w = (int) num(call, "w", -1), h = (int) num(call, "h", -1);
         final boolean f = Boolean.TRUE.equals(call.getBoolean("fill", false));
-        main.post(() -> { rx = x; ry = y; rw = w; rh = h; fill = f; applyRect(); call.resolve(); });
+        main.post(() -> {
+            /* só mexe na tela se o tamanho mudou de verdade */
+            if (rx != x || ry != y || rw != w || rh != h || fill != f) { rx = x; ry = y; rw = w; rh = h; fill = f; applyRect(); }
+            call.resolve();
+        });
     }
 
     @PluginMethod
@@ -226,6 +255,45 @@ public class DtvPlayerPlugin extends Plugin {
                     send(ev);
                 }
                 player.setTrackSelectionParameters(b.build());
+            }
+            call.resolve();
+        });
+    }
+
+    /* esconde uma tira fina embaixo do vídeo (faixa verde de alguns arquivos), sem ampliar a imagem */
+    @PluginMethod
+    public void setCrop(PluginCall call) {
+        Object v = call.getData().opt("pct");
+        final float pct = v instanceof Number ? ((Number) v).floatValue() : 0f;
+        main.post(() -> { cropPct = Math.max(0f, Math.min(5f, pct)); applyCrop(); call.resolve(); });
+    }
+
+    /* o aparelho é uma TV (Android TV / Google TV)? Nela o app usa só o controle, sem o modo toque */
+    @PluginMethod
+    public void info(PluginCall call) {
+        boolean tv = false;
+        try {
+            UiModeManager um = (UiModeManager) getContext().getSystemService(Context.UI_MODE_SERVICE);
+            tv = um != null && um.getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION;
+        } catch (Exception ignored) {}
+        if (!tv) {
+            PackageManager pm = getContext().getPackageManager();
+            tv = pm.hasSystemFeature(PackageManager.FEATURE_LEANBACK) || pm.hasSystemFeature("android.software.leanback_only");
+        }
+        JSObject r = new JSObject();
+        r.put("tv", tv);
+        call.resolve(r);
+    }
+
+    /* teclado do aparelho: true = diminui a tela para caber acima dele; false = teclado por cima da tela cheia */
+    @PluginMethod
+    public void setKeyboard(PluginCall call) {
+        final boolean resize = Boolean.TRUE.equals(call.getBoolean("resize", true));
+        main.post(() -> {
+            kbResize = resize;
+            if (getActivity() != null) {
+                getActivity().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+                getActivity().getWindow().getDecorView().requestApplyInsets();
             }
             call.resolve();
         });
@@ -274,6 +342,16 @@ public class DtvPlayerPlugin extends Plugin {
             view.setPlayer(null);
             view.setVisibility(View.GONE);
         }
+    }
+
+    private void applyCrop() {
+        if (view == null) return;
+        View sv = view.getVideoSurfaceView();
+        if (sv == null) return;
+        int w = sv.getWidth(), h = sv.getHeight();
+        if (cropPct <= 0f || w <= 0 || h <= 0) { sv.setClipBounds(null); return; }
+        int cut = Math.max(1, Math.round(h * cropPct / 100f));
+        sv.setClipBounds(new Rect(0, 0, w, h - cut));
     }
 
     private void applyRect() {

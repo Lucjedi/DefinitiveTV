@@ -37,7 +37,7 @@
     shield: '<svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg>'
   };
   var LABEL = { live: tr('TV ao Vivo'), vod: tr('Filmes'), series: tr('Séries') };
-  var APP_VERSION = '1.1';
+  var APP_VERSION = '1.1.2';
 
   /* ---------- estado ---------- */
   var S = { provider: null, profile: null, account: null, cache: {}, stack: [], current: null, keyHandler: null, playerEvent: null, timers: {}, token: 0, unlocked: false };
@@ -280,6 +280,11 @@
     ]);
   }
 
+  /* teclado do aparelho (app Android): diminuir a tela ou teclado por cima */
+  function applyKeyboard() {
+    if (Native && Native.player && Native.player.setKeyboard) Native.player.setKeyboard({ resize: Store.settings().kbResize !== false }).catch(function () {});
+  }
+
   /* ---------- tema claro / escuro ---------- */
   function applyTheme() { document.documentElement.classList.toggle('theme-light', Store.settings().theme === 'light'); }
 
@@ -366,7 +371,7 @@
     /* 🔴 modo de edição: OK pega/solta (▲▼ movem), amarelo oculta/mostra, 🔴/Voltar concluem */
     function idxOf(el) { return Array.prototype.indexOf.call(list.children, el); }
     function saveOrder() { Store.set(catOrderKey(kind), Array.prototype.map.call(list.children, function (e) { return e._cat; })); }
-    function editHint() { toast(tr('▲▼ escolher · OK mover · amarelo ocultar/mostrar · vermelho concluir'), 600000); }
+    function editHint() { toast(tr('▲▼ escolher · OK mover · amarelo ou segurar OK: ocultar/mostrar · ↩ concluir'), 600000); }
     function endMove(save) {
       var el = mv.el;
       if (save) saveOrder();
@@ -1371,6 +1376,44 @@
     var bufNote = h('div', 'form-note', tr('Quanto maior, menos travadas quando a internet oscila, mas o canal demora um pouco mais para abrir e fica alguns segundos atrás do ao vivo. Pequeno 4 s · Médio 6 s · Grande 10 s · Muito grande 15 s para começar (a recarga usa o dobro ou mais).'));
     form.appendChild(bufNote); form.appendChild(rr2);
     form.appendChild(h('div', 'form-note', tr('Se o canal travar ou der erro, o app recarrega sozinho (até 3 tentativas). Filmes e séries voltam de onde pararam.')));
+    /* tempo de OK segurado para favoritar (controles sem botões coloridos) */
+    var rh = h('div', 'frow'); rh.innerHTML = '<label>' + tr('Segurar OK para favoritar') + '</label>';
+    var tg6 = h('div', 'toggle'), holdBtns = {};
+    [[1000, 1], [1500, 1.5], [2000, 2], [3000, 3], [0, 0]].forEach(function (x) {
+      var lab = x[1] ? x[1].toLocaleString(I18N.lang) + ' s' : tr('Desligado');
+      var b = h('div', 'btn focusable', lab); holdBtns[x[0]] = b;
+      b._onEnter = function () { setH(x[0]); };
+      tg6.appendChild(b);
+    });
+    function setH(v) { st.holdFav = v; Store.saveSettings(st); for (var k in holdBtns) holdBtns[k].classList.toggle('active', +k === v); }
+    setH(st.holdFav === undefined ? 1500 : st.holdFav);
+    rh.appendChild(tg6); form.appendChild(rh);
+    /* app Android: o que fazer quando o teclado do aparelho aparece */
+    var rk = null;
+    if (Native && Native.player) {
+      rk = h('div', 'frow'); rk.innerHTML = '<label>' + tr('Ao digitar') + '</label>';
+      var tg7 = h('div', 'toggle'), bK1 = h('div', 'btn focusable', tr('Diminuir a tela')), bK0 = h('div', 'btn focusable', tr('Manter tela cheia'));
+      var setK = function (v) { st.kbResize = v; Store.saveSettings(st); bK1.classList.toggle('active', v); bK0.classList.toggle('active', !v); applyKeyboard(); };
+      bK1._onEnter = function () { setK(true); }; bK0._onEnter = function () { setK(false); };
+      setK(st.kbResize !== false);
+      tg7.appendChild(bK1); tg7.appendChild(bK0); rk.appendChild(tg7);
+    }
+    form.appendChild(h('div', 'form-note', tr('Para controles sem botões coloridos: segurar OK em um canal ou filme favorita, e dentro da edição das categorias oculta ou mostra. Segurar OK por 5 s numa categoria abre a edição.')));
+    /* esconder a faixa verde de alguns filmes (no Android e no PC; a TV Samsung já corta certo) */
+    if (!IS_TIZEN) {
+      var rc = h('div', 'frow'); rc.innerHTML = '<label>' + tr('Cortar borda de baixo') + '</label>';
+      var tg8 = h('div', 'toggle'), cropBtns = {};
+      [0, 0.5, 0.7, 1, 1.5].forEach(function (v) {
+        var b = h('div', 'btn focusable', v ? v.toLocaleString(I18N.lang) + '%' : tr('Desligado')); cropBtns[v] = b;
+        b._onEnter = function () { setC(v); };
+        tg8.appendChild(b);
+      });
+      var setC = function (v) { st.cropBottom = v; Store.saveSettings(st); for (var k in cropBtns) cropBtns[k].classList.toggle('active', +k === v); if (Player.applyCrop) Player.applyCrop(); };
+      setC(+st.cropBottom || 0);
+      rc.appendChild(tg8); form.appendChild(rc);
+      form.appendChild(h('div', 'form-note', tr('Esconde a faixa verde que alguns filmes mostram embaixo do vídeo (defeito do próprio arquivo). A imagem não é ampliada: só uma tira fina embaixo fica escondida. 0,7% resolve a maioria dos casos.')));
+    }
+    if (rk) { form.appendChild(rk); form.appendChild(h('div', 'form-note', tr('Quando o teclado do aparelho aparece: diminuir a tela para caber acima dele, ou manter a tela cheia com o teclado por cima.'))); }
     var rs = h('div', 'frow'); rs.innerHTML = '<label>' + tr('Legendas e áudio') + '</label>';
     var bSub = h('div', 'btn focusable', ICON.subs + tr('Configurar'));
     bSub._onEnter = function () { go('subtitles'); };
@@ -1983,7 +2026,12 @@
     function showUi() {
       el.classList.remove('ui-hidden');
       clearTimeout(hideT);
-      hideT = setTimeout(function () { if (!Player.isPaused() && seekTarget === null && !pop && !scrub && !opts) el.classList.add('ui-hidden'); }, 5000);
+      /* 5 s sem mexer: esconde a barra (a fileira de opções dos filmes fecha junto) */
+      hideT = setTimeout(function () {
+        if (Player.isPaused() || seekTarget !== null || pop || scrub) return;
+        if (opts) { opts = false; el.classList.remove('opts-open'); renderToolbar(); }
+        el.classList.add('ui-hidden');
+      }, 5000);
     }
     function enter() {
       on = true;
@@ -2465,8 +2513,56 @@
     var k = keyName(c, e);
     if (!k) return;
     e.preventDefault();
+    /* OK segurado nas listas: 1,5 s favorita o canal/filme, 5 s edita as categorias (para controles sem botões coloridos) */
+    if (k === 'enter' && (hold || holdKind())) {
+      if (!hold) startHold(holdKind());
+      return;
+    }
     doKey(k, e.repeat);
   }
+  var hold = null;
+  function holdKind() {
+    if (Loading.active || PinPad.active || PlayerUI.active() || Dialog.active || !S.keyHandler) return null;
+    var cur = Nav.current(); if (!cur) return null;
+    var hf = Store.settings().holdFav; hf = hf === undefined ? 1500 : hf;
+    var inCats = cur.parentNode && cur.parentNode.parentNode && cur.parentNode.parentNode.classList &&
+        cur.parentNode.parentNode.classList.contains('col-cats') && screenEl.querySelector('.hint[data-k=red]');
+    if (inCats && !cur.parentNode.classList.contains('editing')) {
+      return { ms: 5000, key: 'red', tip: tr('Continue segurando OK para editar as categorias') };
+    }
+    /* dentro da edição (sem estar movendo): segurar OK oculta/mostra a categoria */
+    if (!hf) return null;
+    if (inCats && !cur.parentNode.querySelector('.moving')) {
+      return { ms: hf, key: 'yellow', tip: tr('Continue segurando OK para ocultar ou mostrar') };
+    }
+    if ((cur._ch || cur._item) && screenEl.querySelector('.hint[data-k=yellow]')) {
+      return { ms: hf, key: 'yellow', tip: tr('Continue segurando OK para favoritar') };
+    }
+    return null;
+  }
+  function startHold(kind) {
+    var hd = hold = { kind: kind, done: false, tip: false };
+    hd.tipT = setTimeout(function () { hd.tip = true; toast(kind.tip, kind.ms); }, Math.min(1000, kind.ms / 3));
+    hd.doT = setTimeout(function () {
+      hd.done = true;
+      document.getElementById('toast').classList.add('hidden');
+      doKey(kind.key, false);
+    }, kind.ms);
+    /* segurança: se o controle não mandar o "soltou", libera depois de um tempo */
+    hd.safeT = setTimeout(function () { if (hold === hd) endHold(false); }, kind.ms + 6000);
+  }
+  function endHold(fire) {
+    var hd = hold; if (!hd) return;
+    hold = null;
+    clearTimeout(hd.tipT); clearTimeout(hd.doT); clearTimeout(hd.safeT);
+    if (hd.done) return;
+    if (hd.tip) document.getElementById('toast').classList.add('hidden');
+    if (fire) doKey('enter', false);
+  }
+  document.addEventListener('keyup', function (e) {
+    if (!hold) return;
+    if (keyName(e.keyCode, e) === 'enter') { e.preventDefault(); endHold(true); }
+  });
   function doKey(k, repeat) {
     if (k === 'back') {
       var now = Date.now();
@@ -2538,6 +2634,7 @@
     [200, 600, 1500].forEach(function (ms) { setTimeout(fit, ms); });
     if (Native && Native.app) { try { Native.app.addListener('resume', function () { setTimeout(fit, 300); }); } catch (e) {} }
     registerKeys();
+    applyKeyboard();
     Nav.setRoot(screenEl);
     applyTheme();
     var profiles = Store.profiles(), lastId = Store.get('lastProfile'), lp = null, ro = null;
