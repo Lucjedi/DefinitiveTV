@@ -1,6 +1,7 @@
 package com.lucjedi.definitivetv;
 
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.WindowManager;
 
@@ -21,6 +22,12 @@ public class MainActivity extends BridgeActivity {
         /* página transparente: o vídeo do ExoPlayer aparece por baixo */
         if (getBridge() != null && getBridge().getWebView() != null) {
             getBridge().getWebView().setBackgroundColor(Color.TRANSPARENT);
+        }
+        /* usa a tela inteira, inclusive ao lado da câmera (entalhe) */
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(lp);
         }
         hideSystemBars();
     }

@@ -6,6 +6,7 @@
   var screenEl = document.getElementById('screen');
   if (IS_TIZEN) document.documentElement.classList.add('tizen');
   if (IS_ANDROID) document.documentElement.classList.add('android');
+  if (IS_TOUCH) document.documentElement.classList.add('touch');
 
   /* ---------- ícones ---------- */
   var ICON = {
@@ -135,6 +136,13 @@
       return true;
     }
     container._more = more;
+    /* com o dedo a lista rola sozinha: carrega mais perto do fim */
+    if (IS_TOUCH && !container._lzs) {
+      container._lzs = true;
+      container.addEventListener('scroll', function () {
+        if (container._more && container.scrollTop + container.clientHeight > container.scrollHeight - 900) container._more();
+      });
+    }
     more();
     return { ensure: function (idx) { while (pos <= idx && more()) {} return container.children[idx] || null; } };
   }
@@ -289,7 +297,20 @@
   setInterval(tickClock, 15000);
   function hints(arr, cls) {
     var el = h('div', 'hints' + (cls ? ' ' + cls : ''));
-    el.innerHTML = arr.map(function (x) { return '<span class="hint"><b class="key ' + x[0] + '">' + x[1] + '</b>' + esc(x[2]) + '</span>'; }).join('');
+    el.innerHTML = arr.map(function (x) { return '<span class="hint" data-k="' + x[0] + '"><b class="key ' + x[0] + '">' + x[1] + '</b>' + esc(x[2]) + '</span>'; }).join('');
+    /* no toque, as dicas viram botões */
+    if (IS_TOUCH) el.addEventListener('click', function (e) {
+      var hn = e.target.closest ? e.target.closest('.hint') : null; if (!hn) return;
+      var k = { ok: 'enter', back: 'back', yellow: 'yellow', red: 'red', green: 'green', blue: 'blue' }[hn.getAttribute('data-k')];
+      if (!k) return;
+      if (k === 'red') {
+        /* vermelho no toque: abre o menu da categoria aberta (o mesmo de segurar o dedo) */
+        var ac = screenEl.querySelector('.col-cats .citem.active') || screenEl.querySelector('.col-cats .citem');
+        if (ac) { var ev = document.createEvent('Event'); ev.initEvent('contextmenu', true, true); ac.dispatchEvent(ev); }
+        return;
+      }
+      doKey(k, false);
+    });
     screenEl.appendChild(el); return el;
   }
   function makeSearch(ph, val, onChange) {
@@ -401,6 +422,38 @@
       else if (k === 'red' || k === 'back') setEditing(false);
       return true;
     }
+    /* segurar o dedo numa categoria (ou botão direito do mouse): mover / ocultar */
+    function catMenu(el) {
+      if (!kind || editing || mv) return;
+      var name = el.querySelector('.cname') ? el.querySelector('.cname').textContent : '';
+      var b = [];
+      if (el.previousElementSibling) {
+        b.push({ label: tr('Mover para o topo'), action: function () { list.insertBefore(el, list.firstChild); saveOrder(); Nav.focus(el); } });
+        b.push({ label: tr('Mover para cima'), action: function () { list.insertBefore(el, el.previousElementSibling); saveOrder(); Nav.focus(el); } });
+      }
+      if (el.nextElementSibling) b.push({ label: tr('Mover para baixo'), action: function () { list.insertBefore(el.nextElementSibling, el); saveOrder(); Nav.focus(el); } });
+      b.push({ label: tr('Ocultar'), action: function () {
+        toggleHidden(el);
+        if (hidden.indexOf(params.cat) >= 0) for (var i = 0; i < list.children.length; i++) if (!list.children[i].classList.contains('cat-hidden')) { onSelect(list.children[i]._cat); break; }
+      } });
+      if (hidden.length) b.push({ label: tr('Mostrar ocultas ({0})', hidden.length), action: function () {
+        var hb = [];
+        Array.prototype.forEach.call(list.children, function (e) {
+          if (!e.classList.contains('cat-hidden')) return;
+          hb.push({ label: e.querySelector('.cname').textContent, action: function () { toggleHidden(e); toast(tr('Ordem das categorias salva'), 1500); } });
+        });
+        hb.push({ label: tr('Cancelar') });
+        setTimeout(function () { Dialog.open(tr('Mostrar ocultas ({0})', hidden.length), '', hb); }, 0);
+      } });
+      b.push({ label: tr('Cancelar') });
+      Dialog.open(name, '', b);
+    }
+    if (kind) list.addEventListener('contextmenu', function (e) {
+      var t = e.target.closest ? e.target.closest('.citem') : null;
+      if (!t || t.parentNode !== list) return;
+      e.preventDefault(); cancel('cat');
+      catMenu(t);
+    });
     return {
       col: col, list: list, activeEl: function () { return activeEl; }, key: moveKey,
       mark: function () {
@@ -1972,7 +2025,7 @@
       el.appendChild(h('div', 'pui-subs pui-subs-live'));
       el.appendChild(h('div', 'pui-toolbar'));
       renderToolbar();
-      el.appendChild(h('div', 'pui-hint-top', tr('▲▼ / CH trocar canal · ◀ ▶ escolher · OK confirmar · 0-9 número · ↩ voltar')));
+      el.appendChild(h('div', 'pui-hint-top', IS_TOUCH ? tr('Toque na tela para mostrar ou esconder os controles · deslize para cima ou para baixo para trocar de canal') : tr('▲▼ / CH trocar canal · ◀ ▶ escolher · OK confirmar · 0-9 número · ↩ voltar')));
       el.appendChild(h('div', 'pui-spinner spinner hidden'));
       el.appendChild(h('div', 'pui-digits hidden'));
       el.appendChild(h('div', 'pui-msg hidden'));
@@ -2147,7 +2200,9 @@
         '<div class="pui-toolbar pui-toolbar-vod"></div>' +
         '<div class="pui-hints pui-hints-main">' + tr('OK pausar · ◀ ▶ 10 segundos · ⏪ ⏩ 30 segundos · ▲ barra de tempo · ▼ opções · ↩ sair') + '</div>' +
         '<div class="pui-hints pui-hints-opts">' + tr('◀ ▶ escolher · OK abrir · ▲ / ↩ fechar') + '</div>' +
-        '<div class="pui-hints pui-hints-scrub">' + tr('◀ ▶ mover (segure para acelerar) · OK ir para esse ponto · ▼ / ↩ cancelar') + '</div>'));
+        '<div class="pui-hints pui-hints-scrub">' + tr('◀ ▶ mover (segure para acelerar) · OK ir para esse ponto · ▼ / ↩ cancelar') + '</div>' +
+        (IS_TOUCH ? '<div class="pui-hints pui-hints-touch">' + tr('Toque ou arraste na barra para escolher o ponto · toque na tela para mostrar ou esconder') + '</div>' : '')));
+      if (IS_TOUCH) el.appendChild(h('div', 'pui-touch', '<b data-touch="rw">−10</b><b class="pp" data-touch="pp">' + ICON.pause + '</b><b data-touch="ff">+10</b>'));
       el.insertBefore(h('div', 'pui-subs'), el.firstChild);
       tb.idx = 0; renderToolbar();
       el.appendChild(h('div', 'pui-center hidden', ICON.pause));
@@ -2210,6 +2265,7 @@
     }
     function togglePause() {
       var p = Player.togglePause(), c = q('.pui-center');
+      var tp = q('[data-touch=pp]'); if (tp) tp.innerHTML = p ? ICON.play : ICON.pause;
       if (c) {
         c.innerHTML = p ? ICON.pause : ICON.play; c.classList.remove('hidden');
         clearTimeout(c._t); if (!p) c._t = setTimeout(function () { c.classList.add('hidden'); }, 700);
@@ -2298,6 +2354,63 @@
       else if (k === 'ff') seekBy(30000);
       return true;
     }
+    /* ---- toque (celular/tablet) ---- */
+    if (IS_TOUCH) {
+      var tsX = 0, tsY = null, tsT = 0, drag = false;
+      var trackPct = function (x) { var r = q('.pui-track').getBoundingClientRect(); return Math.max(0, Math.min(1, (x - r.left) / r.width)); };
+      el.addEventListener('touchstart', function (e) {
+        if (!on || !e.touches.length) return;
+        var t0 = e.touches[0];
+        tsX = t0.clientX; tsY = t0.clientY; tsT = Date.now();
+        if (mode === 'vod' && !uiHidden() && !pop && e.target.closest && e.target.closest('.pui-track')) {
+          var dur = Player.duration(); if (!dur) return;
+          drag = true; if (!scrub) startScrub();
+          scrub.t = Math.min(dur - 3000, trackPct(t0.clientX) * dur); updateBar(); showUi();
+          e.preventDefault();
+        }
+      }, { passive: false });
+      el.addEventListener('touchmove', function (e) {
+        if (!drag || !scrub || !e.touches.length) return;
+        var dur = Player.duration();
+        scrub.t = Math.min(dur - 3000, trackPct(e.touches[0].clientX) * dur); updateBar(); showUi();
+        e.preventDefault();
+      }, { passive: false });
+      el.addEventListener('touchend', function (e) {
+        if (drag) {
+          drag = false; tsY = null;
+          if (scrub) { var st = scrub.t; endScrub(); Player.seekTo(st); updateBar(); showUi(); }
+          e.preventDefault(); return;
+        }
+        if (tsY === null || !e.changedTouches.length) return;
+        var t1 = e.changedTouches[0], dy = t1.clientY - tsY, dx = t1.clientX - tsX; tsY = null;
+        /* ao vivo: deslizar para cima = próximo canal, para baixo = anterior */
+        if (on && mode === 'live' && !pop && Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx) * 1.5 && Date.now() - tsT < 900) {
+          changeChannel(dy < 0 ? 1 : -1);
+          e.preventDefault();
+        }
+      }, { passive: false });
+      el.addEventListener('click', function (e) {
+        if (!on) return;
+        var t = e.target;
+        if (pop) {
+          var pi = t.closest('.pui-pop-item');
+          if (pi) { pop.sel = Array.prototype.indexOf.call(pi.parentNode.children, pi); popKey('enter'); }
+          else if (!t.closest('.pui-pop')) { pop = null; paintPop(); }
+          showUi(); return;
+        }
+        if (uiHidden()) { showUi(); return; }
+        var ti = t.closest('.pui-tb-item');
+        if (ti) { tb.idx = Array.prototype.indexOf.call(ti.parentNode.children, ti); renderToolbar(); tbActivate(); showUi(); return; }
+        var tc = t.closest('[data-touch]');
+        if (tc) {
+          var a = tc.getAttribute('data-touch');
+          if (a === 'pp') togglePause(); else if (a === 'rw') seekBy(-10000); else if (a === 'ff') seekBy(10000);
+          showUi(); return;
+        }
+        if (t.closest('.pui-track')) return;
+        clearTimeout(hideT); el.classList.add('ui-hidden');
+      });
+    }
     function close() {
       var m = mode, opts = o;
       if (m === 'vod') { save(false); Player.stop(); }
@@ -2352,9 +2465,12 @@
     var k = keyName(c, e);
     if (!k) return;
     e.preventDefault();
+    doKey(k, e.repeat);
+  }
+  function doKey(k, repeat) {
     if (k === 'back') {
       var now = Date.now();
-      if (e.repeat || now - (S.lastBack || 0) < 350) return;
+      if (repeat || now - (S.lastBack || 0) < 350) return;
       S.lastBack = now;
     }
     if (Loading.active) { if (k === 'back') { S.token++; Loading.hide(); } return; }
@@ -2378,7 +2494,7 @@
       Native.app.addListener('backButton', function () {
         var ae = document.activeElement;
         if (ae && ae.tagName === 'INPUT') { ae.blur(); if (ae._onDone) ae._onDone(27); return; }
-        onKey({ keyCode: 10009, repeat: false, preventDefault: function () {} });
+        doKey('back', false);
       });
     } catch (e) {}
   }
@@ -2409,12 +2525,18 @@
     var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
     App.scale = s;
     appEl.style.transform = 'translate(' + Math.round((window.innerWidth - 1920 * s) / 2) + 'px,' + Math.round((window.innerHeight - 1080 * s) / 2) + 'px) scale(' + s + ')';
+    if (Player.refresh) Player.refresh();
   }
 
   /* ---------- início ---------- */
   function init() {
     fit();
     window.addEventListener('resize', fit);
+    /* celular: a tela gira e as barras somem depois de abrir; refaz o encaixe */
+    window.addEventListener('orientationchange', function () { setTimeout(fit, 300); });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+    [200, 600, 1500].forEach(function (ms) { setTimeout(fit, ms); });
+    if (Native && Native.app) { try { Native.app.addListener('resume', function () { setTimeout(fit, 300); }); } catch (e) {} }
     registerKeys();
     Nav.setRoot(screenEl);
     applyTheme();

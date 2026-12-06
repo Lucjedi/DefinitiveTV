@@ -233,6 +233,11 @@ O mesmo app também roda no Android 8 ou mais novo. O arquivo `DefinitiveTV.apk`
 
 - O player é o ExoPlayer, nativo do Android: toca TS, M3U8, MKV, várias faixas de áudio e legendas.
 - O controle do Android TV funciona igual ao da Samsung: setas, OK, Voltar, botões coloridos, play/pause e CH+/CH−.
-- No celular dá para usar com toque. A tela fica deitada e em tela cheia.
+- No celular dá para usar com toque, com a tela deitada e em tela cheia:
+  - toque na tela mostra ou esconde os controles do player; os botões de áudio, legenda e formato são tocáveis;
+  - nos filmes: botões −10 s, pausar e +10 s, e a barra de tempo pode ser tocada ou arrastada;
+  - na TV ao vivo: deslize para cima ou para baixo para trocar de canal;
+  - as listas rolam com o dedo, e as dicas do rodapé viram botões (amarelo = favorito);
+  - segure o dedo numa categoria (ou toque em "Editar categorias") para mover ou ocultar.
 - O backup é gravado na pasta **Documentos** do aparelho (`DefinitiveTV-backup.json`). Para importar, coloque o arquivo nessa pasta, ou use "Escolher arquivo…".
 - Formato TS/M3U8 por canal e reconexão automática funcionam como na TV.

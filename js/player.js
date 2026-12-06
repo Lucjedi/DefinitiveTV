@@ -426,6 +426,8 @@ var Player = (function () {
   api.play = play;
   api.stop = stop;
   api.setRect = setRect;
+  /* a tela mudou de tamanho (celular girou etc.): reposiciona o vídeo */
+  api.refresh = function () { if (url) applyRect(); };
   api.setAspect = setAspect;
   api.aspect = aspectMode;
   api.togglePause = togglePause;

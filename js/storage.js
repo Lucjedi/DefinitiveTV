@@ -12,6 +12,12 @@ if (IS_ANDROID && window.Capacitor && window.Capacitor.registerPlugin) {
     };
   } catch (e) { Native = null; }
 }
+/* tela de toque (celular/tablet): ativa os controles por toque. Na TV Samsung e no Android TV não há toque. */
+var IS_TOUCH = !IS_TIZEN && (('ontouchstart' in window) || (navigator.maxTouchPoints > 0));
+/* no Android a página usa a largura real da tela; o app escala o layout 1920x1080 para caber */
+if (IS_ANDROID) {
+  try { var vpm = document.querySelector('meta[name=viewport]'); if (vpm) vpm.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no'); } catch (e) {}
+}
 var App = { scale: 1 };
 
 var Store = (function () {

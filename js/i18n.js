@@ -334,7 +334,14 @@ var I18N = (function () {
     "Coloque o arquivo {0} na pasta Documentos do aparelho.",
     "Procurar em Documentos",
     "O arquivo {0} não está na pasta Documentos.",
-    "Não foi possível acessar a pasta Documentos."
+    "Não foi possível acessar a pasta Documentos.",
+    "Mover para o topo",
+    "Mover para cima",
+    "Mover para baixo",
+    "Ocultar",
+    "Mostrar ocultas ({0})",
+    "Toque na tela para mostrar ou esconder os controles · deslize para cima ou para baixo para trocar de canal",
+    "Toque ou arraste na barra para escolher o ponto · toque na tela para mostrar ou esconder"
   ];
   var DATA = {}; 
   DATA.en = [
@@ -670,7 +677,14 @@ var I18N = (function () {
     "Put the file {0} in the device's Documents folder.",
     "Search in Documents",
     "The file {0} is not in the Documents folder.",
-    "Could not access the Documents folder."
+    "Could not access the Documents folder.",
+    "Move to top",
+    "Move up",
+    "Move down",
+    "Hide",
+    "Show hidden ({0})",
+    "Tap the screen to show or hide the controls · swipe up or down to change channel",
+    "Tap or drag the bar to pick a point · tap the screen to show or hide"
   ];
   DATA.es = [
     "TV en vivo",
@@ -1005,7 +1019,14 @@ var I18N = (function () {
     "Coloca el archivo {0} en la carpeta Documentos del dispositivo.",
     "Buscar en Documentos",
     "El archivo {0} no está en la carpeta Documentos.",
-    "No se pudo acceder a la carpeta Documentos."
+    "No se pudo acceder a la carpeta Documentos.",
+    "Mover al principio",
+    "Mover arriba",
+    "Mover abajo",
+    "Ocultar",
+    "Mostrar ocultas ({0})",
+    "Toca la pantalla para mostrar u ocultar los controles · desliza arriba o abajo para cambiar de canal",
+    "Toca o arrastra la barra para elegir el punto · toca la pantalla para mostrar u ocultar"
   ];
   DATA.fr = [
     "TV en direct",
@@ -1340,7 +1361,14 @@ var I18N = (function () {
     "Placez le fichier {0} dans le dossier Documents de l'appareil.",
     "Chercher dans Documents",
     "Le fichier {0} n'est pas dans le dossier Documents.",
-    "Impossible d'accéder au dossier Documents."
+    "Impossible d'accéder au dossier Documents.",
+    "Placer en haut",
+    "Monter",
+    "Descendre",
+    "Masquer",
+    "Afficher les masquées ({0})",
+    "Touchez l'écran pour afficher ou masquer les commandes · glissez vers le haut ou le bas pour changer de chaîne",
+    "Touchez ou faites glisser la barre pour choisir le moment · touchez l'écran pour afficher ou masquer"
   ];
   DATA.de = [
     "Live-TV",
@@ -1675,7 +1703,14 @@ var I18N = (function () {
     "Lege die Datei {0} in den Ordner „Dokumente“ des Geräts.",
     "In „Dokumente“ suchen",
     "Die Datei {0} ist nicht im Ordner „Dokumente“.",
-    "Kein Zugriff auf den Ordner „Dokumente“."
+    "Kein Zugriff auf den Ordner „Dokumente“.",
+    "Ganz nach oben",
+    "Nach oben",
+    "Nach unten",
+    "Ausblenden",
+    "Ausgeblendete anzeigen ({0})",
+    "Tippe auf den Bildschirm, um die Steuerung ein- oder auszublenden · wische nach oben oder unten, um den Sender zu wechseln",
+    "Tippe oder ziehe auf der Leiste, um die Stelle zu wählen · tippe auf den Bildschirm zum Ein- oder Ausblenden"
   ];
   DATA.it = [
     "TV in diretta",
@@ -2010,7 +2045,14 @@ var I18N = (function () {
     "Metti il file {0} nella cartella Documenti del dispositivo.",
     "Cerca in Documenti",
     "Il file {0} non è nella cartella Documenti.",
-    "Impossibile accedere alla cartella Documenti."
+    "Impossibile accedere alla cartella Documenti.",
+    "Sposta in cima",
+    "Sposta su",
+    "Sposta giù",
+    "Nascondi",
+    "Mostra nascoste ({0})",
+    "Tocca lo schermo per mostrare o nascondere i controlli · scorri su o giù per cambiare canale",
+    "Tocca o trascina la barra per scegliere il punto · tocca lo schermo per mostrare o nascondere"
   ];
   DATA.ru = [
     "ТВ онлайн",
@@ -2345,7 +2387,14 @@ var I18N = (function () {
     "Поместите файл {0} в папку «Документы» устройства.",
     "Искать в «Документах»",
     "Файла {0} нет в папке «Документы».",
-    "Не удалось открыть папку «Документы»."
+    "Не удалось открыть папку «Документы».",
+    "Переместить в начало",
+    "Переместить выше",
+    "Переместить ниже",
+    "Скрыть",
+    "Показать скрытые ({0})",
+    "Коснитесь экрана, чтобы показать или скрыть управление · проведите вверх или вниз, чтобы сменить канал",
+    "Коснитесь или потяните полосу, чтобы выбрать момент · коснитесь экрана, чтобы показать или скрыть"
   ];
   DATA.zh = [
     "电视直播",
@@ -2680,7 +2729,14 @@ var I18N = (function () {
     "请将文件 {0} 放入设备的“文档”文件夹。",
     "在“文档”中查找",
     "“文档”文件夹中没有文件 {0}。",
-    "无法访问“文档”文件夹。"
+    "无法访问“文档”文件夹。",
+    "移到最前",
+    "上移",
+    "下移",
+    "隐藏",
+    "显示已隐藏（{0}）",
+    "轻点屏幕显示或隐藏控件 · 上下滑动切换频道",
+    "轻点或拖动进度条选择位置 · 轻点屏幕显示或隐藏"
   ];
   DATA.ja = [
     "ライブTV",
@@ -3015,7 +3071,14 @@ var I18N = (function () {
     "ファイル {0} を端末の「ドキュメント」フォルダに入れてください。",
     "「ドキュメント」から探す",
     "ファイル {0} が「ドキュメント」フォルダにありません。",
-    "「ドキュメント」フォルダにアクセスできません。"
+    "「ドキュメント」フォルダにアクセスできません。",
+    "先頭へ移動",
+    "上へ移動",
+    "下へ移動",
+    "非表示",
+    "非表示を表示（{0}）",
+    "画面をタップして操作ボタンを表示/非表示 · 上下にスワイプしてチャンネル切替",
+    "バーをタップまたはドラッグして位置を選択 · 画面をタップして表示/非表示"
   ];
   DATA.ko = [
     "실시간 TV",
@@ -3350,7 +3413,14 @@ var I18N = (function () {
     "파일 {0}을(를) 기기의 문서 폴더에 넣으세요.",
     "문서 폴더에서 찾기",
     "문서 폴더에 파일 {0}이(가) 없습니다.",
-    "문서 폴더에 접근할 수 없습니다."
+    "문서 폴더에 접근할 수 없습니다.",
+    "맨 위로 이동",
+    "위로 이동",
+    "아래로 이동",
+    "숨기기",
+    "숨긴 항목 보기 ({0})",
+    "화면을 탭하여 컨트롤 표시/숨기기 · 위아래로 밀어 채널 변경",
+    "바를 탭하거나 끌어 위치 선택 · 화면을 탭하여 표시/숨기기"
   ];
   DATA.ar = [
     "البث المباشر",
@@ -3685,7 +3755,14 @@ var I18N = (function () {
     "ضع الملف {0} في مجلد المستندات على الجهاز.",
     "البحث في المستندات",
     "الملف {0} غير موجود في مجلد المستندات.",
-    "تعذّر الوصول إلى مجلد المستندات."
+    "تعذّر الوصول إلى مجلد المستندات.",
+    "نقل إلى الأعلى",
+    "نقل لأعلى",
+    "نقل لأسفل",
+    "إخفاء",
+    "إظهار المخفية ({0})",
+    "المس الشاشة لإظهار عناصر التحكم أو إخفائها · اسحب لأعلى أو لأسفل لتغيير القناة",
+    "المس الشريط أو اسحبه لاختيار النقطة · المس الشاشة للإظهار أو الإخفاء"
   ];
   DATA.hi = [
     "लाइव टीवी",
@@ -4020,7 +4097,14 @@ var I18N = (function () {
     "फ़ाइल {0} को डिवाइस के Documents फ़ोल्डर में रखें।",
     "Documents में खोजें",
     "फ़ाइल {0} Documents फ़ोल्डर में नहीं है।",
-    "Documents फ़ोल्डर तक पहुँच नहीं हो सकी।"
+    "Documents फ़ोल्डर तक पहुँच नहीं हो सकी।",
+    "सबसे ऊपर ले जाएँ",
+    "ऊपर ले जाएँ",
+    "नीचे ले जाएँ",
+    "छिपाएँ",
+    "छिपी हुई दिखाएँ ({0})",
+    "कंट्रोल दिखाने या छिपाने के लिए स्क्रीन टैप करें · चैनल बदलने के लिए ऊपर या नीचे स्वाइप करें",
+    "समय चुनने के लिए बार पर टैप करें या खींचें · दिखाने या छिपाने के लिए स्क्रीन टैप करें"
   ];
   DATA.bn = [
     "লাইভ টিভি",
@@ -4355,7 +4439,14 @@ var I18N = (function () {
     "ফাইল {0} ডিভাইসের Documents ফোল্ডারে রাখুন।",
     "Documents-এ খুঁজুন",
     "ফাইল {0} Documents ফোল্ডারে নেই।",
-    "Documents ফোল্ডারে প্রবেশ করা যায়নি।"
+    "Documents ফোল্ডারে প্রবেশ করা যায়নি।",
+    "সবার উপরে নিন",
+    "উপরে নিন",
+    "নিচে নিন",
+    "লুকান",
+    "লুকানোগুলো দেখান ({0})",
+    "কন্ট্রোল দেখাতে বা লুকাতে স্ক্রিনে ট্যাপ করুন · চ্যানেল বদলাতে উপরে বা নিচে সোয়াইপ করুন",
+    "সময় বাছতে বারে ট্যাপ করুন বা টানুন · দেখাতে বা লুকাতে স্ক্রিনে ট্যাপ করুন"
   ];
   DATA.id = [
     "TV Langsung",
@@ -4690,7 +4781,14 @@ var I18N = (function () {
     "Taruh file {0} di folder Dokumen perangkat.",
     "Cari di Dokumen",
     "File {0} tidak ada di folder Dokumen.",
-    "Tidak dapat mengakses folder Dokumen."
+    "Tidak dapat mengakses folder Dokumen.",
+    "Pindah ke atas sekali",
+    "Pindah ke atas",
+    "Pindah ke bawah",
+    "Sembunyikan",
+    "Tampilkan yang tersembunyi ({0})",
+    "Ketuk layar untuk menampilkan atau menyembunyikan kontrol · geser ke atas atau bawah untuk ganti saluran",
+    "Ketuk atau seret bilah untuk memilih titik · ketuk layar untuk menampilkan atau menyembunyikan"
   ];
   DATA.tr = [
     "Canlı TV",
@@ -5025,7 +5123,14 @@ var I18N = (function () {
     "{0} dosyasını cihazın Belgeler klasörüne koyun.",
     "Belgeler'de ara",
     "{0} dosyası Belgeler klasöründe yok.",
-    "Belgeler klasörüne erişilemedi."
+    "Belgeler klasörüne erişilemedi.",
+    "En üste taşı",
+    "Yukarı taşı",
+    "Aşağı taşı",
+    "Gizle",
+    "Gizlenenleri göster ({0})",
+    "Kontrolleri göstermek veya gizlemek için ekrana dokunun · kanal değiştirmek için yukarı veya aşağı kaydırın",
+    "Noktayı seçmek için çubuğa dokunun veya sürükleyin · göstermek veya gizlemek için ekrana dokunun"
   ];
 
   function supported(c) { if (c === 'pt') return true; for (var i = 1; i < LANGS.length; i++) if (LANGS[i][0] === c) return true; return false; }
