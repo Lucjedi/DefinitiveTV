@@ -134,12 +134,15 @@ html.modal-open #screen .hints { visibility: hidden; }
 .btn-danger.focused { background: #e53950; box-shadow: none; }
 
 /* ---------- listas (perfis) ---------- */
-.profiles { position: absolute; left: 80px; top: 150px; width: 1780px; height: 840px; display: flex; flex-wrap: wrap; align-content: flex-start; }
+/* rola quando há muitas listas; o espaço interno deixa o cartão em foco (maior) aparecer inteiro */
+.profiles { position: absolute; left: 56px; top: 126px; width: 1828px; height: 888px; padding: 24px; box-sizing: border-box; overflow: hidden; display: flex; flex-wrap: wrap; align-content: flex-start; }
 .pcol { width: 400px; margin: 0 45px 40px 0; }
 .pcard { height: 240px; border-radius: 20px; padding: 30px; background: linear-gradient(145deg, #1e2e4b, #121b2d); border: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; justify-content: flex-end; transition: transform .15s; }
 .pc-type { font-size: 19px; color: #5bbcff; text-transform: uppercase; letter-spacing: 1px; }
 .pc-name { font-size: 34px; font-weight: 700; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pc-srv { font-size: 21px; color: #8ea3bf; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pcard { position: relative; }
+.pc-def { position: absolute; top: 22px; right: 22px; padding: 4px 14px; border-radius: 999px; background: #2ea8ff; color: #fff; font-size: 18px; font-weight: 700; letter-spacing: .5px; }
 .pcard-add { align-items: center; justify-content: center; text-align: center; background: rgba(255,255,255,.04); border: 2px dashed rgba(255,255,255,.16); }
 .pcard-add svg { width: 70px; height: 70px; color: #5bbcff; }
 .pcard-demo svg { color: #a861ff; }
@@ -149,7 +152,7 @@ html.modal-open #screen .hints { visibility: hidden; }
 /* ---------- formulário ---------- */
 .form { position: absolute; left: 340px; top: 150px; width: 1240px; }
 .frow { display: flex; align-items: center; margin-bottom: 24px; }
-.frow label { width: 260px; flex-shrink: 0; font-size: 28px; color: #a9b9cf; }
+.frow label { width: 260px; flex-shrink: 0; font-size: 28px; color: #a9b9cf; padding-right: 18px; box-sizing: border-box; }
 .field { height: 76px; padding: 0 24px; background: rgba(255,255,255,.07); border-radius: 12px; border: 2px solid transparent; }
 .field.focused { border-color: #2ea8ff; background: rgba(46,168,255,.12); }
 .field:focus { border-color: #ffc93c; }
@@ -236,6 +239,19 @@ html.theme-light .form-section { color: #1a73c8; border-bottom-color: rgba(0,0,0
 .dialog-buttons .btn { margin-bottom: 14px; }
 .dialog-buttons-list { flex-direction: column; flex-wrap: nowrap; }
 .dialog-buttons-list .btn { margin-right: 0; width: 100%; box-sizing: border-box; }
+/* lista de escolha (✓ na opção atual); com muitas opções a lista rola dentro da caixa */
+.dialog-scroll { max-height: 560px; overflow: hidden; padding: 8px 10px; margin-left: -10px; margin-right: -10px; }
+.btn-choice { display: flex; align-items: center; text-align: left; justify-content: flex-start; }
+.btn-choice .chk { width: 38px; flex: none; color: #2ea8ff; font-weight: 700; }
+.dialog-scroll .btn { flex: none; }
+/* listas longas com texto comprido (ex.: fusos com cidades): letra e botões menores */
+.dialog-compact .btn { height: 58px; font-size: 22px; padding: 0 22px; margin-bottom: 10px; }
+.dialog-compact .btn-choice .chk { width: 30px; }
+.btn-choice.focused .chk { color: #fff; }
+.btn-choice .bl { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn-choice .bsub { flex: none; margin-left: 18px; font-size: .8em; opacity: .65; }
+.btn-choice.checked .bl { font-weight: 700; }
+.pcard-start svg { color: #ffb020; }
 
 /* ---------- controle parental ---------- */
 .citem.locked { color: #8fa1ba; }

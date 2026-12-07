@@ -365,7 +365,19 @@ var I18N = (function () {
     "Controle e teclado",
     "Lista e conteúdo",
     "Segurança e backup",
-    "Para mudar a ordem, segure a categoria e arraste."
+    "Para mudar a ordem, segure a categoria e arraste.",
+    "Ao abrir o app",
+    "Última lista usada",
+    "Tela Minhas listas",
+    "Abre ao iniciar",
+    "Escolha o que aparece quando o app é aberto.",
+    "Fuso do guia (EPG)",
+    "Guia ajustado: {0}",
+    "Automático",
+    "Fuso do aparelho",
+    "Este aparelho",
+    "Escolha o fuso em que os horários do guia desta lista devem aparecer.",
+    "Vale só para esta lista. Se o guia mostra o programa errado (adiantado ou atrasado), escolha outro fuso até o \"Agora\" bater com o que está passando."
   ];
   var DATA = {}; 
   DATA.en = [
@@ -732,7 +744,19 @@ var I18N = (function () {
     "Remote and keyboard",
     "List and content",
     "Security and backup",
-    "To change the order, press and hold the category and drag it."
+    "To change the order, press and hold the category and drag it.",
+    "When the app opens",
+    "Last list used",
+    "My lists screen",
+    "Opens on startup",
+    "Choose what appears when the app opens.",
+    "Guide time zone (EPG)",
+    "Guide adjusted: {0}",
+    "Automatic",
+    "Device time zone",
+    "This device",
+    "Choose the time zone in which this list's guide times are shown.",
+    "Applies to this list only. If the guide shows the wrong program (ahead or behind), choose another time zone until \"Now\" matches what is on."
   ];
   DATA.es = [
     "TV en vivo",
@@ -1098,7 +1122,19 @@ var I18N = (function () {
     "Control y teclado",
     "Lista y contenido",
     "Seguridad y copia de seguridad",
-    "Para cambiar el orden, mantén pulsada la categoría y arrástrala."
+    "Para cambiar el orden, mantén pulsada la categoría y arrástrala.",
+    "Al abrir la app",
+    "Última lista usada",
+    "Pantalla Mis listas",
+    "Se abre al iniciar",
+    "Elige qué aparece al abrir la app.",
+    "Huso horario de la guía (EPG)",
+    "Guía ajustada: {0}",
+    "Automático",
+    "Huso del dispositivo",
+    "Este dispositivo",
+    "Elige el huso horario en que se muestran los horarios de la guía de esta lista.",
+    "Solo para esta lista. Si la guía muestra el programa equivocado (adelantado o atrasado), elige otro huso hasta que \"Ahora\" coincida con lo que se emite."
   ];
   DATA.fr = [
     "TV en direct",
@@ -1464,7 +1500,19 @@ var I18N = (function () {
     "Télécommande et clavier",
     "Liste et contenu",
     "Sécurité et sauvegarde",
-    "Pour changer l'ordre, maintenez la catégorie appuyée et faites-la glisser."
+    "Pour changer l'ordre, maintenez la catégorie appuyée et faites-la glisser.",
+    "À l'ouverture de l'app",
+    "Dernière liste utilisée",
+    "Écran Mes listes",
+    "Ouvre au démarrage",
+    "Choisissez ce qui s'affiche à l'ouverture de l'app.",
+    "Fuseau horaire du guide (EPG)",
+    "Guide ajusté : {0}",
+    "Automatique",
+    "Fuseau de l'appareil",
+    "Cet appareil",
+    "Choisissez le fuseau horaire dans lequel les horaires du guide de cette liste sont affichés.",
+    "Pour cette liste uniquement. Si le guide affiche le mauvais programme (en avance ou en retard), choisissez un autre fuseau jusqu'à ce que « Maintenant » corresponde à ce qui passe."
   ];
   DATA.de = [
     "Live-TV",
@@ -1830,7 +1878,19 @@ var I18N = (function () {
     "Fernbedienung und Tastatur",
     "Liste und Inhalte",
     "Sicherheit und Backup",
-    "Zum Ändern der Reihenfolge die Kategorie gedrückt halten und ziehen."
+    "Zum Ändern der Reihenfolge die Kategorie gedrückt halten und ziehen.",
+    "Beim Öffnen der App",
+    "Zuletzt verwendete Liste",
+    "Bildschirm „Meine Listen“",
+    "Öffnet beim Start",
+    "Wähle, was beim Öffnen der App erscheint.",
+    "Zeitzone des Programmführers (EPG)",
+    "Programmführer angepasst: {0}",
+    "Automatisch",
+    "Zeitzone des Geräts",
+    "Dieses Gerät",
+    "Wähle die Zeitzone, in der die Zeiten des Programmführers dieser Liste erscheinen.",
+    "Gilt nur für diese Liste. Zeigt der Programmführer die falsche Sendung (zu früh oder zu spät), wähle eine andere Zeitzone, bis „Jetzt“ zum laufenden Programm passt."
   ];
   DATA.it = [
     "TV in diretta",
@@ -2196,7 +2256,19 @@ var I18N = (function () {
     "Telecomando e tastiera",
     "Lista e contenuti",
     "Sicurezza e backup",
-    "Per cambiare l'ordine, tieni premuta la categoria e trascinala."
+    "Per cambiare l'ordine, tieni premuta la categoria e trascinala.",
+    "All'apertura dell'app",
+    "Ultima lista usata",
+    "Schermata Le mie liste",
+    "Si apre all'avvio",
+    "Scegli cosa appare all'apertura dell'app.",
+    "Fuso orario della guida (EPG)",
+    "Guida corretta: {0}",
+    "Automatico",
+    "Fuso del dispositivo",
+    "Questo dispositivo",
+    "Scegli il fuso orario in cui mostrare gli orari della guida di questa lista.",
+    "Vale solo per questa lista. Se la guida mostra il programma sbagliato (in anticipo o in ritardo), scegli un altro fuso finché \"Ora\" corrisponde a ciò che va in onda."
   ];
   DATA.ru = [
     "ТВ онлайн",
@@ -2562,7 +2634,19 @@ var I18N = (function () {
     "Пульт и клавиатура",
     "Список и контент",
     "Безопасность и резервная копия",
-    "Чтобы изменить порядок, удерживайте категорию и перетащите её."
+    "Чтобы изменить порядок, удерживайте категорию и перетащите её.",
+    "При открытии приложения",
+    "Последний использованный список",
+    "Экран «Мои списки»",
+    "Открывается при запуске",
+    "Выберите, что показывать при открытии приложения.",
+    "Часовой пояс телегида (EPG)",
+    "Телегид скорректирован: {0}",
+    "Автоматически",
+    "Часовой пояс устройства",
+    "Это устройство",
+    "Выберите часовой пояс, в котором показывать время телегида этого списка.",
+    "Только для этого списка. Если телегид показывает не ту передачу (раньше или позже), выберите другой пояс, пока «Сейчас» не совпадёт с эфиром."
   ];
   DATA.zh = [
     "电视直播",
@@ -2928,7 +3012,19 @@ var I18N = (function () {
     "遥控器和键盘",
     "列表和内容",
     "安全和备份",
-    "要更改顺序，请长按分类并拖动。"
+    "要更改顺序，请长按分类并拖动。",
+    "打开应用时",
+    "上次使用的列表",
+    "我的列表界面",
+    "启动时打开",
+    "选择打开应用时显示的内容。",
+    "节目指南时区 (EPG)",
+    "节目指南已调整：{0}",
+    "自动",
+    "设备时区",
+    "本设备",
+    "选择此列表节目时间显示所用的时区。",
+    "仅适用于此列表。如果节目指南显示的节目不对（提前或延后），请选择其他时区，直到“现在”与正在播出的节目一致。"
   ];
   DATA.ja = [
     "ライブTV",
@@ -3294,7 +3390,19 @@ var I18N = (function () {
     "リモコンとキーボード",
     "リストとコンテンツ",
     "セキュリティとバックアップ",
-    "並べ替えるには、カテゴリを長押ししてドラッグします。"
+    "並べ替えるには、カテゴリを長押ししてドラッグします。",
+    "アプリを開いたとき",
+    "最後に使ったリスト",
+    "マイリスト画面",
+    "起動時に開く",
+    "アプリを開いたときに表示するものを選びます。",
+    "番組表のタイムゾーン (EPG)",
+    "番組表を調整しました: {0}",
+    "自動",
+    "端末のタイムゾーン",
+    "この端末",
+    "このリストの番組表の時刻を表示するタイムゾーンを選びます。",
+    "このリストのみに適用されます。番組表が違う番組を表示する場合（早い・遅い）、「現在」が放送中の番組と合うまで別のタイムゾーンを選んでください。"
   ];
   DATA.ko = [
     "실시간 TV",
@@ -3660,7 +3768,19 @@ var I18N = (function () {
     "리모컨 및 키보드",
     "목록 및 콘텐츠",
     "보안 및 백업",
-    "순서를 바꾸려면 카테고리를 길게 누른 채 드래그하세요."
+    "순서를 바꾸려면 카테고리를 길게 누른 채 드래그하세요.",
+    "앱을 열 때",
+    "마지막으로 사용한 목록",
+    "내 목록 화면",
+    "시작 시 열림",
+    "앱을 열 때 표시할 화면을 선택하세요.",
+    "편성표 시간대 (EPG)",
+    "편성표 조정됨: {0}",
+    "자동",
+    "기기 시간대",
+    "이 기기",
+    "이 목록의 편성표 시간을 표시할 시간대를 선택하세요.",
+    "이 목록에만 적용됩니다. 편성표가 잘못된 프로그램을 보여 주면(빠르거나 늦음) \"지금\"이 방송 중인 프로그램과 맞을 때까지 다른 시간대를 선택하세요."
   ];
   DATA.ar = [
     "البث المباشر",
@@ -4026,7 +4146,19 @@ var I18N = (function () {
     "جهاز التحكم ولوحة المفاتيح",
     "القائمة والمحتوى",
     "الأمان والنسخ الاحتياطي",
-    "لتغيير الترتيب، اضغط مطولاً على الفئة واسحبها."
+    "لتغيير الترتيب، اضغط مطولاً على الفئة واسحبها.",
+    "عند فتح التطبيق",
+    "آخر قائمة مستخدمة",
+    "شاشة قوائمي",
+    "تُفتح عند البدء",
+    "اختر ما يظهر عند فتح التطبيق.",
+    "توقيت الدليل (EPG)",
+    "تم تعديل الدليل: {0}",
+    "تلقائي",
+    "توقيت الجهاز",
+    "هذا الجهاز",
+    "اختر المنطقة الزمنية التي تظهر بها أوقات دليل هذه القائمة.",
+    "ينطبق على هذه القائمة فقط. إذا عرض الدليل البرنامج الخطأ (متقدمًا أو متأخرًا)، اختر منطقة زمنية أخرى حتى يطابق «الآن» ما يُعرض."
   ];
   DATA.hi = [
     "लाइव टीवी",
@@ -4392,7 +4524,19 @@ var I18N = (function () {
     "रिमोट और कीबोर्ड",
     "सूची और सामग्री",
     "सुरक्षा और बैकअप",
-    "क्रम बदलने के लिए, श्रेणी को दबाकर रखें और खींचें।"
+    "क्रम बदलने के लिए, श्रेणी को दबाकर रखें और खींचें।",
+    "ऐप खोलने पर",
+    "पिछली इस्तेमाल की गई सूची",
+    "मेरी सूचियाँ स्क्रीन",
+    "शुरू होने पर खुलती है",
+    "चुनें कि ऐप खोलने पर क्या दिखे।",
+    "गाइड का समय क्षेत्र (EPG)",
+    "गाइड समायोजित: {0}",
+    "स्वचालित",
+    "डिवाइस का समय क्षेत्र",
+    "यह डिवाइस",
+    "चुनें कि इस सूची के गाइड का समय किस समय क्षेत्र में दिखे।",
+    "केवल इस सूची के लिए। अगर गाइड गलत कार्यक्रम दिखाए (आगे या पीछे), तो \"अभी\" चल रहे कार्यक्रम से मेल खाने तक दूसरा समय क्षेत्र चुनें।"
   ];
   DATA.bn = [
     "লাইভ টিভি",
@@ -4758,7 +4902,19 @@ var I18N = (function () {
     "রিমোট ও কীবোর্ড",
     "তালিকা ও কনটেন্ট",
     "নিরাপত্তা ও ব্যাকআপ",
-    "ক্রম বদলাতে, ক্যাটাগরিটি চেপে ধরে টেনে আনুন।"
+    "ক্রম বদলাতে, ক্যাটাগরিটি চেপে ধরে টেনে আনুন।",
+    "অ্যাপ খুললে",
+    "সর্বশেষ ব্যবহৃত তালিকা",
+    "আমার তালিকা স্ক্রিন",
+    "শুরুতে খোলে",
+    "অ্যাপ খুললে কী দেখাবে তা বেছে নিন।",
+    "গাইডের টাইম জোন (EPG)",
+    "গাইড সমন্বয় করা হয়েছে: {0}",
+    "স্বয়ংক্রিয়",
+    "ডিভাইসের টাইম জোন",
+    "এই ডিভাইস",
+    "এই তালিকার গাইডের সময় কোন টাইম জোনে দেখাবে তা বেছে নিন।",
+    "শুধু এই তালিকার জন্য। গাইড ভুল অনুষ্ঠান দেখালে (আগে বা পরে), \"এখন\" যা চলছে তার সাথে না মেলা পর্যন্ত অন্য টাইম জোন বেছে নিন।"
   ];
   DATA.id = [
     "TV Langsung",
@@ -5124,7 +5280,19 @@ var I18N = (function () {
     "Remote dan keyboard",
     "Daftar dan konten",
     "Keamanan dan cadangan",
-    "Untuk mengubah urutan, tahan kategori lalu seret."
+    "Untuk mengubah urutan, tahan kategori lalu seret.",
+    "Saat aplikasi dibuka",
+    "Daftar terakhir dipakai",
+    "Layar Daftar saya",
+    "Dibuka saat mulai",
+    "Pilih apa yang muncul saat aplikasi dibuka.",
+    "Zona waktu panduan (EPG)",
+    "Panduan disesuaikan: {0}",
+    "Otomatis",
+    "Zona waktu perangkat",
+    "Perangkat ini",
+    "Pilih zona waktu untuk menampilkan jam panduan daftar ini.",
+    "Hanya untuk daftar ini. Jika panduan menampilkan acara yang salah (lebih cepat atau lambat), pilih zona waktu lain sampai \"Sekarang\" cocok dengan yang tayang."
   ];
   DATA.tr = [
     "Canlı TV",
@@ -5490,7 +5658,19 @@ var I18N = (function () {
     "Kumanda ve klavye",
     "Liste ve içerik",
     "Güvenlik ve yedekleme",
-    "Sırayı değiştirmek için kategoriye basılı tutup sürükleyin."
+    "Sırayı değiştirmek için kategoriye basılı tutup sürükleyin.",
+    "Uygulama açılınca",
+    "Son kullanılan liste",
+    "Listelerim ekranı",
+    "Başlangıçta açılır",
+    "Uygulama açılınca ne görüneceğini seçin.",
+    "Rehber saat dilimi (EPG)",
+    "Rehber ayarlandı: {0}",
+    "Otomatik",
+    "Cihazın saat dilimi",
+    "Bu cihaz",
+    "Bu listenin rehber saatlerinin hangi saat diliminde gösterileceğini seçin.",
+    "Yalnızca bu liste için. Rehber yanlış programı gösteriyorsa (ileri veya geri), \"Şimdi\" yayındakiyle eşleşene kadar başka bir saat dilimi seçin."
   ];
 
   function supported(c) { if (c === 'pt') return true; for (var i = 1; i < LANGS.length; i++) if (LANGS[i][0] === c) return true; return false; }

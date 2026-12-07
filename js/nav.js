@@ -76,15 +76,15 @@ var Nav = (function () {
       }
       var sc = pri + sec * 2;
       if (sc < bs) { bs = sc; b = e; }
-      cands.push({ e: e, pri: pri, sec: sec });
+      cands.push({ e: e, pri: pri, sec: sec, left: r.left });
     }
     /* telas de formulário (configurações): ▲▼ vão sempre para a linha seguinte,
-       e dentro dela para o botão mais perto na horizontal */
+       e dentro dela para o primeiro botão (o da esquerda) */
     if ((dir === 'up' || dir === 'down') && cands.length && inForm(cur)) {
       var mp = Infinity, k;
       for (k = 0; k < cands.length; k++) if (cands[k].pri < mp) mp = cands[k].pri;
-      var bs2 = Infinity;
-      for (k = 0; k < cands.length; k++) if (cands[k].pri <= mp + 16 && cands[k].sec < bs2) { bs2 = cands[k].sec; b = cands[k].e; }
+      var bl = Infinity;
+      for (k = 0; k < cands.length; k++) if (cands[k].pri <= mp + 16 && cands[k].left < bl) { bl = cands[k].left; b = cands[k].e; }
     }
     return b;
   }
