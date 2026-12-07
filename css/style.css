@@ -519,7 +519,8 @@ html.theme-light .ch.focused .logo { background: rgba(255,255,255,.22); color: #
 #player-ui:not(.ui-hidden) .pui-subs-live { bottom: 360px; }
 /* filmes/séries: botões flutuantes de opções (▼) acima da barra de tempo, à direita */
 .pui-toolbar.pui-toolbar-vod { position: absolute; left: auto; right: 90px; top: -60px; bottom: auto; margin: 0; display: none; }
-.opts-open .pui-toolbar.pui-toolbar-vod { display: flex; }
+.opts-open .pui-toolbar.pui-toolbar-vod, .scrubbing .pui-toolbar.pui-toolbar-vod { display: flex; }
+.scrubbing .pui-toolbar-vod .pui-tb-item { opacity: .75; }
 .pui-toolbar-vod .pui-tb-item { margin: 0 0 0 12px; }
 .pui-hints-opts { display: none; }
 .opts-open .pui-hints-main { display: none; }

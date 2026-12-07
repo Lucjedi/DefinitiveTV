@@ -38,7 +38,7 @@
     shield: '<svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg>'
   };
   var LABEL = { live: tr('TV ao Vivo'), vod: tr('Filmes'), series: tr('Séries') };
-  var APP_VERSION = '1.1.5';
+  var APP_VERSION = '1.1.6';
 
   /* ---------- estado ---------- */
   var S = { provider: null, profile: null, account: null, cache: {}, stack: [], current: null, keyHandler: null, playerEvent: null, timers: {}, token: 0, unlocked: false };
@@ -2320,7 +2320,7 @@
         var opt = it.type === 'audio' || it.type === 'subs' || it.type === 'fmt' || it.type === 'aspect';
         var own = it.type === 'fmt' ? S.provider.chFormat(curCh().id) : null;
         var cls = 'pui-tb-item' + (opt ? ' pui-tb-icon' : '') + (opt && !right ? ' pui-tb-first' : '') +
-          (it.type === 'res' && it.i === o.vi ? ' on' : '') + (it.type === 'subs' && tk.t >= 0 ? ' on' : '') + (own ? ' on' : '') + (it.type === 'fmt' ? ' pui-tb-fmt' : '') + (i === tb.idx ? ' focused' : '');
+          (it.type === 'res' && it.i === o.vi ? ' on' : '') + (it.type === 'subs' && tk.t >= 0 ? ' on' : '') + (own ? ' on' : '') + (it.type === 'fmt' ? ' pui-tb-fmt' : '') + (i === tb.idx && (mode !== 'vod' || opts || IS_TOUCH) ? ' focused' : '');
         if (opt) right = true;
         var html = it.type === 'fmt' ? (own || fmtDefault()).toUpperCase() : it.type === 'aspect' ? ICON.aspect : it.type === 'audio' ? ICON.audio : it.type === 'subs' ? ICON.subs :
           it.type === 'pause' ? (Player.isPaused() ? ICON.play : ICON.pause) : esc(it.label);
@@ -2447,9 +2447,9 @@
         '<div class="pui-track"><div class="pui-bar"><i class="pui-fill"></i><i class="pui-mark"></i></div><b class="pui-thumb"></b><span class="pui-bubble"></span></div>' +
         '<div class="pui-times"><span class="pui-cur">0:00</span><span class="pui-state"></span><span class="pui-dur">--:--</span></div>' +
         '<div class="pui-toolbar pui-toolbar-vod"></div>' +
-        '<div class="pui-hints pui-hints-main">' + tr('OK pausar · ◀ ▶ 10 segundos · ⏪ ⏩ 30 segundos · ▲ barra de tempo · ▼ opções · ↩ sair') + '</div>' +
-        '<div class="pui-hints pui-hints-opts">' + tr('◀ ▶ escolher · OK abrir · ▲ / ↩ fechar') + '</div>' +
-        '<div class="pui-hints pui-hints-scrub">' + tr('◀ ▶ mover (segure para acelerar) · OK ir para esse ponto · ▼ / ↩ cancelar') + '</div>' +
+        '<div class="pui-hints pui-hints-main">' + tr('OK pausar · ◀ ▶ 10 segundos · ⏪ ⏩ 30 segundos · ▲▼ barra de tempo / opções · ↩ sair') + '</div>' +
+        '<div class="pui-hints pui-hints-opts">' + tr('◀ ▶ escolher · OK abrir · ▼ barra de tempo · ↩ fechar') + '</div>' +
+        '<div class="pui-hints pui-hints-scrub">' + tr('◀ ▶ mover (segure para acelerar) · OK ir para esse ponto · ▲ opções · ▼ / ↩ cancelar') + '</div>' +
         (IS_TOUCH ? '<div class="pui-hints pui-hints-touch">' + tr('Toque ou arraste na barra para escolher o ponto · toque na tela para mostrar ou esconder') + '</div>' : '')));
       if (IS_TOUCH) el.appendChild(h('b', 'pui-back', ICON.back)).setAttribute('data-touch', 'back');
       if (IS_TOUCH) el.appendChild(h('div', 'pui-touch', '<b data-touch="rw">−10</b><b class="pp" data-touch="pp">' + ICON.pause + '</b><b data-touch="ff">+10</b>'));
@@ -2503,6 +2503,7 @@
       if (k === 'left' || k === 'rw') scrubMove(-1);
       else if (k === 'right' || k === 'ff') scrubMove(1);
       else if (k === 'enter') { var t = scrub.t; endScrub(); Player.seekTo(t); updateBar(); }
+      else if (k === 'up') { endScrub(); setOpts(true); }
       else if (k === 'down' || k === 'back') endScrub();
     }
     function seekBy(ms) {
@@ -2585,18 +2586,17 @@
         return true;
       }
       /* filmes/séries: ◀ ▶ andam pela barra de opções, OK confirma (com a barra escondida, OK pausa) */
-      /* filmes/séries: ▲ barra de tempo · ▼ botões de opções (formato, áudio, legendas) */
+      /* filmes/séries: ▲ ou ▼ barra de tempo (as opções aparecem junto) · ▲ de novo entra nas opções · ▼ desce um nível */
       if (opts) {
         if (k === 'left' || k === 'right') tbMove(k === 'left' ? -1 : 1);
         else if (k === 'enter') tbActivate();
-        else if (k === 'up' || k === 'down') setOpts(false);
+        else if (k === 'down') { setOpts(false); startScrub(); }
         else if (k === 'playpause' || (k === 'play' && Player.isPaused()) || (k === 'pause' && !Player.isPaused())) togglePause();
         else if (k === 'rw') seekBy(-30000);
         else if (k === 'ff') seekBy(30000);
         return true;
       }
-      if (k === 'up') { startScrub(); return true; }
-      if (k === 'down') { setOpts(true); return true; }
+      if (k === 'up' || k === 'down') { if (Player.duration()) startScrub(); else setOpts(true); return true; }
       if (k === 'enter' || k === 'playpause' || (k === 'play' && Player.isPaused()) || (k === 'pause' && !Player.isPaused())) togglePause();
       else if (k === 'left') seekBy(-10000);
       else if (k === 'right') seekBy(10000);
