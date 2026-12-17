@@ -38,7 +38,7 @@
     shield: '<svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg>'
   };
   var LABEL = { live: tr('TV ao Vivo'), vod: tr('Filmes'), series: tr('Séries') };
-  var APP_VERSION = '1.1.6';
+  var APP_VERSION = '1.1.7';
 
   /* ---------- estado ---------- */
   var S = { provider: null, profile: null, account: null, cache: {}, stack: [], current: null, keyHandler: null, playerEvent: null, timers: {}, token: 0, unlocked: false };
@@ -860,7 +860,7 @@
     var n = String(name || '').replace(/[₀-₉¹²³]/g, function (c) { return SUBS[c]; }).trim();
     var m = n.match(re);
     if (!m || !m[1].trim()) return null;
-    return { base: m[1].trim(), label: m[2].toUpperCase().replace(/\s/g, '') + (m[3] || '') };
+    return { base: m[1].trim(), word: m[2].toUpperCase().replace(/\s/g, ''), label: m[2].toUpperCase().replace(/\s/g, '') + (m[3] || '') };
   }
   function groupChannels(list) {
     var map = {}, out = [];
@@ -872,10 +872,23 @@
         g = { id: 'g_' + ch.id, group: true, num: ch.num, name: p.base, logo: ch.logo, cat: ch.cat, epg: ch.epg, variants: [] };
         map[key] = g; out.push(g);
       }
-      g.variants.push({ ch: ch, label: p.label });
+      g.variants.push({ ch: ch, label: p.label, word: p.word });
       if (!g.logo && ch.logo) g.logo = ch.logo;
     });
     return out.map(function (x) { return x.group && x.variants.length === 1 ? x.variants[0].ch : x; });
+  }
+  /* resolução padrão ao abrir um canal agrupado (Configurações → Resoluções → Sufixos) */
+  function resDefault() {
+    var d = Store.settings().resDefault, w = resWords();
+    if (!d) return '';
+    for (var i = 0; i < w.length; i++) if (norm(w[i]) === norm(d)) return String(d).toUpperCase().replace(/\s/g, '');
+    return '';
+  }
+  function defaultVi(item) {
+    if (!item || !item.group) return 0;
+    var d = resDefault(); if (!d) return 0;
+    for (var i = 0; i < item.variants.length; i++) if (item.variants[i].word === d) return i;
+    return 0;
   }
   function resolveCh(item, vi) { return item && item.group ? item.variants[Math.min(vi || 0, item.variants.length - 1)].ch : item; }
   function itemHasNum(item, n) {
@@ -989,7 +1002,7 @@
       var item = curList[i]; if (!item) return;
       if (item.id === playingId && !forcePreview && vi === undefined) { openFull(i); return; }
       playingId = item.id;
-      playingVi = vi || 0;
+      playingVi = vi === undefined ? defaultVi(item) : vi;
       var ch = resolveCh(item, playingVi);
       Store.set('lastLive_' + pid, ch.id);
       markPlaying();
@@ -1098,7 +1111,7 @@
     if (params.idx !== undefined && curList[params.idx]) start = params.idx;
     else {
       var last = Store.get('lastLive_' + pid);
-      if (last) { start = indexOfChannel(last); if (start >= 0) startVi = Math.max(0, variantIndexOf(curList[start], last)); }
+      if (last) { start = indexOfChannel(last); if (start >= 0) startVi = resDefault() ? undefined : Math.max(0, variantIndexOf(curList[start], last)); }
     }
     if (catUI.activeEl()) Nav.scrollTo(catUI.activeEl());
     if (start >= 0) { var el0 = lister.ensure(start); Nav.focus(el0); playIdx(start, true, startVi); }
@@ -2052,7 +2065,9 @@
     var fid = {};
     function mark(el, id) { fid[id] = el; return el; }
     function save(focusId, msg) {
-      st.resWords = words; Store.saveSettings(st);
+      st.resWords = words;
+      if (st.resDefault && !words.some(function (x) { return norm(x) === norm(st.resDefault); })) st.resDefault = '';
+      Store.saveSettings(st);
       params.focus = focusId; render();
       if (msg) toast(msg);
     }
@@ -2061,7 +2076,8 @@
     var chips = h('div', 'chips'); chips.setAttribute('data-zone', 'row');
     if (!words.length) chips.appendChild(h('div', 'chips-empty', tr('Nenhum sufixo · os canais não serão agrupados')));
     words.forEach(function (w, i) {
-      var c = mark(h('div', 'chip chip-res focusable', esc(w) + '<span class="chip-x">✕</span>'), 'c' + i);
+      var isDef = !!st.resDefault && norm(w) === norm(st.resDefault);
+      var c = mark(h('div', 'chip chip-res focusable' + (isDef ? ' chip-def' : ''), esc(w) + (isDef ? ' ★' : '') + '<span class="chip-x">✕</span>'), 'c' + i);
       c._onEnter = function () { words.splice(i, 1); save(words.length ? 'c' + Math.max(0, i - 1) : 'in', tr('"{0}" removido', w)); };
       chips.appendChild(c);
     });
@@ -2085,6 +2101,26 @@
     box.appendChild(h('div', 'wnote', tr('OK num sufixo remove ele da lista. Os números depois do sufixo (FHD₁, HD₂, UHD 2) são reconhecidos sozinhos — não precisa cadastrar.')));
     r.appendChild(box);
     wrap.appendChild(r);
+    /* resolução padrão ao abrir um canal agrupado */
+    var rd = h('div', 'frow frow-top'); rd.innerHTML = '<label>' + tr('Resolução padrão') + '</label>';
+    var dbox = h('div', 'wbox');
+    var curDef = st.resDefault || '';
+    var bDef = mark(h('div', 'btn focusable', curDef ? esc(curDef) : tr('Automático (primeira da lista)')), 'def');
+    bDef._onEnter = function () {
+      function pick(v) {
+        st.resDefault = v; Store.saveSettings(st);
+        params.focus = 'def'; render();
+        toast(v ? tr('Resolução padrão: {0}', v) : tr('Resolução padrão: automática'));
+      }
+      var opts = [{ label: tr('Automático'), sub: tr('Primeira da lista'), checked: !curDef, action: function () { pick(''); } }];
+      words.forEach(function (w) { opts.push({ label: w, checked: !!curDef && norm(w) === norm(curDef), action: function () { pick(w); } }); });
+      Dialog.open(tr('Resolução padrão'), tr('Ao abrir um canal agrupado, começa nesta resolução.'), opts, { compact: true });
+    };
+    if (!words.length) bDef._onEnter = function () { toast(tr('Adicione um sufixo primeiro')); };
+    dbox.appendChild(bDef);
+    dbox.appendChild(h('div', 'wnote', tr('Ao abrir um canal agrupado, começa nessa resolução. Se o canal não tiver, abre a primeira da lista.')));
+    rd.appendChild(dbox);
+    wrap.appendChild(rd);
     var r2 = h('div', 'frow frow-btns'); r2.setAttribute('data-zone', 'row');
     var bReset = mark(h('div', 'btn focusable', ICON.refresh + tr('Restaurar padrão')), 'reset');
     bReset._onEnter = function () {
@@ -2285,7 +2321,7 @@
     function changeChannel(delta, vi) {
       var n = o.list.length; if (!n) return;
       o.idx = ((o.idx + delta) % n + n) % n;
-      o.vi = vi || 0;
+      o.vi = vi === undefined ? defaultVi(o.list[o.idx]) : vi;
       tb.idx = o.vi;
       renderLive(); playLive(); showUi();
       if (o.onChange) o.onChange(o.idx, o.vi);

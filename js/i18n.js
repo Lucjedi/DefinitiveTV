@@ -377,7 +377,15 @@ var I18N = (function () {
     "Fuso do aparelho",
     "Este aparelho",
     "Escolha o fuso em que os horários do guia desta lista devem aparecer.",
-    "Vale só para esta lista. Se o guia mostra o programa errado (adiantado ou atrasado), escolha outro fuso até o \"Agora\" bater com o que está passando."
+    "Vale só para esta lista. Se o guia mostra o programa errado (adiantado ou atrasado), escolha outro fuso até o \"Agora\" bater com o que está passando.",
+    "Resolução padrão",
+    "Automático (primeira da lista)",
+    "Resolução padrão: {0}",
+    "Resolução padrão: automática",
+    "Primeira da lista",
+    "Ao abrir um canal agrupado, começa nesta resolução.",
+    "Adicione um sufixo primeiro",
+    "Ao abrir um canal agrupado, começa nessa resolução. Se o canal não tiver, abre a primeira da lista."
   ];
   var DATA = {}; 
   DATA.en = [
@@ -756,7 +764,15 @@ var I18N = (function () {
     "Device time zone",
     "This device",
     "Choose the time zone in which this list's guide times are shown.",
-    "Applies to this list only. If the guide shows the wrong program (ahead or behind), choose another time zone until \"Now\" matches what is on."
+    "Applies to this list only. If the guide shows the wrong program (ahead or behind), choose another time zone until \"Now\" matches what is on.",
+    "Default resolution",
+    "Automatic (first in list)",
+    "Default resolution: {0}",
+    "Default resolution: automatic",
+    "First in list",
+    "When opening a grouped channel, start at this resolution.",
+    "Add a suffix first",
+    "When opening a grouped channel, start at this resolution. If the channel doesn't have it, the first one in the list opens."
   ];
   DATA.es = [
     "TV en vivo",
@@ -1134,7 +1150,15 @@ var I18N = (function () {
     "Huso del dispositivo",
     "Este dispositivo",
     "Elige el huso horario en que se muestran los horarios de la guía de esta lista.",
-    "Solo para esta lista. Si la guía muestra el programa equivocado (adelantado o atrasado), elige otro huso hasta que \"Ahora\" coincida con lo que se emite."
+    "Solo para esta lista. Si la guía muestra el programa equivocado (adelantado o atrasado), elige otro huso hasta que \"Ahora\" coincida con lo que se emite.",
+    "Resolución predeterminada",
+    "Automático (la primera de la lista)",
+    "Resolución predeterminada: {0}",
+    "Resolución predeterminada: automática",
+    "La primera de la lista",
+    "Al abrir un canal agrupado, empieza en esta resolución.",
+    "Primero añade un sufijo",
+    "Al abrir un canal agrupado, empieza en esta resolución. Si el canal no la tiene, se abre la primera de la lista."
   ];
   DATA.fr = [
     "TV en direct",
@@ -1512,7 +1536,15 @@ var I18N = (function () {
     "Fuseau de l'appareil",
     "Cet appareil",
     "Choisissez le fuseau horaire dans lequel les horaires du guide de cette liste sont affichés.",
-    "Pour cette liste uniquement. Si le guide affiche le mauvais programme (en avance ou en retard), choisissez un autre fuseau jusqu'à ce que « Maintenant » corresponde à ce qui passe."
+    "Pour cette liste uniquement. Si le guide affiche le mauvais programme (en avance ou en retard), choisissez un autre fuseau jusqu'à ce que « Maintenant » corresponde à ce qui passe.",
+    "Résolution par défaut",
+    "Automatique (la première de la liste)",
+    "Résolution par défaut : {0}",
+    "Résolution par défaut : automatique",
+    "La première de la liste",
+    "À l'ouverture d'une chaîne groupée, commencer avec cette résolution.",
+    "Ajoutez d'abord un suffixe",
+    "À l'ouverture d'une chaîne groupée, elle démarre dans cette résolution. Si la chaîne ne l'a pas, la première de la liste s'ouvre."
   ];
   DATA.de = [
     "Live-TV",
@@ -1890,7 +1922,15 @@ var I18N = (function () {
     "Zeitzone des Geräts",
     "Dieses Gerät",
     "Wähle die Zeitzone, in der die Zeiten des Programmführers dieser Liste erscheinen.",
-    "Gilt nur für diese Liste. Zeigt der Programmführer die falsche Sendung (zu früh oder zu spät), wähle eine andere Zeitzone, bis „Jetzt“ zum laufenden Programm passt."
+    "Gilt nur für diese Liste. Zeigt der Programmführer die falsche Sendung (zu früh oder zu spät), wähle eine andere Zeitzone, bis „Jetzt“ zum laufenden Programm passt.",
+    "Standardauflösung",
+    "Automatisch (erste in der Liste)",
+    "Standardauflösung: {0}",
+    "Standardauflösung: automatisch",
+    "Erste in der Liste",
+    "Beim Öffnen eines gruppierten Senders mit dieser Auflösung starten.",
+    "Zuerst ein Suffix hinzufügen",
+    "Beim Öffnen eines gruppierten Senders wird diese Auflösung verwendet. Hat der Sender sie nicht, wird die erste in der Liste geöffnet."
   ];
   DATA.it = [
     "TV in diretta",
@@ -2268,7 +2308,15 @@ var I18N = (function () {
     "Fuso del dispositivo",
     "Questo dispositivo",
     "Scegli il fuso orario in cui mostrare gli orari della guida di questa lista.",
-    "Vale solo per questa lista. Se la guida mostra il programma sbagliato (in anticipo o in ritardo), scegli un altro fuso finché \"Ora\" corrisponde a ciò che va in onda."
+    "Vale solo per questa lista. Se la guida mostra il programma sbagliato (in anticipo o in ritardo), scegli un altro fuso finché \"Ora\" corrisponde a ciò che va in onda.",
+    "Risoluzione predefinita",
+    "Automatica (la prima della lista)",
+    "Risoluzione predefinita: {0}",
+    "Risoluzione predefinita: automatica",
+    "La prima della lista",
+    "Aprendo un canale raggruppato, parte da questa risoluzione.",
+    "Aggiungi prima un suffisso",
+    "Aprendo un canale raggruppato, parte da questa risoluzione. Se il canale non ce l'ha, si apre la prima della lista."
   ];
   DATA.ru = [
     "ТВ онлайн",
@@ -2646,7 +2694,15 @@ var I18N = (function () {
     "Часовой пояс устройства",
     "Это устройство",
     "Выберите часовой пояс, в котором показывать время телегида этого списка.",
-    "Только для этого списка. Если телегид показывает не ту передачу (раньше или позже), выберите другой пояс, пока «Сейчас» не совпадёт с эфиром."
+    "Только для этого списка. Если телегид показывает не ту передачу (раньше или позже), выберите другой пояс, пока «Сейчас» не совпадёт с эфиром.",
+    "Разрешение по умолчанию",
+    "Автоматически (первое в списке)",
+    "Разрешение по умолчанию: {0}",
+    "Разрешение по умолчанию: автоматически",
+    "Первое в списке",
+    "При открытии сгруппированного канала начинать с этого разрешения.",
+    "Сначала добавьте суффикс",
+    "При открытии сгруппированного канала используется это разрешение. Если у канала его нет, открывается первое в списке."
   ];
   DATA.zh = [
     "电视直播",
@@ -3024,7 +3080,15 @@ var I18N = (function () {
     "设备时区",
     "本设备",
     "选择此列表节目时间显示所用的时区。",
-    "仅适用于此列表。如果节目指南显示的节目不对（提前或延后），请选择其他时区，直到“现在”与正在播出的节目一致。"
+    "仅适用于此列表。如果节目指南显示的节目不对（提前或延后），请选择其他时区，直到“现在”与正在播出的节目一致。",
+    "默认分辨率",
+    "自动（列表中的第一个）",
+    "默认分辨率：{0}",
+    "默认分辨率：自动",
+    "列表中的第一个",
+    "打开合并的频道时，从此分辨率开始。",
+    "请先添加后缀",
+    "打开合并的频道时，从此分辨率开始。如果频道没有该分辨率，则打开列表中的第一个。"
   ];
   DATA.ja = [
     "ライブTV",
@@ -3402,7 +3466,15 @@ var I18N = (function () {
     "端末のタイムゾーン",
     "この端末",
     "このリストの番組表の時刻を表示するタイムゾーンを選びます。",
-    "このリストのみに適用されます。番組表が違う番組を表示する場合（早い・遅い）、「現在」が放送中の番組と合うまで別のタイムゾーンを選んでください。"
+    "このリストのみに適用されます。番組表が違う番組を表示する場合（早い・遅い）、「現在」が放送中の番組と合うまで別のタイムゾーンを選んでください。",
+    "デフォルトの解像度",
+    "自動（リストの最初）",
+    "デフォルトの解像度：{0}",
+    "デフォルトの解像度：自動",
+    "リストの最初",
+    "グループ化されたチャンネルを開くとき、この解像度で始めます。",
+    "先にサフィックスを追加してください",
+    "グループ化されたチャンネルを開くとき、この解像度で始めます。チャンネルにない場合はリストの最初のものが開きます。"
   ];
   DATA.ko = [
     "실시간 TV",
@@ -3780,7 +3852,15 @@ var I18N = (function () {
     "기기 시간대",
     "이 기기",
     "이 목록의 편성표 시간을 표시할 시간대를 선택하세요.",
-    "이 목록에만 적용됩니다. 편성표가 잘못된 프로그램을 보여 주면(빠르거나 늦음) \"지금\"이 방송 중인 프로그램과 맞을 때까지 다른 시간대를 선택하세요."
+    "이 목록에만 적용됩니다. 편성표가 잘못된 프로그램을 보여 주면(빠르거나 늦음) \"지금\"이 방송 중인 프로그램과 맞을 때까지 다른 시간대를 선택하세요.",
+    "기본 해상도",
+    "자동 (목록의 첫 번째)",
+    "기본 해상도: {0}",
+    "기본 해상도: 자동",
+    "목록의 첫 번째",
+    "묶인 채널을 열 때 이 해상도로 시작합니다.",
+    "먼저 접미사를 추가하세요",
+    "묶인 채널을 열 때 이 해상도로 시작합니다. 채널에 없으면 목록의 첫 번째가 열립니다."
   ];
   DATA.ar = [
     "البث المباشر",
@@ -4158,7 +4238,15 @@ var I18N = (function () {
     "توقيت الجهاز",
     "هذا الجهاز",
     "اختر المنطقة الزمنية التي تظهر بها أوقات دليل هذه القائمة.",
-    "ينطبق على هذه القائمة فقط. إذا عرض الدليل البرنامج الخطأ (متقدمًا أو متأخرًا)، اختر منطقة زمنية أخرى حتى يطابق «الآن» ما يُعرض."
+    "ينطبق على هذه القائمة فقط. إذا عرض الدليل البرنامج الخطأ (متقدمًا أو متأخرًا)، اختر منطقة زمنية أخرى حتى يطابق «الآن» ما يُعرض.",
+    "الدقة الافتراضية",
+    "تلقائي (الأولى في القائمة)",
+    "الدقة الافتراضية: {0}",
+    "الدقة الافتراضية: تلقائي",
+    "الأولى في القائمة",
+    "عند فتح قناة مجمّعة، تبدأ بهذه الدقة.",
+    "أضف لاحقة أولاً",
+    "عند فتح قناة مجمّعة، تبدأ بهذه الدقة. إذا لم تكن متوفرة في القناة، تُفتح الأولى في القائمة."
   ];
   DATA.hi = [
     "लाइव टीवी",
@@ -4536,7 +4624,15 @@ var I18N = (function () {
     "डिवाइस का समय क्षेत्र",
     "यह डिवाइस",
     "चुनें कि इस सूची के गाइड का समय किस समय क्षेत्र में दिखे।",
-    "केवल इस सूची के लिए। अगर गाइड गलत कार्यक्रम दिखाए (आगे या पीछे), तो \"अभी\" चल रहे कार्यक्रम से मेल खाने तक दूसरा समय क्षेत्र चुनें।"
+    "केवल इस सूची के लिए। अगर गाइड गलत कार्यक्रम दिखाए (आगे या पीछे), तो \"अभी\" चल रहे कार्यक्रम से मेल खाने तक दूसरा समय क्षेत्र चुनें।",
+    "डिफ़ॉल्ट रिज़ॉल्यूशन",
+    "स्वचालित (सूची में पहला)",
+    "डिफ़ॉल्ट रिज़ॉल्यूशन: {0}",
+    "डिफ़ॉल्ट रिज़ॉल्यूशन: स्वचालित",
+    "सूची में पहला",
+    "समूहित चैनल खोलते समय इसी रिज़ॉल्यूशन से शुरू करें।",
+    "पहले एक प्रत्यय जोड़ें",
+    "समूहित चैनल खोलते समय यही रिज़ॉल्यूशन शुरू होता है। अगर चैनल में यह नहीं है, तो सूची का पहला खुलता है।"
   ];
   DATA.bn = [
     "লাইভ টিভি",
@@ -4914,7 +5010,15 @@ var I18N = (function () {
     "ডিভাইসের টাইম জোন",
     "এই ডিভাইস",
     "এই তালিকার গাইডের সময় কোন টাইম জোনে দেখাবে তা বেছে নিন।",
-    "শুধু এই তালিকার জন্য। গাইড ভুল অনুষ্ঠান দেখালে (আগে বা পরে), \"এখন\" যা চলছে তার সাথে না মেলা পর্যন্ত অন্য টাইম জোন বেছে নিন।"
+    "শুধু এই তালিকার জন্য। গাইড ভুল অনুষ্ঠান দেখালে (আগে বা পরে), \"এখন\" যা চলছে তার সাথে না মেলা পর্যন্ত অন্য টাইম জোন বেছে নিন।",
+    "ডিফল্ট রেজোলিউশন",
+    "স্বয়ংক্রিয় (তালিকার প্রথমটি)",
+    "ডিফল্ট রেজোলিউশন: {0}",
+    "ডিফল্ট রেজোলিউশন: স্বয়ংক্রিয়",
+    "তালিকার প্রথমটি",
+    "গ্রুপ করা চ্যানেল খুললে এই রেজোলিউশনে শুরু হবে।",
+    "আগে একটি সাফিক্স যোগ করুন",
+    "গ্রুপ করা চ্যানেল খুললে এই রেজোলিউশনে শুরু হয়। চ্যানেলে না থাকলে তালিকার প্রথমটি খোলে।"
   ];
   DATA.id = [
     "TV Langsung",
@@ -5292,7 +5396,15 @@ var I18N = (function () {
     "Zona waktu perangkat",
     "Perangkat ini",
     "Pilih zona waktu untuk menampilkan jam panduan daftar ini.",
-    "Hanya untuk daftar ini. Jika panduan menampilkan acara yang salah (lebih cepat atau lambat), pilih zona waktu lain sampai \"Sekarang\" cocok dengan yang tayang."
+    "Hanya untuk daftar ini. Jika panduan menampilkan acara yang salah (lebih cepat atau lambat), pilih zona waktu lain sampai \"Sekarang\" cocok dengan yang tayang.",
+    "Resolusi bawaan",
+    "Otomatis (pertama di daftar)",
+    "Resolusi bawaan: {0}",
+    "Resolusi bawaan: otomatis",
+    "Pertama di daftar",
+    "Saat membuka saluran yang digabung, mulai dengan resolusi ini.",
+    "Tambahkan akhiran terlebih dahulu",
+    "Saat membuka saluran yang digabung, dimulai dengan resolusi ini. Jika saluran tidak memilikinya, yang pertama di daftar dibuka."
   ];
   DATA.tr = [
     "Canlı TV",
@@ -5670,7 +5782,15 @@ var I18N = (function () {
     "Cihazın saat dilimi",
     "Bu cihaz",
     "Bu listenin rehber saatlerinin hangi saat diliminde gösterileceğini seçin.",
-    "Yalnızca bu liste için. Rehber yanlış programı gösteriyorsa (ileri veya geri), \"Şimdi\" yayındakiyle eşleşene kadar başka bir saat dilimi seçin."
+    "Yalnızca bu liste için. Rehber yanlış programı gösteriyorsa (ileri veya geri), \"Şimdi\" yayındakiyle eşleşene kadar başka bir saat dilimi seçin.",
+    "Varsayılan çözünürlük",
+    "Otomatik (listedeki ilk)",
+    "Varsayılan çözünürlük: {0}",
+    "Varsayılan çözünürlük: otomatik",
+    "Listedeki ilk",
+    "Gruplanmış bir kanal açılınca bu çözünürlükle başla.",
+    "Önce bir son ek ekleyin",
+    "Gruplanmış bir kanal açıldığında bu çözünürlükle başlar. Kanalda yoksa listedeki ilki açılır."
   ];
 
   function supported(c) { if (c === 'pt') return true; for (var i = 1; i < LANGS.length; i++) if (LANGS[i][0] === c) return true; return false; }
