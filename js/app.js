@@ -38,7 +38,7 @@
     shield: '<svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg>'
   };
   var LABEL = { live: tr('TV ao Vivo'), vod: tr('Filmes'), series: tr('Séries') };
-  var APP_VERSION = '1.1.7';
+  var APP_VERSION = '1.1.8';
 
   /* ---------- estado ---------- */
   var S = { provider: null, profile: null, account: null, cache: {}, stack: [], current: null, keyHandler: null, playerEvent: null, timers: {}, token: 0, unlocked: false };

@@ -178,11 +178,17 @@ var Api = (function () {
   Xtream.prototype.reset = function () {};
 
   /* ---------------- Lista M3U ---------------- */
-  function classify(url) {
+  var RE_EPISODE = /^(.*?)[\s._\-|]*S(\d{1,2})[\s._\-]*E(\d{1,4})/i;
+  // Link de arquivo do TorrServer: /stream/<arquivo>?link=<hash>&index=<n>&play
+  var RE_FILE_LINK = /\/stream\/[^?]*\?(?=.*\blink=)(?=.*\bindex=\d)/i;
+  /* Devolve 'live', 'vod', 'series' ou '' (arquivo que não é vídeo, deve ser ignorado). */
+  function classify(url, name) {
     var u = url.toLowerCase().split('?')[0];
     if (u.indexOf('/series/') >= 0) return 'series';
     if (u.indexOf('/movie/') >= 0) return 'vod';
-    if (/\.(mp4|mkv|avi|mov|m4v|wmv|flv)$/.test(u)) return 'vod';
+    var file = RE_FILE_LINK.test(url);
+    if (file && /\.(mka|mp3|aac|ac3|eac3|dts|flac|ogg|oga|opus|wav|wma|m4a|srt|ass|ssa|sub|vtt)$/.test(u)) return '';
+    if (file || /\.(mp4|mkv|avi|mov|m4v|wmv|flv)$/.test(u)) return RE_EPISODE.test(name) ? 'series' : 'vod';
     return 'live';
   }
   function parseExtinf(line) {
@@ -195,6 +201,49 @@ var Api = (function () {
     var head = cut >= 0 ? line.substring(0, cut) : line;
     while ((m = re.exec(head))) attrs[m[1].toLowerCase()] = m[2];
     return { attrs: attrs, name: cut >= 0 ? line.substring(cut + 1).trim() : '' };
+  }
+  // "Minha.Serie.2024" -> "Minha Serie 2024" (só quando o nome não tem espaços)
+  function cleanName(s) { return /\s/.test(s) ? s : s.replace(/[._]+/g, ' ').trim(); }
+
+  /* Algumas listas (ex.: TorrServer) trazem, no lugar dos vídeos, links para outras listas
+   * marcados com type="playlist". Busca cada uma e põe os itens no lugar do link. */
+  function expandPlaylists(txt) {
+    var lines = txt.split(/\r?\n/), out = [], jobs = [], cur = null;
+    lines.forEach(function (raw) {
+      var l = raw.trim();
+      if (l.indexOf('#EXTINF') === 0) cur = { at: out.length, inf: parseExtinf(l) };
+      else if (l && l.charAt(0) !== '#' && cur) {
+        if (str(cur.inf.attrs.type).toLowerCase() === 'playlist' && /^https?:\/\//i.test(l)) {
+          jobs.push({ from: cur.at, to: out.length, url: l, attrs: cur.inf.attrs });
+        }
+        cur = null;
+      }
+      out.push(raw);
+    });
+    if (!jobs.length) return Promise.resolve(txt);
+    var next = 0, ok = 0, lastErr = null;
+    function worker() {
+      if (next >= jobs.length) return Promise.resolve();
+      var j = jobs[next++];
+      return fetchText(j.url, 45000).then(function (t) {
+        if (t.indexOf('#EXTINF') < 0) return;
+        ok++;
+        j.text = t.split(/\r?\n/).filter(function (x) { return x.indexOf('#EXTM3U') < 0; }).map(function (x) {
+          if (x.indexOf('#EXTINF') !== 0) return x;
+          var a = parseExtinf(x), add = '';
+          ['tvg-logo', 'group-title'].forEach(function (k) { if (!a.attrs[k] && j.attrs[k]) add += ' ' + k + '="' + j.attrs[k] + '"'; });
+          return add ? x.replace(/^#EXTINF:\s*-?[\d.]*/, function (h) { return h + add; }) : x;
+        });
+      }).catch(function (e) { lastErr = e; }).then(worker);
+    }
+    return Promise.all([worker(), worker(), worker(), worker()]).then(function () {
+      if (!ok && lastErr) throw lastErr;
+      // Uma lista interna que falhou é deixada de fora: não é um canal que dê para tocar.
+      for (var i = jobs.length - 1; i >= 0; i--) {
+        out.splice.apply(out, [jobs[i].from, jobs[i].to - jobs[i].from + 1].concat(jobs[i].text || []));
+      }
+      return out.join('\n');
+    });
   }
   function parseM3U(txt) {
     var lines = txt.split(/\r?\n/);
@@ -213,15 +262,16 @@ var Api = (function () {
       if (l.charAt(0) === '#') continue;
       if (!cur) continue;
       var a = cur.attrs, name = cur.name || a['tvg-name'] || tr('Sem nome'), group = a['group-title'] || cur.grp || '', logo = a['tvg-logo'] || '';
-      var kind = classify(l);
+      var kind = classify(l, name);
+      if (!kind) { cur = null; continue; }
       if (kind === 'live') {
         n++;
         live.push({ id: 'l' + live.length, num: parseInt(a['tvg-chno'], 10) || n, name: name, logo: logo, cat: catId('live', group), epg: a['tvg-id'] || '', url: l });
       } else if (kind === 'vod') {
         vod.push({ id: 'v' + vod.length, name: name, poster: logo, cat: catId('vod', group), rating: 0, ext: fileExt(l), added: 0, url: l });
       } else {
-        var mm = name.match(/^(.*?)[\s._\-|]*S(\d{1,2})[\s._\-]*E(\d{1,4})/i);
-        var sname = mm && mm[1].trim() ? mm[1].trim() : name;
+        var mm = name.match(RE_EPISODE);
+        var sname = mm && mm[1].trim() ? cleanName(mm[1].trim()) : name;
         var sn = mm ? parseInt(mm[2], 10) : 1, en = mm ? parseInt(mm[3], 10) : 0;
         var cid = catId('series', group), key = cid + '|' + sname.toLowerCase();
         var s = seriesMap[key];
@@ -247,6 +297,8 @@ var Api = (function () {
     if (self.data) return Promise.resolve(self.data);
     return fetchText(self.url, 180000).then(function (txt) {
       if (txt.indexOf('#EXTINF') < 0) throw new Error(tr('O endereço não retornou uma lista M3U válida.'));
+      return expandPlaylists(txt);
+    }).then(function (txt) {
       self.data = parseM3U(txt);
       return self.data;
     });
