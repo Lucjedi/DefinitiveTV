@@ -26,6 +26,7 @@
 **Player**
 - YouTube-style time bar that speeds up the longer you hold the arrow
 - Audio track and subtitle menus, aspect ratio, resolution variants
+- Playback speed for movies and series (1x to 5x)
 - Subtitles with custom size, color, outline, background and position, with a live 16:9 preview
 - Preferred audio and subtitle languages
 

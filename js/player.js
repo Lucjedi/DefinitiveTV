@@ -191,6 +191,26 @@ var Player = (function () {
     if (now - lastProg > limit) { lastProg = now; if (!retry()) emitRaw('error', 'stall'); }
   }, 2000);
 
+  /* ---------- velocidade (só filmes/séries; ao vivo é sempre 1x) ---------- */
+  var SPEEDS = [1, 1.25, 1.5, 1.75, 2, 3, 4, 5], speed = 1;
+  /* manda a velocidade atual para o player; devolve false se ele recusar */
+  function applySpeed() {
+    try {
+      if (av) av.setSpeed(speed);
+      else if (nat) nat.setSpeed({ speed: speed }).catch(noop);
+      else { video.defaultPlaybackRate = speed; video.playbackRate = speed; }
+      return true;
+    } catch (e) { return false; }
+  }
+  function setSpeed(s) {
+    if (!url || curOpts.live || SPEEDS.indexOf(s) < 0) return false;
+    var old = speed;
+    speed = s;
+    if (applySpeed()) return true;
+    speed = old; applySpeed();
+    return false;
+  }
+
   function emit(ev, data) {
     if (ev === 'time') {
       if (Math.abs(data - lastMs) > 200) { lastMs = data; lastProg = Date.now(); if (!started) { started = true; playingSince = lastProg; } }
@@ -267,7 +287,12 @@ var Player = (function () {
     document.head.appendChild(s);
   }
 
-  function play(u, opts) { retries = 0; playInternal(u, opts); }
+  /* opts.speed: continua na mesma velocidade (ex.: próximo episódio) */
+  function play(u, opts) {
+    retries = 0;
+    speed = opts && !opts.live && SPEEDS.indexOf(opts.speed) >= 0 ? opts.speed : 1;
+    playInternal(u, opts);
+  }
   function playInternal(u, opts) {
     opts = opts || {};
     stop(true);
@@ -300,9 +325,12 @@ var Player = (function () {
       }
       av.prepareAsync(function () {
         if (url !== u) return;
+        /* a velocidade entra depois do pulo inicial: fora de 1x o AVPlay ignora o seekTo */
+        var withSpeed = function () { if (url === u && speed !== 1) applySpeed(); };
         try {
           av.play();
-          if (opts.startAt) av.seekTo(Math.floor(opts.startAt));
+          if (opts.startAt) av.seekTo(Math.floor(opts.startAt), withSpeed, withSpeed);
+          else withSpeed();
         } catch (e) { emit('error', e); return; }
         emit('buffering', false);
         emit('playing');
@@ -318,7 +346,7 @@ var Player = (function () {
     ns = { pos: opts.startAt || 0, dur: 0, tracks: null };
     applyRect();
     var bp = bufferPreset();
-    nat.open({ url: u, gen: gen, startAt: Math.floor(opts.startAt || 0), live: !!opts.live,
+    nat.open({ url: u, gen: gen, startAt: Math.floor(opts.startAt || 0), live: !!opts.live, speed: speed,
       bufPlay: bp ? bp.play : 0, bufResume: bp ? bp.resume : 0 }).catch(function (e) { if (url === u) emit('error', (e && e.message) || 'erro'); });
   }
   if (nat) {
@@ -338,6 +366,7 @@ var Player = (function () {
 
   function playHtml(u, opts) {
     applyRect();
+    applySpeed(); /* defaultPlaybackRate: o navegador volta para ela a cada novo src */
     var start = function () {
       if (opts.startAt) {
         var once = function () { video.removeEventListener('loadedmetadata', once); try { video.currentTime = opts.startAt / 1000; } catch (e) {} };
@@ -422,7 +451,13 @@ var Player = (function () {
   function seekTo(ms) {
     if (!url) return;
     ms = Math.max(0, Math.floor(ms));
-    if (av) { try { av.seekTo(ms, function () {}, function () {}); } catch (e) {} }
+    if (av) {
+      /* fora de 1x o AVPlay ignora o seekTo sem avisar: volta a 1x, pula e devolve a velocidade */
+      var u = url, fast = speed !== 1;
+      var done = function () { if (fast && url === u) applySpeed(); };
+      if (fast) { try { av.setSpeed(1); } catch (e) {} }
+      try { av.seekTo(ms, done, done); } catch (e) { done(); }
+    }
     else if (nat) { ns.pos = ms; nat.seek({ ms: ms }).catch(noop); }
     else { try { video.currentTime = ms / 1000; } catch (e) {} }
   }
@@ -440,7 +475,7 @@ var Player = (function () {
   document.addEventListener('visibilitychange', function () {
     if (!url || nat) return; /* no Android o próprio player pausa e volta quando o app sai e volta */
     if (document.hidden) { if (av) { try { av.suspend(); } catch (e) {} } else video.pause(); }
-    else { if (av) { try { av.restore(); } catch (e) {} } else if (!paused) { var p = video.play(); if (p && p.catch) p.catch(function () {}); } }
+    else { if (av) { try { av.restore(); } catch (e) {} if (speed !== 1) applySpeed(); } else if (!paused) { var p = video.play(); if (p && p.catch) p.catch(function () {}); } }
   });
 
   api.play = play;
@@ -455,6 +490,10 @@ var Player = (function () {
   api.togglePause = togglePause;
   api.isPaused = function () { return paused; };
   api.seekTo = seekTo;
+  /* velocidade: lista de opções, a atual e a troca (false se não deu) */
+  api.speeds = function () { return SPEEDS.slice(); };
+  api.speed = function () { return speed; };
+  api.setSpeed = setSpeed;
   api.time = time;
   api.duration = duration;
   api.current = function () { return url; };

@@ -385,7 +385,10 @@ var I18N = (function () {
     "Primeira da lista",
     "Ao abrir um canal agrupado, começa nesta resolução.",
     "Adicione um sufixo primeiro",
-    "Ao abrir um canal agrupado, começa nessa resolução. Se o canal não tiver, abre a primeira da lista."
+    "Ao abrir um canal agrupado, começa nessa resolução. Se o canal não tiver, abre a primeira da lista.",
+    "Velocidade",
+    "Velocidade: {0}",
+    "Velocidade não suportada neste vídeo"
   ];
   var DATA = {}; 
   DATA.en = [
@@ -772,7 +775,10 @@ var I18N = (function () {
     "First in list",
     "When opening a grouped channel, start at this resolution.",
     "Add a suffix first",
-    "When opening a grouped channel, start at this resolution. If the channel doesn't have it, the first one in the list opens."
+    "When opening a grouped channel, start at this resolution. If the channel doesn't have it, the first one in the list opens.",
+    "Speed",
+    "Speed: {0}",
+    "Speed not supported for this video"
   ];
   DATA.es = [
     "TV en vivo",
@@ -1158,7 +1164,10 @@ var I18N = (function () {
     "La primera de la lista",
     "Al abrir un canal agrupado, empieza en esta resolución.",
     "Primero añade un sufijo",
-    "Al abrir un canal agrupado, empieza en esta resolución. Si el canal no la tiene, se abre la primera de la lista."
+    "Al abrir un canal agrupado, empieza en esta resolución. Si el canal no la tiene, se abre la primera de la lista.",
+    "Velocidad",
+    "Velocidad: {0}",
+    "Velocidad no compatible con este video"
   ];
   DATA.fr = [
     "TV en direct",
@@ -1544,7 +1553,10 @@ var I18N = (function () {
     "La première de la liste",
     "À l'ouverture d'une chaîne groupée, commencer avec cette résolution.",
     "Ajoutez d'abord un suffixe",
-    "À l'ouverture d'une chaîne groupée, elle démarre dans cette résolution. Si la chaîne ne l'a pas, la première de la liste s'ouvre."
+    "À l'ouverture d'une chaîne groupée, elle démarre dans cette résolution. Si la chaîne ne l'a pas, la première de la liste s'ouvre.",
+    "Vitesse",
+    "Vitesse : {0}",
+    "Vitesse non prise en charge pour cette vidéo"
   ];
   DATA.de = [
     "Live-TV",
@@ -1930,7 +1942,10 @@ var I18N = (function () {
     "Erste in der Liste",
     "Beim Öffnen eines gruppierten Senders mit dieser Auflösung starten.",
     "Zuerst ein Suffix hinzufügen",
-    "Beim Öffnen eines gruppierten Senders wird diese Auflösung verwendet. Hat der Sender sie nicht, wird die erste in der Liste geöffnet."
+    "Beim Öffnen eines gruppierten Senders wird diese Auflösung verwendet. Hat der Sender sie nicht, wird die erste in der Liste geöffnet.",
+    "Geschwindigkeit",
+    "Geschwindigkeit: {0}",
+    "Geschwindigkeit wird bei diesem Video nicht unterstützt"
   ];
   DATA.it = [
     "TV in diretta",
@@ -2316,7 +2331,10 @@ var I18N = (function () {
     "La prima della lista",
     "Aprendo un canale raggruppato, parte da questa risoluzione.",
     "Aggiungi prima un suffisso",
-    "Aprendo un canale raggruppato, parte da questa risoluzione. Se il canale non ce l'ha, si apre la prima della lista."
+    "Aprendo un canale raggruppato, parte da questa risoluzione. Se il canale non ce l'ha, si apre la prima della lista.",
+    "Velocità",
+    "Velocità: {0}",
+    "Velocità non supportata per questo video"
   ];
   DATA.ru = [
     "ТВ онлайн",
@@ -2702,7 +2720,10 @@ var I18N = (function () {
     "Первое в списке",
     "При открытии сгруппированного канала начинать с этого разрешения.",
     "Сначала добавьте суффикс",
-    "При открытии сгруппированного канала используется это разрешение. Если у канала его нет, открывается первое в списке."
+    "При открытии сгруппированного канала используется это разрешение. Если у канала его нет, открывается первое в списке.",
+    "Скорость",
+    "Скорость: {0}",
+    "Скорость не поддерживается для этого видео"
   ];
   DATA.zh = [
     "电视直播",
@@ -3088,7 +3109,10 @@ var I18N = (function () {
     "列表中的第一个",
     "打开合并的频道时，从此分辨率开始。",
     "请先添加后缀",
-    "打开合并的频道时，从此分辨率开始。如果频道没有该分辨率，则打开列表中的第一个。"
+    "打开合并的频道时，从此分辨率开始。如果频道没有该分辨率，则打开列表中的第一个。",
+    "播放速度",
+    "播放速度：{0}",
+    "此视频不支持该播放速度"
   ];
   DATA.ja = [
     "ライブTV",
@@ -3474,7 +3498,10 @@ var I18N = (function () {
     "リストの最初",
     "グループ化されたチャンネルを開くとき、この解像度で始めます。",
     "先にサフィックスを追加してください",
-    "グループ化されたチャンネルを開くとき、この解像度で始めます。チャンネルにない場合はリストの最初のものが開きます。"
+    "グループ化されたチャンネルを開くとき、この解像度で始めます。チャンネルにない場合はリストの最初のものが開きます。",
+    "再生速度",
+    "再生速度：{0}",
+    "この動画ではこの再生速度に対応していません"
   ];
   DATA.ko = [
     "실시간 TV",
@@ -3860,7 +3887,10 @@ var I18N = (function () {
     "목록의 첫 번째",
     "묶인 채널을 열 때 이 해상도로 시작합니다.",
     "먼저 접미사를 추가하세요",
-    "묶인 채널을 열 때 이 해상도로 시작합니다. 채널에 없으면 목록의 첫 번째가 열립니다."
+    "묶인 채널을 열 때 이 해상도로 시작합니다. 채널에 없으면 목록의 첫 번째가 열립니다.",
+    "재생 속도",
+    "재생 속도: {0}",
+    "이 동영상에서는 이 재생 속도를 지원하지 않습니다"
   ];
   DATA.ar = [
     "البث المباشر",
@@ -4246,7 +4276,10 @@ var I18N = (function () {
     "الأولى في القائمة",
     "عند فتح قناة مجمّعة، تبدأ بهذه الدقة.",
     "أضف لاحقة أولاً",
-    "عند فتح قناة مجمّعة، تبدأ بهذه الدقة. إذا لم تكن متوفرة في القناة، تُفتح الأولى في القائمة."
+    "عند فتح قناة مجمّعة، تبدأ بهذه الدقة. إذا لم تكن متوفرة في القناة، تُفتح الأولى في القائمة.",
+    "سرعة التشغيل",
+    "سرعة التشغيل: {0}",
+    "سرعة التشغيل هذه غير مدعومة لهذا الفيديو"
   ];
   DATA.hi = [
     "लाइव टीवी",
@@ -4632,7 +4665,10 @@ var I18N = (function () {
     "सूची में पहला",
     "समूहित चैनल खोलते समय इसी रिज़ॉल्यूशन से शुरू करें।",
     "पहले एक प्रत्यय जोड़ें",
-    "समूहित चैनल खोलते समय यही रिज़ॉल्यूशन शुरू होता है। अगर चैनल में यह नहीं है, तो सूची का पहला खुलता है।"
+    "समूहित चैनल खोलते समय यही रिज़ॉल्यूशन शुरू होता है। अगर चैनल में यह नहीं है, तो सूची का पहला खुलता है।",
+    "प्लेबैक स्पीड",
+    "प्लेबैक स्पीड: {0}",
+    "इस वीडियो के लिए यह प्लेबैक स्पीड समर्थित नहीं है"
   ];
   DATA.bn = [
     "লাইভ টিভি",
@@ -5018,7 +5054,10 @@ var I18N = (function () {
     "তালিকার প্রথমটি",
     "গ্রুপ করা চ্যানেল খুললে এই রেজোলিউশনে শুরু হবে।",
     "আগে একটি সাফিক্স যোগ করুন",
-    "গ্রুপ করা চ্যানেল খুললে এই রেজোলিউশনে শুরু হয়। চ্যানেলে না থাকলে তালিকার প্রথমটি খোলে।"
+    "গ্রুপ করা চ্যানেল খুললে এই রেজোলিউশনে শুরু হয়। চ্যানেলে না থাকলে তালিকার প্রথমটি খোলে।",
+    "প্লেব্যাক গতি",
+    "প্লেব্যাক গতি: {0}",
+    "এই ভিডিওতে এই প্লেব্যাক গতি সমর্থিত নয়"
   ];
   DATA.id = [
     "TV Langsung",
@@ -5404,7 +5443,10 @@ var I18N = (function () {
     "Pertama di daftar",
     "Saat membuka saluran yang digabung, mulai dengan resolusi ini.",
     "Tambahkan akhiran terlebih dahulu",
-    "Saat membuka saluran yang digabung, dimulai dengan resolusi ini. Jika saluran tidak memilikinya, yang pertama di daftar dibuka."
+    "Saat membuka saluran yang digabung, dimulai dengan resolusi ini. Jika saluran tidak memilikinya, yang pertama di daftar dibuka.",
+    "Kecepatan",
+    "Kecepatan: {0}",
+    "Kecepatan tidak didukung untuk video ini"
   ];
   DATA.tr = [
     "Canlı TV",
@@ -5790,7 +5832,10 @@ var I18N = (function () {
     "Listedeki ilk",
     "Gruplanmış bir kanal açılınca bu çözünürlükle başla.",
     "Önce bir son ek ekleyin",
-    "Gruplanmış bir kanal açıldığında bu çözünürlükle başlar. Kanalda yoksa listedeki ilki açılır."
+    "Gruplanmış bir kanal açıldığında bu çözünürlükle başlar. Kanalda yoksa listedeki ilki açılır.",
+    "Hız",
+    "Hız: {0}",
+    "Bu videoda bu hız desteklenmiyor"
   ];
 
   function supported(c) { if (c === 'pt') return true; for (var i = 1; i < LANGS.length; i++) if (LANGS[i][0] === c) return true; return false; }

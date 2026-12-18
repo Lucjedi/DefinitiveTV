@@ -168,13 +168,22 @@ No player de filmes e séries, **▲** entra na barra de tempo:
 - O balão mostra o ponto escolhido e quanto vai pular; o traço branco mostra onde o filme está.
 - **OK** pula para o ponto. **▼** ou **Voltar** cancelam sem mexer no filme.
 
+## Velocidade (filmes e séries)
+
+Nos botões flutuantes de filmes e séries, o botão **1x** abre o menu de velocidade: 1x, 1,25x, 1,5x, 1,75x, 2x, 3x, 4x e 5x.
+
+- A velocidade vale para o vídeo atual e continua no próximo episódio; um novo filme ou série começa em 1x. A TV ao vivo fica sempre em 1x.
+- Fora de 1x o botão fica destacado e a velocidade aparece embaixo da barra de tempo.
+- **TV Samsung (AVPlay):** até 2x o vídeo anda na velocidade exata. Acima disso a TV usa o avanço rápido dela (pula de quadro-chave em quadro-chave), então 3x, 4x e 5x são aproximados, e o som pode ficar mudo fora de 1x conforme o modelo.
+- No AVPlay o pulo (◀ ▶, barra de tempo) é ignorado fora de 1x; o app volta a 1x por um instante, pula e devolve a velocidade.
+
 ## Áudio e legendas
 
 As faixas de áudio e legenda vêm de dentro do próprio vídeo (MKV, MP4, HLS ou TS), não da API do Xtream. O app pergunta ao player quais existem:
 
 - O botão de **áudio** só aparece se houver mais de uma faixa; o de **legendas**, se houver pelo menos uma.
 - **TV ao vivo:** os botões ficam na barra junto com as resoluções e o formato da tela (◀ ▶ para escolher, OK para abrir).
-- **Filmes e séries:** **▼** abre os botões flutuantes (formato, áudio, legendas); ◀ ▶ escolhem, OK abre o menu, ▲ ou Voltar fecham. **▲** continua sendo a barra de tempo e **OK** pausa.
+- **Filmes e séries:** **▼** abre os botões flutuantes (áudio, legendas, velocidade, formato); ◀ ▶ escolhem, OK abre o menu, ▲ ou Voltar fecham. **▲** continua sendo a barra de tempo e **OK** pausa.
 - O idioma escolhido fica salvo: nos próximos vídeos o app já seleciona o mesmo áudio e a mesma legenda, se existirem.
 - Na demonstração, o filme "Exemplo: legendas (Apple)" tem várias legendas e "Exemplo: 4 áudios (Gcore)" tem 4 faixas de áudio (os dois em Lançamentos).
 
