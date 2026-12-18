@@ -322,7 +322,8 @@ var Api = (function () {
 
   /* ---------------- Demonstração ---------------- */
   var DEMO_LIVE = 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';
-  var DEMO_VOD = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';
+  /* Big Buck Bunny (CC BY 3.0, Blender Foundation) no Internet Archive: o link antigo do Google passou a responder 403 */
+  var DEMO_VOD = 'https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4';
   var DEMO_MULTI = 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8';
   function makeDemo() {
     var A = ['O Último', 'O Segredo do', 'Além do', 'O Retorno do', 'Sombras do', 'O Código do', 'A Fuga do', 'Lendas do', 'O Guardião do', 'Ecos do'];
