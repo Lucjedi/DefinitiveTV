@@ -141,6 +141,7 @@ public class DtvPlayerPlugin extends Plugin {
         final long startAt = num(call, "startAt", 0);
         final int bufPlay = (int) num(call, "bufPlay", 0);
         final int bufResume = (int) num(call, "bufResume", 0);
+        final float speed = speed(call);
         main.post(() -> {
             release();
             gen = g;
@@ -172,6 +173,7 @@ public class DtvPlayerPlugin extends Plugin {
             player.setTrackSelectionParameters(player.getTrackSelectionParameters().buildUpon()
                     .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true).build());
             player.addListener(listener);
+            if (speed != 1f) player.setPlaybackSpeed(speed);
 
             MediaItem.Builder mi = new MediaItem.Builder().setUri(url);
             String low = url.toLowerCase();
@@ -209,6 +211,13 @@ public class DtvPlayerPlugin extends Plugin {
     public void seek(PluginCall call) {
         final long ms = num(call, "ms", 0);
         main.post(() -> { if (player != null) player.seekTo(Math.max(0, ms)); call.resolve(); });
+    }
+
+    /* velocidade dos filmes/séries (o ExoPlayer ajusta o som sem mudar o tom) */
+    @PluginMethod
+    public void setSpeed(PluginCall call) {
+        final float speed = speed(call);
+        main.post(() -> { if (player != null) player.setPlaybackSpeed(speed); call.resolve(); });
     }
 
     @PluginMethod
@@ -330,6 +339,13 @@ public class DtvPlayerPlugin extends Plugin {
         Object v = call.getData().opt(name);
         if (v instanceof Number) return ((Number) v).longValue();
         return def;
+    }
+
+    /* velocidade pedida pelo JavaScript, limitada ao que o ExoPlayer toca bem (1x se não vier) */
+    private static float speed(PluginCall call) {
+        Object v = call.getData().opt("speed");
+        float s = v instanceof Number ? ((Number) v).floatValue() : 1f;
+        return s > 0f ? Math.min(8f, Math.max(0.25f, s)) : 1f;
     }
 
     private void release() {
